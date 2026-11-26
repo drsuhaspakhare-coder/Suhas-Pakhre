@@ -1,0 +1,200 @@
+import { useCallback, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import { Sliders, X, ZoomIn } from 'lucide-react';
+import { NEWS_COVERAGE, type NewsCoverageItem } from '../data/portfolioData';
+import { usePortfolio } from '../context/PortfolioContext';
+import { useModalFocusTrap } from '../utils/useModalFocusTrap';
+import SafeImage from './SafeImage';
+import ScrollReveal, { ACADEMIC_EASE, VIEWPORT_CONFIG } from './ScrollReveal';
+
+const NEWS_FILTERS: Array<'All' | NewsCoverageItem['type']> = [
+  'All',
+  'Authored Article',
+  'Media Coverage',
+  'Campus Update',
+];
+
+export default function MediaSection() {
+  const { openImageEditor } = usePortfolio();
+  const [newsFilter, setNewsFilter] = useState<'All' | NewsCoverageItem['type']>('All');
+  const [activeClipping, setActiveClipping] = useState<NewsCoverageItem | null>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
+
+  const closeClipping = useCallback(() => setActiveClipping(null), []);
+  useModalFocusTrap(Boolean(activeClipping), modalRef, closeClipping);
+
+  const filteredNews =
+    newsFilter === 'All'
+      ? NEWS_COVERAGE
+      : NEWS_COVERAGE.filter((item) => item.type === newsFilter);
+
+  return (
+    <section id="media" className="py-14 sm:py-16 lg:py-20 border-t border-gold-500/12">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div className="space-y-1.5">
+            <span className="block text-xs font-medium uppercase tracking-[0.18em] text-gold-500">
+              12 · Press &amp; Articles
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold text-white tracking-tight text-balance">
+              Media Coverage and{' '}
+              <span className="gold-text-gradient">Contributed Articles</span>
+            </h2>
+            <p className="text-sm text-ink-100 max-w-2xl">
+              Published newspaper features, institutional milestones, and management articles
+              authored or edited by Dr. Suhas Babasaheb Pakhare
+            </p>
+          </div>
+
+          <div
+            className="flex flex-wrap gap-2 shrink-0"
+            role="group"
+            aria-label="Filter media coverage"
+          >
+            {NEWS_FILTERS.map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                aria-pressed={newsFilter === filter}
+                onClick={() => setNewsFilter(filter)}
+                className={`min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                  newsFilter === filter
+                    ? 'bg-gold-500 text-navy-950 font-semibold'
+                    : 'bg-navy-900/70 text-ink-100 border border-gold-500/20 hover:border-gold-500/45 hover:text-white'
+                }`}
+              >
+                {filter}
+              </button>
+            ))}
+          </div>
+        </ScrollReveal>
+
+        <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-5">
+          {filteredNews.map((item, idx) => (
+            <motion.article
+              key={item.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_CONFIG}
+              transition={{ duration: 0.45, delay: (idx % 4) * 0.04, ease: ACADEMIC_EASE }}
+              className="glass-navy rounded-xl overflow-hidden flex flex-col h-full"
+            >
+              <div className="relative group aspect-[4/3] bg-navy-950 overflow-hidden border-b border-gold-500/15">
+                <SafeImage
+                  src={item.src}
+                  slotKey={item.slotKey}
+                  alt={item.title}
+                  width={995}
+                  height={1345}
+                  loading="lazy"
+                  allowUpload
+                  onInspect={() => setActiveClipping(item)}
+                  inspectLabel={`Read press clipping: ${item.title}`}
+                  uploadMeta={{ title: item.title, category: 'Media & Press' }}
+                  fallbackLabel={item.title}
+                  fallbackSublabel={item.publication}
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                />
+                <span className="pointer-events-none hidden sm:block absolute bottom-2.5 right-2.5 p-1.5 rounded-lg bg-navy-950/85 border border-gold-500/35 text-gold-300 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <ZoomIn className="w-3.5 h-3.5" />
+                </span>
+              </div>
+
+              <div className="p-4 space-y-2 flex-1 flex flex-col justify-between min-w-0">
+                <div className="space-y-1.5">
+                  <div className="text-xs font-medium text-gold-300 tabular-nums">
+                    <span>{item.publication}</span>
+                    <span aria-hidden="true"> · </span>
+                    <span className="text-ink-100">{item.date}</span>
+                  </div>
+                  <h3 className="font-serif text-base font-semibold text-white leading-snug line-clamp-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-ink-100 leading-relaxed line-clamp-3">
+                    {item.summary}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveClipping(item)}
+                  className="self-start min-h-[36px] text-xs font-semibold text-gold-300 hover:text-white pt-1 cursor-pointer transition-colors"
+                >
+                  Read Full Clipping →
+                </button>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </div>
+
+      {activeClipping && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeClipping.title}
+          onClick={closeClipping}
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-5"
+        >
+          <div
+            ref={modalRef}
+            tabIndex={-1}
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-3xl w-full max-h-[90vh] rounded-xl bg-navy-900 border border-gold-500/35 overflow-hidden flex flex-col shadow-2xl focus:outline-none"
+          >
+            <div className="px-4 sm:px-5 py-3.5 bg-navy-950 border-b border-gold-500/20 flex items-center justify-between gap-4">
+              <div className="min-w-0">
+                <p className="text-xs text-gold-300 font-medium tabular-nums truncate">
+                  {activeClipping.type} <span aria-hidden="true">·</span>{' '}
+                  {activeClipping.publication} <span aria-hidden="true">·</span>{' '}
+                  {activeClipping.date}
+                </p>
+                <h4 className="font-serif text-base sm:text-lg font-semibold text-white truncate">
+                  {activeClipping.title}
+                </h4>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const slot = activeClipping.slotKey;
+                    setActiveClipping(null);
+                    openImageEditor(slot);
+                  }}
+                  className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gold-500 text-navy-950 text-xs font-semibold hover:bg-gold-300 transition-colors cursor-pointer"
+                >
+                  <Sliders className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Edit</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={closeClipping}
+                  aria-label="Close press clipping"
+                  className="min-h-[40px] min-w-[40px] flex items-center justify-center p-2 rounded-lg border border-gold-500/35 text-gold-300 hover:bg-gold-500 hover:text-navy-950 transition-colors cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-4 sm:p-5 bg-navy-950 flex flex-col items-center gap-3">
+              <SafeImage
+                src={activeClipping.src}
+                slotKey={activeClipping.slotKey}
+                alt={activeClipping.title}
+                width={995}
+                height={1345}
+                allowUpload
+                uploadMeta={{ title: activeClipping.title, category: 'Media & Press' }}
+                fallbackLabel={activeClipping.title}
+                className="max-h-[68vh] w-auto object-contain rounded-lg border border-gold-500/20"
+              />
+              <p className="text-xs sm:text-sm text-ink-100 text-center max-w-2xl leading-relaxed">
+                {activeClipping.summary}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

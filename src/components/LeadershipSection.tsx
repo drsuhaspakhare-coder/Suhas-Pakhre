@@ -1,0 +1,134 @@
+import { motion } from 'framer-motion';
+import { BookOpen, ShieldCheck } from 'lucide-react';
+import { LEADERSHIP_ROLES, PROFILE, TEACHING_AREAS } from '../data/portfolioData';
+import SafeImage from './SafeImage';
+import ScrollReveal, { ACADEMIC_EASE, VIEWPORT_CONFIG } from './ScrollReveal';
+
+export default function LeadershipSection() {
+  return (
+    <>
+      {/* 07 · Academic Leadership */}
+      <section
+        id="leadership"
+        className="py-14 sm:py-16 lg:py-20 bg-navy-850/40 border-t border-gold-500/12"
+      >
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+          <ScrollReveal className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 space-y-1.5">
+            <span className="block text-xs font-medium uppercase tracking-[0.18em] text-gold-500">
+              07 · Governance &amp; Service
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold text-white tracking-tight text-balance">
+              Academic <span className="gold-text-gradient">Leadership</span>
+            </h2>
+            <p className="text-sm text-ink-100">
+              Institutional administration, university conference convening, student welfare, and
+              examination governance
+            </p>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {LEADERSHIP_ROLES.map((role, idx) => {
+                const isLastOdd =
+                  idx === LEADERSHIP_ROLES.length - 1 && LEADERSHIP_ROLES.length % 2 === 1;
+                return (
+                  <motion.div
+                    key={role.title}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={VIEWPORT_CONFIG}
+                    transition={{ duration: 0.45, delay: idx * 0.04, ease: ACADEMIC_EASE }}
+                    className={`rounded-xl p-5 border transition-colors h-full ${
+                      isLastOdd ? 'sm:col-span-2' : ''
+                    } ${
+                      role.highlight
+                        ? 'bg-navy-800/80 border-gold-500/40'
+                        : 'glass-navy'
+                    }`}
+                  >
+                    <div className="flex items-start gap-3">
+                      <ShieldCheck
+                        className="w-4 h-4 text-gold-500 shrink-0 mt-1"
+                        strokeWidth={1.6}
+                      />
+                      <div className="min-w-0">
+                        <h3 className="font-serif text-base font-semibold text-white leading-snug">
+                          {role.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-ink-100 mt-1 leading-relaxed">
+                          {role.subtitle}
+                        </p>
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            <ScrollReveal delay={0.08} className="lg:col-span-4 flex">
+              <div className="w-full rounded-xl overflow-hidden border border-gold-500/25 bg-navy-950 shadow-xl aspect-[4/3] lg:aspect-auto">
+                <SafeImage
+                  src="/images/gallery-04.webp"
+                  slotKey="gallery-04"
+                  alt="Navsahyadri Institutional Leadership"
+                  width={1400}
+                  height={1050}
+                  allowUpload
+                  uploadMeta={{
+                    title: 'Executive Boardroom Session at Navsahyadri',
+                    category: 'Campus & Leadership',
+                  }}
+                  fallbackLabel="Institutional Leadership"
+                  fallbackSublabel="Attach authentic leadership or boardroom photograph"
+                  className="w-full h-full min-h-[260px] object-cover object-top"
+                />
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* 08 · Teaching Experience */}
+      <section id="teaching" className="py-14 sm:py-16 lg:py-20 border-t border-gold-500/12">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+          <ScrollReveal className="glass-navy rounded-xl p-6 sm:p-8 lg:p-10 space-y-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="space-y-1.5">
+                <span className="block text-xs font-medium uppercase tracking-[0.18em] text-gold-500">
+                  08 · Postgraduate Pedagogy
+                </span>
+                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-white tracking-tight">
+                  Teaching <span className="gold-text-gradient">Experience</span>
+                </h2>
+              </div>
+              <div className="inline-flex items-center gap-2 text-xs sm:text-sm text-gold-300 font-medium">
+                <BookOpen className="w-4 h-4 text-gold-500 shrink-0" strokeWidth={1.6} />
+                <span>14+ Years Postgraduate Teaching</span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-3">
+              {TEACHING_AREAS.map((subject) => (
+                <div
+                  key={subject.name}
+                  className={`px-4 py-3.5 rounded-lg text-sm border ${
+                    subject.primary
+                      ? 'bg-navy-800/80 text-gold-300 border-gold-500/40 font-semibold'
+                      : 'bg-navy-900/60 text-white/90 border-gold-500/15 font-medium'
+                  }`}
+                >
+                  {subject.name}
+                </div>
+              ))}
+            </div>
+
+            <p className="text-sm text-ink-100 leading-relaxed border-t border-gold-500/15 pt-4">
+              <strong className="font-medium text-gold-300">Specialisation:</strong>{' '}
+              {PROFILE.specialisation}
+            </p>
+          </ScrollReveal>
+        </div>
+      </section>
+    </>
+  );
+}

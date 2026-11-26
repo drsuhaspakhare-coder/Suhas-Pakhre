@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://drsuhaspakhare-coder.github.io/DR.SuhasPahkare/sitemap.xml
