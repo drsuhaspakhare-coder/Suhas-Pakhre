@@ -35,12 +35,12 @@ export default function Footer() {
           {/* Column 1: Academic Identity */}
           <div className="sm:col-span-2 lg:col-span-5 space-y-3">
             <div className="flex items-center gap-3">
-              <span className="w-10 h-10 rounded-xl bg-[#FCF8ED] border border-gold-500/60 p-1 shadow-sm flex items-center justify-center shrink-0">
+              <span className="w-11 h-11 rounded-xl bg-black border border-gold-500/55 p-1 shadow-md flex items-center justify-center shrink-0">
                 <img
                   src={resolveAssetUrl('/images/sp-monogram.webp') ?? ''}
                   alt="SP Academic Monogram"
                   width={512}
-                  height={351}
+                  height={439}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-contain"

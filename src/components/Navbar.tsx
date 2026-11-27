@@ -116,12 +116,12 @@ export default function Navbar() {
           aria-label="Dr. Suhas Pakhare — Home"
           className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 group min-w-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
         >
-          <span className="w-10 h-10 rounded-xl bg-[#FCF8ED] border border-gold-500/65 p-1 shadow-sm flex items-center justify-center shrink-0 group-hover:border-gold-300 transition-colors">
+          <span className="w-11 h-11 rounded-xl bg-black border border-gold-500/55 p-1 shadow-md flex items-center justify-center shrink-0 group-hover:border-gold-300 transition-colors">
             <img
               src={logoSrc}
               alt="SP Academic Monogram"
               width={512}
-              height={351}
+              height={439}
               decoding="async"
               className="w-full h-full object-contain"
             />
