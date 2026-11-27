@@ -1,9 +1,10 @@
 import { useCallback, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, ChevronUp, X, ZoomIn } from 'lucide-react';
 import { NEWS_COVERAGE, type NewsCoverageItem } from '../data/portfolioData';
 import { useModalFocusTrap } from '../utils/useModalFocusTrap';
 import SafeImage from './SafeImage';
-import ScrollReveal, { SectionReveal } from './ScrollReveal';
+import ScrollReveal, { ACADEMIC_EASE, SectionReveal, VIEWPORT_CONFIG } from './ScrollReveal';
 
 const NEWS_FILTERS: Array<'All' | NewsCoverageItem['type']> = [
   'All',
@@ -53,32 +54,51 @@ export default function MediaSection() {
             role="group"
             aria-label="Filter media coverage"
           >
-            {NEWS_FILTERS.map((filter) => (
-              <button
-                key={filter}
-                type="button"
-                aria-pressed={newsFilter === filter}
-                onClick={() => {
-                  setNewsFilter(filter);
-                  setShowAll(false);
-                }}
-                className={`min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                  newsFilter === filter
-                    ? 'bg-gold-500 text-navy-950 font-semibold'
-                    : 'bg-navy-900/70 text-ink-100 border border-gold-500/20 hover:border-gold-500/45 hover:text-white'
-                }`}
-              >
-                {filter}
-              </button>
-            ))}
+            {NEWS_FILTERS.map((filter) => {
+              const active = newsFilter === filter;
+              return (
+                <button
+                  key={filter}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    setNewsFilter(filter);
+                    setShowAll(false);
+                  }}
+                  className={`relative min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 ${
+                    active
+                      ? 'text-navy-950 font-semibold'
+                      : 'bg-navy-900/70 text-ink-100 border border-gold-500/20 hover:border-gold-500/45 hover:text-white'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="mediaCategoryHighlight"
+                      aria-hidden="true"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-lg bg-gold-500"
+                    />
+                  )}
+                  <span className="relative z-10">{filter}</span>
+                </button>
+              );
+            })}
           </div>
         </ScrollReveal>
 
         <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-5">
-          {visibleNews.map((item) => (
-            <article
+          {visibleNews.map((item, idx) => (
+            <motion.article
               key={item.id}
-              className="glass-navy rounded-xl overflow-hidden flex flex-col h-full"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_CONFIG}
+              transition={{
+                duration: 0.4,
+                delay: Math.min((idx % 4) * 0.05, 0.2),
+                ease: ACADEMIC_EASE,
+              }}
+              className="group/card glass-navy rounded-xl overflow-hidden flex flex-col h-full hover:-translate-y-1"
             >
               <div className="relative group aspect-[4/3] bg-navy-950 overflow-hidden border-b border-gold-500/15">
                 <SafeImage
@@ -116,12 +136,18 @@ export default function MediaSection() {
                 <button
                   type="button"
                   onClick={() => setActiveClipping(item)}
-                  className="self-start min-h-[36px] text-xs font-semibold text-gold-300 hover:text-white pt-1 cursor-pointer transition-colors"
+                  className="self-start inline-flex items-center gap-1 min-h-[36px] text-xs font-semibold text-gold-300 hover:text-white pt-1 cursor-pointer transition-colors"
                 >
-                  Read Full Clipping →
+                  <span>Read Full Clipping</span>
+                  <span
+                    aria-hidden="true"
+                    className="transition-transform duration-200 group-hover/card:translate-x-1"
+                  >
+                    →
+                  </span>
                 </button>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
 
@@ -149,60 +175,70 @@ export default function MediaSection() {
         )}
       </div>
 
-      {activeClipping && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeClipping.title}
-          onClick={closeClipping}
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-5"
-        >
-          <div
-            ref={modalRef}
-            tabIndex={-1}
-            onClick={(e) => e.stopPropagation()}
-            className="relative max-w-3xl w-full max-h-[90vh] rounded-xl bg-navy-900 border border-gold-500/35 overflow-hidden flex flex-col shadow-2xl focus:outline-none"
+      <AnimatePresence>
+        {activeClipping && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeClipping.title}
+            onClick={closeClipping}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-5"
           >
-            <div className="px-4 sm:px-5 py-3.5 bg-navy-950 border-b border-gold-500/20 flex items-center justify-between gap-4">
-              <div className="min-w-0">
-                <p className="text-xs text-gold-300 font-medium tabular-nums truncate">
-                  {activeClipping.type} <span aria-hidden="true">·</span>{' '}
-                  {activeClipping.publication} <span aria-hidden="true">·</span>{' '}
-                  {activeClipping.date}
-                </p>
-                <h4 className="font-serif text-base sm:text-lg font-semibold text-white truncate">
-                  {activeClipping.title}
-                </h4>
+            <motion.div
+              ref={modalRef}
+              tabIndex={-1}
+              onClick={(e) => e.stopPropagation()}
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ duration: 0.22, ease: ACADEMIC_EASE }}
+              className="relative max-w-3xl w-full max-h-[90vh] rounded-xl bg-navy-900 border border-gold-500/35 overflow-hidden flex flex-col shadow-2xl focus:outline-none"
+            >
+              <div className="px-4 sm:px-5 py-3.5 bg-navy-950 border-b border-gold-500/20 flex items-center justify-between gap-4">
+                <div className="min-w-0">
+                  <p className="text-xs text-gold-300 font-medium tabular-nums truncate">
+                    {activeClipping.type} <span aria-hidden="true">·</span>{' '}
+                    {activeClipping.publication} <span aria-hidden="true">·</span>{' '}
+                    {activeClipping.date}
+                  </p>
+                  <h4 className="font-serif text-base sm:text-lg font-semibold text-white truncate">
+                    {activeClipping.title}
+                  </h4>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={closeClipping}
+                    aria-label="Close press clipping"
+                    className="min-h-[40px] min-w-[40px] flex items-center justify-center p-2 rounded-lg border border-gold-500/35 text-gold-300 hover:bg-gold-500 hover:text-navy-950 transition-colors cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={closeClipping}
-                  aria-label="Close press clipping"
-                  className="min-h-[40px] min-w-[40px] flex items-center justify-center p-2 rounded-lg border border-gold-500/35 text-gold-300 hover:bg-gold-500 hover:text-navy-950 transition-colors cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
 
-            <div className="flex-1 overflow-y-auto p-4 sm:p-5 bg-navy-950 flex flex-col items-center gap-3">
-              <SafeImage
-                src={activeClipping.src}
-                slotKey={activeClipping.slotKey}
-                alt={activeClipping.title}
-                width={995}
-                height={1345}
-                fallbackLabel={activeClipping.title}
-                className="max-h-[68vh] w-auto object-contain rounded-lg border border-gold-500/20"
-              />
-              <p className="text-xs sm:text-sm text-ink-100 text-center max-w-2xl leading-relaxed">
-                {activeClipping.summary}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
+              <div className="flex-1 overflow-y-auto p-4 sm:p-5 bg-navy-950 flex flex-col items-center gap-3">
+                <SafeImage
+                  src={activeClipping.src}
+                  slotKey={activeClipping.slotKey}
+                  alt={activeClipping.title}
+                  width={995}
+                  height={1345}
+                  fallbackLabel={activeClipping.title}
+                  className="max-h-[68vh] w-auto object-contain rounded-lg border border-gold-500/20"
+                />
+                <p className="text-xs sm:text-sm text-ink-100 text-center max-w-2xl leading-relaxed">
+                  {activeClipping.summary}
+                </p>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </SectionReveal>
   );
 }

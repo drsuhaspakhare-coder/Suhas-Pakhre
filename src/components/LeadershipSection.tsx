@@ -72,17 +72,17 @@ export default function LeadershipSection({ onOpenImage }: LeadershipSectionProp
                               delay: idx * 0.04,
                               ease: ACADEMIC_EASE,
                             }}
-                            className={`rounded-xl p-5 border transition-colors h-full ${
+                            className={`group rounded-xl p-5 border transition-all duration-200 h-full hover:-translate-y-0.5 ${
                               isLastOdd ? 'sm:col-span-2' : ''
                             } ${
                               role.highlight
-                                ? 'bg-navy-800/80 border-gold-500/40'
+                                ? 'bg-navy-800/80 border-gold-500/40 hover:border-gold-500/65 shadow-lg'
                                 : 'glass-navy'
                             }`}
                           >
                             <div className="flex items-start gap-3">
                               <ShieldCheck
-                                className="w-4 h-4 text-gold-500 shrink-0 mt-1"
+                                className="w-4 h-4 text-gold-500 group-hover:text-gold-300 group-hover:scale-110 transition-all duration-200 shrink-0 mt-1"
                                 strokeWidth={1.6}
                               />
                               <div className="min-w-0">
@@ -159,10 +159,10 @@ export default function LeadershipSection({ onOpenImage }: LeadershipSectionProp
               {TEACHING_AREAS.map((subject) => (
                 <div
                   key={subject.name}
-                  className={`px-4 py-3.5 rounded-lg text-sm border ${
+                  className={`px-4 py-3.5 rounded-lg text-sm border transition-all duration-200 hover:-translate-y-0.5 ${
                     subject.primary
-                      ? 'bg-navy-800/80 text-gold-300 border-gold-500/40 font-semibold'
-                      : 'bg-navy-900/60 text-white/90 border-gold-500/15 font-medium'
+                      ? 'bg-navy-800/80 text-gold-300 border-gold-500/40 hover:border-gold-300/65 font-semibold'
+                      : 'bg-navy-900/60 text-white/90 border-gold-500/15 hover:border-gold-500/40 hover:text-white font-medium'
                   }`}
                 >
                   {subject.name}

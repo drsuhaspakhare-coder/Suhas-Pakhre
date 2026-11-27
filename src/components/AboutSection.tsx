@@ -18,13 +18,13 @@ export default function AboutSection({ onOpenImage }: AboutSectionProps) {
       <div className="portfolio-container">
         <div className="grid grid-cols-1 lg:grid-cols-[320px_minmax(0,1fr)] xl:grid-cols-[360px_minmax(0,1fr)] gap-8 xl:gap-10 items-start">
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 16, scale: 0.97 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={VIEWPORT_CONFIG}
-            transition={{ duration: 0.35, ease: ACADEMIC_EASE }}
+            transition={{ duration: 0.5, ease: ACADEMIC_EASE }}
             className="lg:sticky lg:top-24 flex justify-center lg:justify-start"
           >
-            <div className="group relative w-full max-w-[320px] sm:max-w-[360px] lg:max-w-none aspect-[1129/1393] rounded-xl overflow-hidden border border-gold-500/25 hover:border-gold-500/50 transition-colors bg-navy-950 shadow-xl">
+            <div className="group relative w-full max-w-[320px] sm:max-w-[360px] lg:max-w-none aspect-[1129/1393] rounded-xl overflow-hidden border border-gold-500/25 hover:border-gold-500/55 transition-colors bg-navy-950 shadow-xl">
               <SafeImage
                 src="/images/about-office-portrait.webp"
                 slotKey="about-office-portrait"
@@ -84,10 +84,10 @@ export default function AboutSection({ onOpenImage }: AboutSectionProps) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={VIEWPORT_CONFIG}
                   transition={{ duration: 0.45, delay: idx * 0.05, ease: ACADEMIC_EASE }}
-                  className="glass-navy rounded-xl p-5 space-y-2 h-full"
+                  className="glass-navy rounded-xl p-5 space-y-2 h-full hover:-translate-y-1 group"
                 >
                   <div className="flex items-baseline gap-2.5">
-                    <span className="font-serif text-sm font-semibold text-gold-500 tabular-nums">
+                    <span className="font-serif text-sm font-semibold text-gold-500 tabular-nums group-hover:text-gold-300 transition-colors">
                       {item.num}.
                     </span>
                     <h3 className="font-serif text-base font-semibold text-white">

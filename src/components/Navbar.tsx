@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '../data/portfolioData';
 import { resolveAssetUrl } from '../utils/assetUrl';
@@ -27,6 +28,12 @@ export default function Navbar() {
   const [activeSubHref, setActiveSubHref] = useState('#home');
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   const syncFromScroll = useCallback(() => {
     const scrollY = window.scrollY;
@@ -97,12 +104,17 @@ export default function Navbar() {
   return (
     <header
       ref={headerRef}
-      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ${
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-navy-950/98 border-b border-gold-500/20 shadow-md'
+          ? 'bg-navy-950/98 border-b border-gold-500/25 shadow-lg'
           : 'bg-navy-900/95 border-b border-gold-500/12'
       }`}
     >
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: smoothProgress }}
+        className="fixed top-0 inset-x-0 h-[2px] origin-left bg-gradient-to-r from-gold-600 via-gold-300 to-gold-500 z-[60] pointer-events-none"
+      />
       <div className="portfolio-container h-[68px] flex items-center justify-between gap-4 lg:gap-8">
         {/* Zone 1: SP Monogram Emblem + Scholar Wordmark */}
         <a
@@ -160,12 +172,14 @@ export default function Navbar() {
                     }`}
                   >
                     <span>{item.label}</span>
-                    <span
-                      aria-hidden="true"
-                      className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-gold-500 transition-opacity duration-200 ${
-                        isActive ? 'opacity-100' : 'opacity-0'
-                      }`}
-                    />
+                    {isActive && (
+                      <motion.span
+                        layoutId="activeNavIndicator"
+                        aria-hidden="true"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-gradient-to-r from-gold-500 via-gold-300 to-gold-500 rounded-full"
+                      />
+                    )}
                   </a>
                   {item.dropdown && (
                     <button
@@ -184,34 +198,42 @@ export default function Navbar() {
                   )}
                 </div>
 
-                {item.dropdown && isOpen && (
-                  <div className="absolute left-0 top-full pt-2 w-60 z-50">
-                    <div className="rounded-xl bg-navy-950/98 backdrop-blur-lg border border-gold-500/25 shadow-2xl py-2">
-                      {item.dropdown.map((sub) => {
-                        const isSubActive = activeSubHref === sub.href;
-                        return (
-                          <a
-                            key={sub.label}
-                            href={sub.href}
-                            aria-current={isSubActive ? 'location' : undefined}
-                            onClick={() => {
-                              setOpenDropdown(null);
-                              setActiveSection(item.href);
-                              setActiveSubHref(sub.href);
-                            }}
-                            className={`block px-4 py-2.5 text-sm transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:bg-navy-800 focus-visible:text-gold-300 ${
-                              isSubActive
-                                ? 'bg-navy-800/80 text-gold-300 font-medium'
-                                : 'text-ink-100 hover:bg-navy-800 hover:text-gold-300'
-                            }`}
-                          >
-                            {sub.label}
-                          </a>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
+                <AnimatePresence>
+                  {item.dropdown && isOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                      transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                      className="absolute left-0 top-full pt-2 w-60 z-50"
+                    >
+                      <div className="rounded-xl bg-navy-950/98 backdrop-blur-lg border border-gold-500/25 shadow-2xl py-2">
+                        {item.dropdown.map((sub) => {
+                          const isSubActive = activeSubHref === sub.href;
+                          return (
+                            <a
+                              key={sub.label}
+                              href={sub.href}
+                              aria-current={isSubActive ? 'location' : undefined}
+                              onClick={() => {
+                                setOpenDropdown(null);
+                                setActiveSection(item.href);
+                                setActiveSubHref(sub.href);
+                              }}
+                              className={`block px-4 py-2.5 text-sm transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:bg-navy-800 focus-visible:text-gold-300 ${
+                                isSubActive
+                                  ? 'bg-navy-800/80 text-gold-300 font-medium'
+                                  : 'text-ink-100 hover:bg-navy-800 hover:text-gold-300'
+                              }`}
+                            >
+                              {sub.label}
+                            </a>
+                          );
+                        })}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}
@@ -250,56 +272,64 @@ export default function Navbar() {
       </div>
 
       {/* Responsive Mobile Navigation Drawer (Covers all 13 Sections) */}
-      {mobileOpen && (
-        <div className="lg:hidden bg-navy-950/98 backdrop-blur-lg border-t border-gold-500/20 px-4 py-4 space-y-4 max-h-[82vh] overflow-y-auto">
-          {NAV_LINKS.map((group) => (
-            <div key={group.label} className="space-y-1">
-              {group.dropdown ? (
-                <>
-                  <p className="px-3 pt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-500">
-                    {group.label}
-                  </p>
-                  {group.dropdown.map((sub) => {
-                    const isSubActive = activeSubHref === sub.href;
-                    return (
-                      <a
-                        key={sub.label}
-                        href={sub.href}
-                        aria-current={isSubActive ? 'location' : undefined}
-                        onClick={() => {
-                          setActiveSection(group.href);
-                          setActiveSubHref(sub.href);
-                          setMobileOpen(false);
-                        }}
-                        className={`flex items-center min-h-[44px] px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                          isSubActive
-                            ? 'bg-navy-800 text-gold-300'
-                            : 'text-ink-100 hover:bg-navy-800 hover:text-white'
-                        }`}
-                      >
-                        {sub.label}
-                      </a>
-                    );
-                  })}
-                </>
-              ) : (
-                <a
-                  href={group.href}
-                  aria-current={activeSection === group.href ? 'location' : undefined}
-                  onClick={() => {
-                    setActiveSection(group.href);
-                    setActiveSubHref(group.href);
-                    setMobileOpen(false);
-                  }}
-                  className="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-sm font-semibold text-gold-300 bg-navy-800/70 border border-gold-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
-                >
-                  {group.label} &amp; Institutional Office
-                </a>
-              )}
-            </div>
-          ))}
-        </div>
-      )}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:hidden bg-navy-950/98 backdrop-blur-lg border-t border-gold-500/20 px-4 py-4 space-y-4 max-h-[82vh] overflow-y-auto"
+          >
+            {NAV_LINKS.map((group) => (
+              <div key={group.label} className="space-y-1">
+                {group.dropdown ? (
+                  <>
+                    <p className="px-3 pt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-500">
+                      {group.label}
+                    </p>
+                    {group.dropdown.map((sub) => {
+                      const isSubActive = activeSubHref === sub.href;
+                      return (
+                        <a
+                          key={sub.label}
+                          href={sub.href}
+                          aria-current={isSubActive ? 'location' : undefined}
+                          onClick={() => {
+                            setActiveSection(group.href);
+                            setActiveSubHref(sub.href);
+                            setMobileOpen(false);
+                          }}
+                          className={`flex items-center min-h-[44px] px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                            isSubActive
+                              ? 'bg-navy-800 text-gold-300'
+                              : 'text-ink-100 hover:bg-navy-800 hover:text-white'
+                          }`}
+                        >
+                          {sub.label}
+                        </a>
+                      );
+                    })}
+                  </>
+                ) : (
+                  <a
+                    href={group.href}
+                    aria-current={activeSection === group.href ? 'location' : undefined}
+                    onClick={() => {
+                      setActiveSection(group.href);
+                      setActiveSubHref(group.href);
+                      setMobileOpen(false);
+                    }}
+                    className="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-sm font-semibold text-gold-300 bg-navy-800/70 border border-gold-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
+                  >
+                    {group.label} &amp; Institutional Office
+                  </a>
+                )}
+              </div>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

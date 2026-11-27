@@ -45,7 +45,7 @@ export default function AwardsSection({ onOpenPhoto }: AwardsSectionProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_CONFIG}
               transition={{ duration: 0.48, delay: idx * 0.05, ease: ACADEMIC_EASE }}
-              className="glass-navy rounded-xl overflow-hidden flex flex-col h-full"
+              className="group/card glass-navy rounded-xl overflow-hidden flex flex-col h-full hover:-translate-y-1"
             >
               <div className="relative group aspect-[4/3] bg-navy-950 overflow-hidden border-b border-gold-500/15">
                 <SafeImage
@@ -79,9 +79,15 @@ export default function AwardsSection({ onOpenPhoto }: AwardsSectionProps) {
                 <button
                   type="button"
                   onClick={() => handleInspectPhoto(award.imageSlot)}
-                  className="self-start min-h-[36px] text-xs font-semibold text-gold-300 hover:text-white transition-colors cursor-pointer"
+                  className="self-start inline-flex items-center gap-1 min-h-[36px] text-xs font-semibold text-gold-300 hover:text-white transition-colors cursor-pointer"
                 >
-                  View Certificate →
+                  <span>View Certificate</span>
+                  <span
+                    aria-hidden="true"
+                    className="transition-transform duration-200 group-hover/card:translate-x-1"
+                  >
+                    →
+                  </span>
                 </button>
               </div>
             </motion.div>

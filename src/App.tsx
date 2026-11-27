@@ -4,7 +4,7 @@
  */
 
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
-import { MotionConfig } from 'framer-motion';
+import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { GALLERY_PHOTOS, PROFILE, SITE_URL } from './data/portfolioData';
 import { PortfolioProvider } from './context/PortfolioContext';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -61,7 +61,12 @@ function AppContent() {
       <AmbientBokehCanvas />
       <div className="relative z-10">
         <Navbar />
-        <main id="main-content">
+        <motion.main
+          id="main-content"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+        >
           <Hero onOpenImage={handleOpenImage} />
           <AboutSection onOpenImage={handleOpenImage} />
           <CareerStats />
@@ -74,19 +79,21 @@ function AppContent() {
           <GallerySection onOpenPhoto={(idx) => setLightboxIndex(idx)} />
           <MediaSection />
           <ContactSection />
-        </main>
+        </motion.main>
         <Footer />
       </div>
       <FloatingDock />
       <Suspense fallback={null}>
-        {(lightboxIndex !== null || standalonePhoto !== null) && (
-          <LightboxModal
-            lightboxIndex={lightboxIndex}
-            standalonePhoto={standalonePhoto}
-            onClose={handleCloseLightbox}
-            setLightboxIndex={setLightboxIndex}
-          />
-        )}
+        <AnimatePresence>
+          {(lightboxIndex !== null || standalonePhoto !== null) && (
+            <LightboxModal
+              lightboxIndex={lightboxIndex}
+              standalonePhoto={standalonePhoto}
+              onClose={handleCloseLightbox}
+              setLightboxIndex={setLightboxIndex}
+            />
+          )}
+        </AnimatePresence>
       </Suspense>
     </div>
   );

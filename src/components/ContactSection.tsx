@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Copy, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { usePortfolio } from '../context/PortfolioContext';
 import { isValidEmailInput } from '../utils/security';
-import ScrollReveal, { SectionReveal } from './ScrollReveal';
+import ScrollReveal, { ACADEMIC_EASE, SectionReveal } from './ScrollReveal';
 
 interface InquiryFormState {
   name: string;
@@ -253,18 +254,24 @@ export default function ContactSection() {
             </div>
 
             <form onSubmit={handleInquirySubmit} noValidate className="space-y-4">
-              {submitStatus && (
-                <div
-                  role={submitStatus.type === 'error' ? 'alert' : 'status'}
-                  className={`rounded-lg px-4 py-3 text-xs sm:text-sm leading-relaxed border ${
-                    submitStatus.type === 'error'
-                      ? 'bg-red-950/75 border-red-400/50 text-red-100'
-                      : 'bg-emerald-950/70 border-emerald-400/45 text-emerald-100'
-                  }`}
-                >
-                  {submitStatus.message}
-                </div>
-              )}
+              <AnimatePresence>
+                {submitStatus && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2, ease: ACADEMIC_EASE }}
+                    role={submitStatus.type === 'error' ? 'alert' : 'status'}
+                    className={`rounded-lg px-4 py-3 text-xs sm:text-sm leading-relaxed border ${
+                      submitStatus.type === 'error'
+                        ? 'bg-red-950/75 border-red-400/50 text-red-100'
+                        : 'bg-emerald-950/70 border-emerald-400/45 text-emerald-100'
+                    }`}
+                  >
+                    {submitStatus.message}
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -373,7 +380,7 @@ export default function ContactSection() {
               <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
                 <button
                   type="submit"
-                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-gold-500 text-navy-950 font-semibold text-sm hover:bg-gold-300 transition-colors cursor-pointer whitespace-nowrap"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-gold-500 text-navy-950 font-semibold text-sm hover:bg-gold-300 hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap"
                 >
                   <Send className="w-4 h-4" />
                   <span>Open in Email Client</span>
@@ -381,7 +388,7 @@ export default function ContactSection() {
                 <button
                   type="button"
                   onClick={() => void handleCopyInquiry()}
-                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-gold-500/35 text-gold-300 font-medium text-sm hover:bg-gold-500 hover:text-navy-950 transition-colors cursor-pointer whitespace-nowrap"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-gold-500/35 text-gold-300 font-medium text-sm hover:bg-gold-500 hover:text-navy-950 hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap"
                 >
                   {copiedInquiry ? (
                     <>

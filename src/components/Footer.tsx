@@ -70,7 +70,7 @@ export default function Footer() {
                 <a
                   key={link.label}
                   href={link.href}
-                  className="py-0.5 hover:text-gold-300 transition-colors truncate"
+                  className="py-0.5 hover:text-gold-300 hover:translate-x-0.5 transition-all truncate"
                 >
                   {link.label}
                 </a>

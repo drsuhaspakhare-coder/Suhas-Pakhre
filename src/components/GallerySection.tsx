@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
 import { ChevronDown, ChevronUp, ZoomIn } from 'lucide-react';
 import type { GalleryPhoto } from '../data/portfolioData';
 import { usePortfolio } from '../context/PortfolioContext';
 import SafeImage from './SafeImage';
-import ScrollReveal, { SectionReveal } from './ScrollReveal';
+import ScrollReveal, { ACADEMIC_EASE, SectionReveal, VIEWPORT_CONFIG } from './ScrollReveal';
 
 const CATEGORIES: Array<'All' | GalleryPhoto['category']> = [
   'All',
@@ -79,20 +80,30 @@ export default function GallerySection({ onOpenPhoto }: GallerySectionProps) {
                   setSelectedCategory(cat);
                   setShowAll(false);
                 }}
-                className={`min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
+                className={`relative min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 ${
                   active
-                    ? 'bg-gold-500 text-navy-950 font-semibold'
+                    ? 'text-navy-950 font-semibold'
                     : 'bg-navy-800/60 text-ink-100 border border-gold-500/18 hover:border-gold-500/45 hover:text-white'
                 }`}
               >
-                {cat} ({count})
+                {active && (
+                  <motion.span
+                    layoutId="galleryCategoryHighlight"
+                    aria-hidden="true"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-lg bg-gold-500"
+                  />
+                )}
+                <span className="relative z-10">
+                  {cat} ({count})
+                </span>
               </button>
             );
           })}
         </div>
 
         <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {visiblePhotos.map((photo) => {
+          {visiblePhotos.map((photo, idx) => {
             const globalIndex = allGalleryPhotos.findIndex((p) => p.id === photo.id);
             const isCertificate = photo.category === 'Awards & Certificates';
             const isPress = photo.category === 'Media & Press';
@@ -103,9 +114,17 @@ export default function GallerySection({ onOpenPhoto }: GallerySectionProps) {
                 : 'w-full h-full object-cover object-[50%_20%] group-hover:scale-105 transition-transform duration-300';
 
             return (
-              <figure
+              <motion.figure
                 key={photo.id}
-                className="group relative aspect-[4/3] rounded-xl overflow-hidden border border-gold-500/20 hover:border-gold-500/55 bg-navy-950 transition-colors m-0"
+                initial={{ opacity: 0, y: 16, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={VIEWPORT_CONFIG}
+                transition={{
+                  duration: 0.36,
+                  delay: Math.min((idx % 4) * 0.05, 0.2),
+                  ease: ACADEMIC_EASE,
+                }}
+                className="group relative aspect-[4/3] rounded-xl overflow-hidden border border-gold-500/20 hover:border-gold-500/55 bg-navy-950 transition-all duration-250 hover:-translate-y-0.5 hover:shadow-xl m-0"
               >
                 <SafeImage
                   src={photo.src}
@@ -134,7 +153,7 @@ export default function GallerySection({ onOpenPhoto }: GallerySectionProps) {
                     </p>
                   </div>
                 </figcaption>
-              </figure>
+              </motion.figure>
             );
           })}
         </div>

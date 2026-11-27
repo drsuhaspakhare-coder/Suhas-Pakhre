@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ZoomIn } from 'lucide-react';
 import {
   ACTIVITIES_HIGHLIGHTS,
@@ -56,7 +56,7 @@ export default function ActivitiesSection({ onOpenImage }: ActivitiesSectionProp
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_CONFIG}
               transition={{ duration: 0.48, delay: idx * 0.06, ease: ACADEMIC_EASE }}
-              className="glass-navy rounded-xl overflow-hidden flex flex-col h-full"
+              className="glass-navy rounded-xl overflow-hidden flex flex-col h-full hover:-translate-y-1"
             >
               <div className="group relative aspect-[4/3] bg-navy-950 overflow-hidden border-b border-gold-500/15">
                 <SafeImage
@@ -115,43 +115,54 @@ export default function ActivitiesSection({ onOpenImage }: ActivitiesSectionProp
                     type="button"
                     aria-pressed={active}
                     onClick={() => setSelectedFilter(cat)}
-                    className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 ${
+                    className={`relative min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 ${
                       active
-                        ? 'bg-gold-500 text-navy-950 font-semibold'
+                        ? 'text-navy-950 font-semibold'
                         : 'bg-navy-900/70 text-ink-100 border border-gold-500/20 hover:border-gold-500/45 hover:text-white'
                     }`}
                   >
-                    {cat}
+                    {active && (
+                      <motion.span
+                        layoutId="activityCategoryHighlight"
+                        aria-hidden="true"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 rounded-lg bg-gold-500"
+                      />
+                    )}
+                    <span className="relative z-10">{cat}</span>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filteredActivities.map((act, idx) => (
-              <motion.div
-                key={act.id}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={VIEWPORT_CONFIG}
-                transition={{ duration: 0.42, delay: idx * 0.04, ease: ACADEMIC_EASE }}
-                className="glass-navy rounded-xl p-5 space-y-2 flex flex-col justify-between h-full"
-              >
-                <div className="space-y-1.5">
-                  <p className="text-xs font-medium text-gold-300 tabular-nums">
-                    {act.date} <span aria-hidden="true">·</span> {act.category}
+          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <AnimatePresence mode="popLayout">
+              {filteredActivities.map((act, idx) => (
+                <motion.div
+                  key={act.id}
+                  layout
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.3, delay: idx * 0.03, ease: ACADEMIC_EASE }}
+                  className="glass-navy rounded-xl p-5 space-y-2 flex flex-col justify-between h-full hover:-translate-y-0.5"
+                >
+                  <div className="space-y-1.5">
+                    <p className="text-xs font-medium text-gold-300 tabular-nums">
+                      {act.date} <span aria-hidden="true">·</span> {act.category}
+                    </p>
+                    <h4 className="font-serif text-base font-semibold text-white leading-snug">
+                      {act.title}
+                    </h4>
+                  </div>
+                  <p className="text-xs sm:text-sm text-ink-100 leading-relaxed pt-1">
+                    {act.detail}
                   </p>
-                  <h4 className="font-serif text-base font-semibold text-white leading-snug">
-                    {act.title}
-                  </h4>
-                </div>
-                <p className="text-xs sm:text-sm text-ink-100 leading-relaxed pt-1">
-                  {act.detail}
-                </p>
-              </motion.div>
-            ))}
-          </div>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </motion.div>
         </ScrollReveal>
 
         {/* Preserved Recent Institutional Milestones Strip */}
