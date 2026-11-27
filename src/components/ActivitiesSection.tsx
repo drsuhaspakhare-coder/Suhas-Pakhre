@@ -34,8 +34,8 @@ export default function ActivitiesSection({ onOpenImage }: ActivitiesSectionProp
 
   return (
     <SectionReveal id="activities" className="py-12 sm:py-14 lg:py-16 border-t border-gold-500/12">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8 sm:space-y-10">
-        <ScrollReveal className="text-center max-w-2xl mx-auto space-y-1.5">
+      <div className="portfolio-container space-y-8 sm:space-y-10">
+        <ScrollReveal className="text-center max-w-3xl mx-auto space-y-1.5">
           <span className="block text-xs font-medium uppercase tracking-[0.18em] text-gold-500">
             10 · Engagement &amp; Impact
           </span>

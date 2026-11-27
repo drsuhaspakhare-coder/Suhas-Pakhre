@@ -30,10 +30,10 @@ export default function Footer() {
 
   return (
     <footer className="bg-navy-950 border-t border-gold-500/15 pt-12 pb-8">
-      <ScrollReveal y={14} className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-gold-500/12">
+      <ScrollReveal y={14} className="portfolio-container">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-gold-500/12">
           {/* Column 1: Academic Identity */}
-          <div className="md:col-span-5 space-y-3">
+          <div className="sm:col-span-2 lg:col-span-5 space-y-3">
             <div className="flex items-center gap-3">
               <span className="w-10 h-10 rounded-xl bg-[#FCF8ED] border border-gold-500/60 p-1 shadow-sm flex items-center justify-center shrink-0">
                 <img
@@ -58,7 +58,7 @@ export default function Footer() {
           </div>
 
           {/* Column 2: Complete 13-Section Portfolio Navigation */}
-          <div className="md:col-span-4 space-y-3">
+          <div className="lg:col-span-4 space-y-3">
             <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-gold-500">
               Portfolio Directory
             </h2>
@@ -79,7 +79,7 @@ export default function Footer() {
           </div>
 
           {/* Column 3: Institutional Contact */}
-          <div className="md:col-span-3 space-y-3">
+          <div className="lg:col-span-3 space-y-3">
             <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-gold-500">
               Institutional Office
             </h2>

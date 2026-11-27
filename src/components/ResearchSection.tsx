@@ -18,8 +18,8 @@ export default function ResearchSection({ onOpenImage }: ResearchSectionProps) {
     <>
       {/* 04 · Research Interests */}
       <SectionReveal id="research" className="py-12 sm:py-14 lg:py-16 border-t border-gold-500/12">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-          <ScrollReveal className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 space-y-1.5">
+        <div className="portfolio-container">
+          <ScrollReveal className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 space-y-1.5">
             <span className="block text-xs font-medium uppercase tracking-[0.18em] text-gold-500">
               04 · Domain Expertise
             </span>
@@ -32,7 +32,7 @@ export default function ResearchSection({ onOpenImage }: ResearchSectionProps) {
             </p>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 min-[375px]:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {RESEARCH_INTERESTS.map((area, idx) => (
               <motion.div
                 key={area.id}
@@ -86,8 +86,8 @@ export default function ResearchSection({ onOpenImage }: ResearchSectionProps) {
         id="international-exposure"
         className="py-12 sm:py-14 lg:py-16 bg-navy-850/40 border-t border-gold-500/12"
       >
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-          <ScrollReveal className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 space-y-1.5">
+        <div className="portfolio-container">
+          <ScrollReveal className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 space-y-1.5">
             <span className="block text-xs font-medium uppercase tracking-[0.18em] text-gold-500">
               05 · Global Conferences
             </span>
@@ -100,8 +100,8 @@ export default function ResearchSection({ onOpenImage }: ResearchSectionProps) {
             </p>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <ScrollReveal className="lg:col-span-5 flex justify-center lg:justify-start">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(300px,380px)_minmax(0,1fr)] xl:grid-cols-[420px_minmax(0,1fr)] gap-6 lg:gap-8 items-center">
+            <ScrollReveal className="flex justify-center lg:justify-start">
               <div className="group relative w-full max-w-[380px] lg:max-w-none rounded-xl overflow-hidden border border-gold-500/25 hover:border-gold-500/50 transition-colors bg-navy-950 shadow-xl aspect-[1175/1155]">
                 <SafeImage
                   src="/images/intl-exposure.webp"
@@ -131,7 +131,7 @@ export default function ResearchSection({ onOpenImage }: ResearchSectionProps) {
               </div>
             </ScrollReveal>
 
-            <div className="lg:col-span-7 flex flex-col justify-between gap-5">
+            <div className="min-w-0 flex flex-col justify-between gap-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 flex-1">
                 {INTERNATIONAL_EXPOSURE.map((item, idx) => (
                   <motion.div

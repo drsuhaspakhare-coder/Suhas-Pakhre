@@ -28,8 +28,8 @@ export default function LeadershipSection({ onOpenImage }: LeadershipSectionProp
         id="leadership"
         className="py-12 sm:py-14 lg:py-16 bg-navy-850/40 border-t border-gold-500/12"
       >
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-          <ScrollReveal className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 space-y-1.5">
+        <div className="portfolio-container">
+          <ScrollReveal className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 space-y-1.5">
             <span className="block text-xs font-medium uppercase tracking-[0.18em] text-gold-500">
               07 · Governance &amp; Service
             </span>
@@ -42,8 +42,8 @@ export default function LeadershipSection({ onOpenImage }: LeadershipSectionProp
             </p>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-8 space-y-7">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_400px] gap-8 items-start">
+            <div className="min-w-0 space-y-7">
               {LEADERSHIP_GROUPS.map((groupName) => {
                 const roles = LEADERSHIP_ROLES.filter((r) => r.group === groupName);
                 return (
@@ -103,7 +103,7 @@ export default function LeadershipSection({ onOpenImage }: LeadershipSectionProp
               })}
             </div>
 
-            <ScrollReveal delay={0.08} className="lg:col-span-4 lg:sticky lg:top-24">
+            <ScrollReveal delay={0.08} className="lg:sticky lg:top-24">
               <div className="group relative w-full max-w-[380px] mx-auto lg:max-w-none rounded-xl overflow-hidden border border-gold-500/25 hover:border-gold-500/50 transition-colors bg-navy-950 shadow-xl aspect-[4/3]">
                 <SafeImage
                   src="/images/gallery-04.webp"
@@ -138,7 +138,7 @@ export default function LeadershipSection({ onOpenImage }: LeadershipSectionProp
 
       {/* 08 · Teaching Experience */}
       <SectionReveal id="teaching" className="py-12 sm:py-14 lg:py-16 border-t border-gold-500/12">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="portfolio-container">
           <ScrollReveal className="glass-navy rounded-xl p-6 sm:p-8 lg:p-10 space-y-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="space-y-1.5">
@@ -155,7 +155,7 @@ export default function LeadershipSection({ onOpenImage }: LeadershipSectionProp
               </div>
             </div>
 
-            <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
               {TEACHING_AREAS.map((subject) => (
                 <div
                   key={subject.name}

@@ -155,8 +155,8 @@ export default function ContactSection() {
 
   return (
     <SectionReveal id="contact" className="py-12 sm:py-14 lg:py-16 border-t border-gold-500/12">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-        <ScrollReveal className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+      <div className="portfolio-container">
+        <ScrollReveal className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
           <span className="block text-xs font-medium uppercase tracking-[0.18em] text-gold-500">
             13 · Academic Inquiries
           </span>
@@ -173,7 +173,7 @@ export default function ContactSection() {
           {/* Verified Institutional Office Details */}
           <ScrollReveal
             delay={0.04}
-            className="lg:col-span-5 glass-navy rounded-xl p-5 sm:p-8 flex flex-col justify-between space-y-6"
+            className="lg:col-span-5 glass-navy rounded-xl p-4 sm:p-6 lg:p-8 flex flex-col justify-between space-y-6"
           >
             <div className="space-y-5">
               <div>
@@ -241,7 +241,7 @@ export default function ContactSection() {
           {/* Direct Academic Inquiry Form */}
           <ScrollReveal
             delay={0.05}
-            className="lg:col-span-7 glass-navy rounded-xl p-5 sm:p-8 flex flex-col justify-between space-y-5"
+            className="lg:col-span-7 glass-navy rounded-xl p-4 sm:p-6 lg:p-8 flex flex-col justify-between space-y-5"
           >
             <div className="space-y-1">
               <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold-500">

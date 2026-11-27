@@ -30,7 +30,7 @@ export default function PublicationsSection() {
 
   return (
     <SectionReveal id="publications" className="py-12 sm:py-14 lg:py-16 border-t border-gold-500/12">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="portfolio-container">
         <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-6 sm:mb-8">
           <div className="space-y-1.5">
             <span className="block text-xs font-medium uppercase tracking-[0.18em] text-gold-500">
@@ -39,13 +39,13 @@ export default function PublicationsSection() {
             <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold text-white tracking-tight text-balance">
               Research <span className="gold-text-gradient">Publications</span>
             </h2>
-            <p className="text-sm text-ink-100 max-w-2xl">
+            <p className="text-sm text-ink-100 max-w-3xl">
               10 documented research titles from 25 papers across national and international
               academic forums, alongside 33 authored or edited books and 3 patents.
             </p>
           </div>
 
-          <div className="relative w-full md:w-80 shrink-0">
+          <div className="relative w-full md:w-80 lg:w-96 shrink-0">
             <Search className="w-4 h-4 text-gold-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
@@ -115,7 +115,7 @@ export default function PublicationsSection() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             {filtered.map((paper, idx) => {
               const safeUrl = isSafeHttpUrl(paper.url);
               return (

@@ -85,6 +85,35 @@
   font-variant-numeric: tabular-nums;
 }
 
+.portfolio-container {
+  width: min(100% - 28px, 1680px);
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .portfolio-container {
+    width: min(100% - 40px, 1680px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .portfolio-container {
+    width: min(100% - 56px, 1680px);
+  }
+}
+
+@media (min-width: 1536px) {
+  .portfolio-container {
+    width: min(100% - 72px, 1760px);
+  }
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 20px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -32,7 +32,7 @@ export default function MediaSection() {
 
   return (
     <SectionReveal id="media" className="py-12 sm:py-14 lg:py-16 border-t border-gold-500/12">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+      <div className="portfolio-container space-y-8">
         <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div className="space-y-1.5">
             <span className="block text-xs font-medium uppercase tracking-[0.18em] text-gold-500">
@@ -42,7 +42,7 @@ export default function MediaSection() {
               Media Coverage and{' '}
               <span className="gold-text-gradient">Contributed Articles</span>
             </h2>
-            <p className="text-sm text-ink-100 max-w-2xl">
+            <p className="text-sm text-ink-100 max-w-3xl">
               Published newspaper features, institutional milestones, and management articles
               authored or edited by Dr. Suhas Babasaheb Pakhare
             </p>

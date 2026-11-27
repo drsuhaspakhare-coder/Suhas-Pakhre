@@ -93,8 +93,8 @@ function AnimatedNumber({
 export default function CareerStats() {
   return (
     <SectionReveal id="highlights" className="py-12 sm:py-14 lg:py-16 border-t border-gold-500/12">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-        <ScrollReveal className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 space-y-1.5">
+      <div className="portfolio-container">
+        <ScrollReveal className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 space-y-1.5">
           <span className="block text-xs font-medium uppercase tracking-[0.18em] text-gold-500">
             02 · Academic Record
           </span>
@@ -141,7 +141,7 @@ export default function CareerStats() {
           <div className="h-px flex-1 bg-gold-500/15" />
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
           {IMPACT_STATS.map((stat, idx) => {
             const Icon = ICONS[stat.icon];
             return (

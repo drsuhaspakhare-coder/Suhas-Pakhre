@@ -36,16 +36,16 @@ interface HeroProps {
 export default function Hero({ onOpenImage }: HeroProps) {
   return (
     <section id="home" className="relative pt-24 pb-10 sm:pt-24 sm:pb-12 lg:pt-24 lg:pb-12">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
+      <div className="portfolio-container">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(300px,380px)_minmax(0,1fr)] xl:grid-cols-[420px_minmax(0,1fr)] gap-7 lg:gap-10 xl:gap-12 items-center">
           {/* Left Side: Professional Profile Photograph */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 flex justify-center lg:justify-start"
+            className="flex justify-center lg:justify-start"
           >
-            <div className="group relative w-full max-w-[320px] sm:max-w-[360px] lg:max-w-[400px] rounded-xl overflow-hidden border border-gold-500/25 hover:border-gold-500/50 transition-colors bg-navy-800/40 shadow-xl">
+            <div className="group relative w-full max-w-[340px] sm:max-w-[380px] lg:max-w-none rounded-xl overflow-hidden border border-gold-500/25 hover:border-gold-500/50 transition-colors bg-navy-800/40 shadow-xl">
               <div className="aspect-[1168/1215] w-full overflow-hidden">
                 <SafeImage
                   src="/images/director-hero.webp"
@@ -96,14 +96,14 @@ export default function Hero({ onOpenImage }: HeroProps) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 space-y-4 text-left"
+            className="min-w-0 space-y-4 text-left"
           >
             <div className="space-y-2">
               <p className="text-xs font-medium uppercase tracking-[0.16em] text-gold-500">
                 {PROFILE.roleBadge} · {PROFILE.location}
               </p>
 
-              <h1 className="font-serif text-[26px] min-[375px]:text-3xl sm:text-4xl lg:text-[40px] font-semibold text-white leading-[1.15] tracking-tight text-balance">
+              <h1 className="font-serif text-[26px] min-[375px]:text-3xl sm:text-4xl xl:text-[44px] font-semibold text-white leading-[1.14] tracking-tight text-balance">
                 {PROFILE.name}
               </h1>
 

@@ -15,16 +15,16 @@ export default function AboutSection({ onOpenImage }: AboutSectionProps) {
       id="about"
       className="py-12 sm:py-14 lg:py-16 bg-navy-850/40 border-t border-gold-500/12"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <div className="portfolio-container">
+        <div className="grid grid-cols-1 lg:grid-cols-[320px_minmax(0,1fr)] xl:grid-cols-[360px_minmax(0,1fr)] gap-8 xl:gap-10 items-start">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ duration: 0.35, ease: ACADEMIC_EASE }}
-            className="lg:col-span-4 lg:sticky lg:top-24 flex justify-center lg:justify-start"
+            className="lg:sticky lg:top-24 flex justify-center lg:justify-start"
           >
-            <div className="group relative w-full max-w-[320px] sm:max-w-[350px] lg:max-w-none aspect-[1129/1393] rounded-xl overflow-hidden border border-gold-500/25 hover:border-gold-500/50 transition-colors bg-navy-950 shadow-xl">
+            <div className="group relative w-full max-w-[320px] sm:max-w-[360px] lg:max-w-none aspect-[1129/1393] rounded-xl overflow-hidden border border-gold-500/25 hover:border-gold-500/50 transition-colors bg-navy-950 shadow-xl">
               <SafeImage
                 src="/images/about-office-portrait.webp"
                 slotKey="about-office-portrait"
@@ -59,7 +59,7 @@ export default function AboutSection({ onOpenImage }: AboutSectionProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ duration: 0.5, delay: 0.06, ease: ACADEMIC_EASE }}
-            className="lg:col-span-8 flex flex-col justify-between space-y-6"
+            className="min-w-0 flex flex-col justify-between space-y-6"
           >
             <div className="space-y-3">
               <span className="block text-xs font-medium uppercase tracking-[0.18em] text-gold-500">
@@ -76,7 +76,7 @@ export default function AboutSection({ onOpenImage }: AboutSectionProps) {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-5">
               {ABOUT_DETAILS.map((item, idx) => (
                 <motion.div
                   key={item.num}

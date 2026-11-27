@@ -46,7 +46,7 @@ export default function GallerySection({ onOpenPhoto }: GallerySectionProps) {
 
   return (
     <SectionReveal id="gallery" className="py-12 sm:py-14 lg:py-16 border-t border-gold-500/12">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="portfolio-container">
         <ScrollReveal className="mb-8">
           <div className="space-y-1.5">
             <span className="block text-xs font-medium uppercase tracking-[0.18em] text-gold-500 tabular-nums">
@@ -55,7 +55,7 @@ export default function GallerySection({ onOpenPhoto }: GallerySectionProps) {
             <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold text-white tracking-tight text-balance">
               Photo <span className="gold-text-gradient">Gallery</span>
             </h2>
-            <p className="text-sm text-ink-100 max-w-2xl">
+            <p className="text-sm text-ink-100 max-w-3xl">
               Academic programmes, campus cohorts, guest felicitations, press features and award
               ceremonies
             </p>
@@ -91,7 +91,7 @@ export default function GallerySection({ onOpenPhoto }: GallerySectionProps) {
           })}
         </div>
 
-        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {visiblePhotos.map((photo) => {
             const globalIndex = allGalleryPhotos.findIndex((p) => p.id === photo.id);
             const isCertificate = photo.category === 'Awards & Certificates';

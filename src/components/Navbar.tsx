@@ -103,7 +103,7 @@ export default function Navbar() {
           : 'bg-navy-900/95 border-b border-gold-500/12'
       }`}
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-[68px] flex items-center justify-between gap-4 lg:gap-8">
+      <div className="portfolio-container h-[68px] flex items-center justify-between gap-4 lg:gap-8">
         {/* Zone 1: SP Monogram Emblem + Scholar Wordmark */}
         <a
           href="#home"
@@ -133,7 +133,7 @@ export default function Navbar() {
 
         {/* Zone 2: Clean Unboxed Typography Navigation with Accessible Dropdowns */}
         <nav
-          className="hidden lg:flex items-center gap-5 xl:gap-7"
+          className="hidden lg:flex items-center gap-5 xl:gap-8"
           aria-label="Primary Navigation"
         >
           {dropdownItems.map((item) => {
