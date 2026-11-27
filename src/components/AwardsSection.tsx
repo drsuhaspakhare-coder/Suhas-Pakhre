@@ -52,6 +52,8 @@ export default function AwardsSection({ onOpenPhoto }: AwardsSectionProps) {
                   src={award.imageSrc}
                   slotKey={award.imageSlot}
                   alt={award.title}
+                  width={1200}
+                  height={900}
                   variant="award"
                   onInspect={() => handleInspectPhoto(award.imageSlot)}
                   inspectLabel={`Inspect ${award.title}`}
@@ -64,7 +66,7 @@ export default function AwardsSection({ onOpenPhoto }: AwardsSectionProps) {
                 </span>
               </div>
 
-              <div className="p-5 flex-1 flex flex-col justify-between">
+              <div className="p-5 flex-1 flex flex-col justify-between gap-3">
                 <div className="space-y-1.5">
                   <p className="text-xs font-medium text-gold-300 tabular-nums">
                     {award.year} <span aria-hidden="true">·</span> {award.issuer}
@@ -72,7 +74,15 @@ export default function AwardsSection({ onOpenPhoto }: AwardsSectionProps) {
                   <h3 className="font-serif text-base font-semibold text-white leading-snug">
                     {award.title}
                   </h3>
+                  <p className="text-xs text-ink-100 leading-relaxed pt-1">{award.description}</p>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => handleInspectPhoto(award.imageSlot)}
+                  className="self-start min-h-[36px] text-xs font-semibold text-gold-300 hover:text-white transition-colors cursor-pointer"
+                >
+                  View Certificate →
+                </button>
               </div>
             </motion.div>
           ))}

@@ -1,6 +1,10 @@
 import { motion } from 'framer-motion';
 import { Award, Globe, MapPin } from 'lucide-react';
-import { INTERNATIONAL_EXPOSURE, RESEARCH_INTERESTS } from '../data/portfolioData';
+import {
+  INTERNATIONAL_EXPOSURE,
+  RESEARCH_CONTRIBUTIONS,
+  RESEARCH_INTERESTS,
+} from '../data/portfolioData';
 import SafeImage from './SafeImage';
 import ScrollReveal, { ACADEMIC_EASE, SectionReveal, VIEWPORT_CONFIG } from './ScrollReveal';
 
@@ -39,6 +43,33 @@ export default function ResearchSection() {
                 <h3 className="text-sm sm:text-base font-medium text-white leading-snug">
                   {area.title}
                 </h3>
+              </motion.div>
+            ))}
+          </div>
+
+          <ScrollReveal delay={0.05} className="mt-10 sm:mt-12 mb-5 flex items-center gap-4">
+            <div className="h-px flex-1 bg-gold-500/15" />
+            <span className="text-xs font-medium uppercase tracking-[0.16em] text-gold-500 text-center">
+              Research Contributions, Doctoral Guidance &amp; Consultancy
+            </span>
+            <div className="h-px flex-1 bg-gold-500/15" />
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {RESEARCH_CONTRIBUTIONS.map((item, idx) => (
+              <motion.div
+                key={item.label}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={VIEWPORT_CONFIG}
+                transition={{ duration: 0.45, delay: idx * 0.05, ease: ACADEMIC_EASE }}
+                className="glass-navy rounded-xl p-5 space-y-2 h-full"
+              >
+                <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-gold-500">
+                  {item.label}
+                </p>
+                <h3 className="font-serif text-lg font-semibold text-white">{item.value}</h3>
+                <p className="text-xs sm:text-sm text-ink-100 leading-relaxed">{item.detail}</p>
               </motion.div>
             ))}
           </div>

@@ -1,11 +1,11 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, type ReactNode } from 'react';
 import { resolveAssetUrl } from '../utils/assetUrl';
 import { GALLERY_PHOTOS, type GalleryPhoto } from '../data/portfolioData';
 import { sanitizeContactRecord, type SanitizedContact } from '../utils/security';
 
 export type EditableContact = SanitizedContact;
 
-const CONTACT_STORAGE_KEY = 'pakhare_portfolio_contact_v1';
+const LEGACY_CONTACT_STORAGE_KEY = 'pakhare_portfolio_contact_v1';
 const LEGACY_THEME_STORAGE_KEY = 'pakhare_portfolio_theme_v2';
 
 const THEME_VAR_NAMES = [
@@ -33,7 +33,6 @@ interface PortfolioContextValue {
     defaultSrc: string | null | undefined
   ) => string | null;
   contactInfo: EditableContact;
-  updateContactInfo: (next: EditableContact) => void;
 }
 
 const PortfolioContext = createContext<PortfolioContextValue | null>(null);
@@ -45,11 +44,12 @@ export function PortfolioProvider({
   initialContact: EditableContact;
   children: ReactNode;
 }) {
-  const normalizedDefaults = sanitizeContactRecord(initialContact, initialContact);
+  const contactInfo = sanitizeContactRecord(initialContact, initialContact);
 
   useEffect(() => {
     try {
       window.localStorage.removeItem(LEGACY_THEME_STORAGE_KEY);
+      window.localStorage.removeItem(LEGACY_CONTACT_STORAGE_KEY);
     } catch {
       // ignore storage errors
     }
@@ -59,35 +59,11 @@ export function PortfolioProvider({
     }
   }, []);
 
-  const [contactInfo, setContactInfo] = useState<EditableContact>(() => {
-    if (typeof window === 'undefined') return normalizedDefaults;
-    try {
-      const saved = window.localStorage.getItem(CONTACT_STORAGE_KEY);
-      if (saved) {
-        const parsed: unknown = JSON.parse(saved);
-        return sanitizeContactRecord(parsed, normalizedDefaults);
-      }
-    } catch {
-      // ignore malformed storage entries and fall back to verified defaults
-    }
-    return normalizedDefaults;
-  });
-
   const getResolvedSrc = (
     _slotKey: string | null | undefined,
     defaultSrc: string | null | undefined
   ): string | null => {
     return resolveAssetUrl(defaultSrc);
-  };
-
-  const updateContactInfo = (next: EditableContact) => {
-    const sanitized = sanitizeContactRecord(next, normalizedDefaults);
-    setContactInfo(sanitized);
-    try {
-      window.localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(sanitized));
-    } catch {
-      // ignore storage errors
-    }
   };
 
   return (
@@ -96,7 +72,6 @@ export function PortfolioProvider({
         allGalleryPhotos: GALLERY_PHOTOS,
         getResolvedSrc,
         contactInfo,
-        updateContactInfo,
       }}
     >
       {children}

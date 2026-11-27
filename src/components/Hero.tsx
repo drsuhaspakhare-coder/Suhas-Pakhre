@@ -1,7 +1,9 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, BookOpen, Globe, GraduationCap, Mail } from 'lucide-react';
+import { ArrowRight, BookOpen, Download, Globe, GraduationCap, Mail } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import { resolveAssetUrl } from '../utils/assetUrl';
 import SafeImage from './SafeImage';
+import SocialLinks from './SocialLinks';
 
 const HERO_PILLARS = [
   {
@@ -114,22 +116,35 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Two Primary Buttons */}
+            {/* Primary Actions & Verified Profiles */}
             <div className="pt-2 flex flex-col min-[375px]:flex-row flex-wrap items-stretch min-[375px]:items-center gap-3">
               <a
                 href="#about"
-                className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-gold-500 text-navy-950 text-sm font-semibold hover:bg-gold-300 transition-colors whitespace-nowrap shrink-0"
+                className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-gold-500 text-navy-950 text-sm font-semibold hover:bg-gold-300 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
               >
-                <span>Explore Profile</span>
+                <span>View Profile</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
+              {PROFILE.cvUrl ? (
+                <a
+                  href={resolveAssetUrl(PROFILE.cvUrl) ?? '#'}
+                  download={PROFILE.cvFilename}
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-gold-500/45 bg-navy-800/70 text-gold-300 text-sm font-semibold hover:bg-gold-500 hover:text-navy-950 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Download CV</span>
+                </a>
+              ) : null}
               <a
                 href="#contact"
-                className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg border border-gold-500/40 text-white text-sm font-medium hover:border-gold-300 hover:text-gold-300 transition-colors whitespace-nowrap shrink-0"
+                className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg border border-gold-500/40 text-white text-sm font-medium hover:border-gold-300 hover:text-gold-300 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
               >
                 <Mail className="w-4 h-4 text-gold-500" />
                 <span>Contact</span>
               </a>
+              <div className="flex items-center sm:ml-1">
+                <SocialLinks size="sm" showLabels />
+              </div>
             </div>
           </motion.div>
         </div>

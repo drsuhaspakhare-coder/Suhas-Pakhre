@@ -2,10 +2,14 @@ export interface SanitizedContact {
   email: string;
   phone: string;
   address: string;
+  instagram: string;
   linkedin: string;
+  googleScholar: string;
+  orcid: string;
+  researchGate: string;
+  facultyProfile: string;
   youtube: string;
   twitter: string;
-  instagram: string;
 }
 
 const CONTROL_CHARS_REGEX = /[\u0000-\u001F\u007F]/g;
@@ -86,9 +90,6 @@ export function sanitizeContactRecord(
 
   const phone = sanitizePhone(record.phone);
   const address = sanitizePlainText(record.address, defaults.address, 260);
-  const linkedin = isSafeHttpUrl(record.linkedin) ?? '';
-  const youtube = isSafeHttpUrl(record.youtube) ?? '';
-  const twitter = isSafeHttpUrl(record.twitter) ?? '';
   const instagram =
     sanitizeOptionalText(record.instagram, 512) === ''
       ? defaults.instagram
@@ -98,9 +99,13 @@ export function sanitizeContactRecord(
     email,
     phone,
     address,
-    linkedin,
-    youtube,
-    twitter,
     instagram,
+    linkedin: isSafeHttpUrl(record.linkedin) ?? defaults.linkedin,
+    googleScholar: isSafeHttpUrl(record.googleScholar) ?? defaults.googleScholar,
+    orcid: isSafeHttpUrl(record.orcid) ?? defaults.orcid,
+    researchGate: isSafeHttpUrl(record.researchGate) ?? defaults.researchGate,
+    facultyProfile: isSafeHttpUrl(record.facultyProfile) ?? defaults.facultyProfile,
+    youtube: isSafeHttpUrl(record.youtube) ?? defaults.youtube,
+    twitter: isSafeHttpUrl(record.twitter) ?? defaults.twitter,
   };
 }

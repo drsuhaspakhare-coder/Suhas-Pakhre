@@ -1,9 +1,31 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ACTIVITIES_HIGHLIGHTS, LATEST_ACTIVITIES } from '../data/portfolioData';
+import {
+  ACTIVITIES_HIGHLIGHTS,
+  LATEST_ACTIVITIES,
+  ORGANIZED_ACTIVITIES,
+  type OrganizedActivityItem,
+} from '../data/portfolioData';
 import SafeImage from './SafeImage';
 import ScrollReveal, { ACADEMIC_EASE, SectionReveal, VIEWPORT_CONFIG } from './ScrollReveal';
 
+const ACTIVITY_FILTERS: Array<'All' | OrganizedActivityItem['category']> = [
+  'All',
+  'Expert Talks & Lectures',
+  'Conferences & Seminars',
+  'Workshops & Outreach',
+];
+
 export default function ActivitiesSection() {
+  const [selectedFilter, setSelectedFilter] = useState<
+    'All' | OrganizedActivityItem['category']
+  >('All');
+
+  const filteredActivities =
+    selectedFilter === 'All'
+      ? ORGANIZED_ACTIVITIES
+      : ORGANIZED_ACTIVITIES.filter((item) => item.category === selectedFilter);
+
   return (
     <SectionReveal id="activities" className="py-14 sm:py-16 lg:py-20 border-t border-gold-500/12">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
@@ -12,11 +34,11 @@ export default function ActivitiesSection() {
             10 · Engagement &amp; Impact
           </span>
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold text-white tracking-tight text-balance">
-            Institutional <span className="gold-text-gradient">Activities</span>
+            Activities &amp; <span className="gold-text-gradient">Expert Talks</span>
           </h2>
           <p className="text-sm text-ink-100">
-            Academic conferences, distinguished guest felicitations, and community outreach
-            programmes
+            500+ expert talks, academic conferences, seminars, workshops, guest lectures, and
+            community outreach initiatives
           </p>
         </ScrollReveal>
 
@@ -35,6 +57,8 @@ export default function ActivitiesSection() {
                   src={item.imageSrc}
                   slotKey={item.imageSlot}
                   alt={item.title}
+                  width={1200}
+                  height={750}
                   fallbackLabel={item.title}
                   fallbackSublabel={item.tag}
                   className="w-full h-full object-cover object-[50%_20%]"
@@ -50,6 +74,64 @@ export default function ActivitiesSection() {
             </motion.div>
           ))}
         </div>
+
+        {/* Categorized Expert Talks, Workshops, Seminars & Events */}
+        <ScrollReveal delay={0.04} className="space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <h3 className="font-serif text-lg sm:text-xl font-semibold text-white">
+              Verified Talks, Seminars &amp; Workshops
+            </h3>
+            <div
+              className="flex flex-wrap gap-2"
+              role="group"
+              aria-label="Filter activities by category"
+            >
+              {ACTIVITY_FILTERS.map((cat) => {
+                const active = selectedFilter === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setSelectedFilter(cat)}
+                    className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 ${
+                      active
+                        ? 'bg-gold-500 text-navy-950 font-semibold'
+                        : 'bg-navy-900/70 text-ink-100 border border-gold-500/20 hover:border-gold-500/45 hover:text-white'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {filteredActivities.map((act, idx) => (
+              <motion.div
+                key={act.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={VIEWPORT_CONFIG}
+                transition={{ duration: 0.42, delay: idx * 0.04, ease: ACADEMIC_EASE }}
+                className="glass-navy rounded-xl p-5 space-y-2 flex flex-col justify-between h-full"
+              >
+                <div className="space-y-1.5">
+                  <p className="text-xs font-medium text-gold-300 tabular-nums">
+                    {act.date} <span aria-hidden="true">·</span> {act.category}
+                  </p>
+                  <h4 className="font-serif text-base font-semibold text-white leading-snug">
+                    {act.title}
+                  </h4>
+                </div>
+                <p className="text-xs sm:text-sm text-ink-100 leading-relaxed pt-1">
+                  {act.detail}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </ScrollReveal>
 
         {/* Preserved Recent Institutional Milestones Strip */}
         <ScrollReveal delay={0.06} className="glass-navy rounded-xl p-5 sm:p-6">

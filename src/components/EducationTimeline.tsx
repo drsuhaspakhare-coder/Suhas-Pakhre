@@ -1,7 +1,15 @@
 import { motion } from 'framer-motion';
-import { GraduationCap } from 'lucide-react';
-import { QUALIFICATIONS } from '../data/portfolioData';
+import { Award, Briefcase, Globe, GraduationCap, ShieldCheck } from 'lucide-react';
+import { CAREER_TIMELINE, type CareerMilestone } from '../data/portfolioData';
 import ScrollReveal, { ACADEMIC_EASE, SectionReveal, VIEWPORT_CONFIG } from './ScrollReveal';
+
+const MILESTONE_ICONS: Record<CareerMilestone['kind'], typeof GraduationCap> = {
+  'Academic Qualification': GraduationCap,
+  'Industry Experience': Briefcase,
+  'International Conference': Globe,
+  Recognition: Award,
+  'Academic Leadership': ShieldCheck,
+};
 
 export default function EducationTimeline() {
   return (
@@ -10,55 +18,73 @@ export default function EducationTimeline() {
       className="py-14 sm:py-16 lg:py-20 bg-navy-850/40 border-t border-gold-500/12"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 space-y-1.5">
+        <ScrollReveal className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 space-y-1.5">
           <span className="block text-xs font-medium uppercase tracking-[0.18em] text-gold-500">
-            03 · Credentials
+            03 · Academic &amp; Career Chronology
           </span>
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold text-white tracking-tight text-balance">
-            Academic <span className="gold-text-gradient">Qualifications</span>
+            Education &amp; Career <span className="gold-text-gradient">Timeline</span>
           </h2>
           <p className="text-sm text-ink-100">
-            Formal degrees across engineering, management, and doctoral research
+            Verified academic qualifications, industry foundation, international conferences,
+            honours, and ongoing institutional leadership
           </p>
         </ScrollReveal>
 
-        <div className="relative">
+        <div className="max-w-4xl mx-auto relative">
           <div
             aria-hidden="true"
-            className="hidden md:block absolute top-7 left-[16%] right-[16%] h-px bg-gold-500/35"
+            className="absolute left-5 sm:left-6 top-3 bottom-3 w-px bg-gold-500/25"
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {QUALIFICATIONS.map((q, index) => (
-              <motion.div
-                key={q.year}
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={VIEWPORT_CONFIG}
-                transition={{ duration: 0.5, delay: index * 0.06, ease: ACADEMIC_EASE }}
-                className="flex flex-col items-center text-center h-full"
-              >
-                <div className="relative z-10 w-14 h-14 rounded-full bg-navy-900 border border-gold-500 flex items-center justify-center text-gold-300 mb-4 sm:mb-5">
-                  <span className="font-serif font-semibold text-base tabular-nums">{q.year}</span>
-                </div>
-
-                <div className="w-full glass-navy rounded-xl p-6 space-y-2.5 flex-1 flex flex-col justify-between">
-                  <div className="space-y-2">
-                    <div className="inline-flex items-center gap-1.5 text-gold-500 text-xs font-medium uppercase tracking-wider">
-                      <GraduationCap className="w-4 h-4" strokeWidth={1.6} />
-                      <span>{q.degree}</span>
-                    </div>
-                    <h3 className="font-serif text-lg sm:text-xl font-semibold text-white leading-snug">
-                      {q.degree} in {q.field}
-                    </h3>
+          <ol className="space-y-5 sm:space-y-6">
+            {CAREER_TIMELINE.map((item, index) => {
+              const Icon = MILESTONE_ICONS[item.kind];
+              return (
+                <motion.li
+                  key={item.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={VIEWPORT_CONFIG}
+                  transition={{ duration: 0.46, delay: (index % 4) * 0.04, ease: ACADEMIC_EASE }}
+                  className="relative pl-14 sm:pl-16"
+                >
+                  <div
+                    aria-hidden="true"
+                    className="absolute left-0 top-1.5 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-navy-900 border border-gold-500/55 flex items-center justify-center text-gold-300 shadow-md"
+                  >
+                    <Icon className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={1.6} />
                   </div>
-                  <p className="text-sm text-ink-100 pt-3 border-t border-gold-500/12">
-                    {q.university}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+
+                  <div className="glass-navy rounded-xl p-5 sm:p-6 space-y-2">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium">
+                      <span className="text-gold-300 font-semibold tabular-nums">
+                        {item.period}
+                      </span>
+                      <span aria-hidden="true" className="text-gold-500/60">
+                        ·
+                      </span>
+                      <span className="text-gold-500 uppercase tracking-[0.12em]">
+                        {item.kind}
+                      </span>
+                    </div>
+
+                    <h3 className="font-serif text-base sm:text-lg font-semibold text-white leading-snug">
+                      {item.title}
+                    </h3>
+
+                    <p className="text-xs sm:text-sm font-medium text-gold-100/90">
+                      {item.institution}
+                    </p>
+
+                    <p className="text-xs sm:text-sm text-ink-100 leading-relaxed pt-1">
+                      {item.description}
+                    </p>
+                  </div>
+                </motion.li>
+              );
+            })}
+          </ol>
         </div>
       </div>
     </SectionReveal>

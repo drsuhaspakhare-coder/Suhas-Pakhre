@@ -81,13 +81,13 @@ export default function GallerySection({ onOpenPhoto }: GallerySectionProps) {
           })}
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 min-[375px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
-          {filteredPhotos.map((photo) => {
+        <div className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 items-stretch">
+          {filteredPhotos.map((photo, idx) => {
             const globalIndex = allGalleryPhotos.findIndex((p) => p.id === photo.id);
             const isCertificate = photo.category === 'Awards & Certificates';
             const isPress = photo.category === 'Media & Press';
             const imageClasses = isCertificate
-              ? 'w-full h-full object-contain p-2 bg-navy-950 group-hover:scale-105 transition-transform duration-300'
+              ? 'w-full h-full object-contain p-2.5 bg-navy-950 group-hover:scale-105 transition-transform duration-300'
               : isPress
                 ? 'w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300'
                 : 'w-full h-full object-cover object-[50%_20%] group-hover:scale-105 transition-transform duration-300';
@@ -98,35 +98,53 @@ export default function GallerySection({ onOpenPhoto }: GallerySectionProps) {
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_CONFIG}
-                transition={{ duration: 0.42, delay: (globalIndex % 4) * 0.04, ease: ACADEMIC_EASE }}
-                className="group relative aspect-[4/3] rounded-xl overflow-hidden border border-gold-500/20 hover:border-gold-500/55 bg-navy-950 transition-colors m-0"
+                transition={{
+                  duration: 0.42,
+                  delay: (idx % 4) * 0.04,
+                  ease: ACADEMIC_EASE,
+                }}
+                className="glass-navy rounded-xl overflow-hidden flex flex-col h-full m-0 border border-gold-500/20 hover:border-gold-500/50 transition-colors"
               >
-                <SafeImage
-                  src={photo.src}
-                  slotKey={photo.slotKey}
-                  alt={`${photo.title} — ${photo.category}`}
-                  width={1200}
-                  height={900}
-                  loading="lazy"
-                  variant={isCertificate ? 'award' : 'gallery'}
-                  onInspect={() => onOpenPhoto(globalIndex)}
-                  inspectLabel={`Open full view: ${photo.title}`}
-                  fallbackLabel={photo.title}
-                  fallbackSublabel={photo.category}
-                  className={imageClasses}
-                />
-                <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 sm:inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/45 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-200 flex flex-col justify-end sm:justify-between p-3 sm:p-3.5">
-                  <div className="hidden sm:block self-end p-1.5 rounded-lg bg-navy-950/80 border border-gold-500/40 text-gold-300">
+                <div className="relative group aspect-[4/3] w-full bg-navy-950 overflow-hidden border-b border-gold-500/15 shrink-0">
+                  <SafeImage
+                    src={photo.src}
+                    slotKey={photo.slotKey}
+                    alt={`${photo.title} — ${photo.category}`}
+                    width={1200}
+                    height={900}
+                    loading="lazy"
+                    variant={isCertificate ? 'award' : 'gallery'}
+                    onInspect={() => onOpenPhoto(globalIndex)}
+                    inspectLabel={`Open full view: ${photo.title}`}
+                    fallbackLabel={photo.title}
+                    fallbackSublabel={photo.category}
+                    className={imageClasses}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none hidden sm:block absolute bottom-2.5 right-2.5 p-1.5 rounded-lg bg-navy-950/85 border border-gold-500/35 text-gold-300 opacity-0 group-hover:opacity-100 transition-opacity"
+                  >
                     <ZoomIn className="w-3.5 h-3.5" />
-                  </div>
-                  <div>
-                    <span className="text-[11px] font-medium text-gold-300 block">
+                  </span>
+                </div>
+
+                <figcaption className="p-4 flex-1 flex flex-col justify-between gap-2.5 min-w-0">
+                  <div className="space-y-1">
+                    <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-gold-300 block truncate">
                       {photo.category}
                     </span>
-                    <p className="text-xs font-medium text-white line-clamp-1 sm:line-clamp-2 mt-0.5">
+                    <h3 className="font-serif text-sm sm:text-[15px] font-semibold text-white leading-snug line-clamp-2">
                       {photo.title}
-                    </p>
+                    </h3>
                   </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onOpenPhoto(globalIndex)}
+                    className="self-start min-h-[36px] text-xs font-semibold text-gold-300 hover:text-white transition-colors cursor-pointer"
+                  >
+                    View Photograph →
+                  </button>
                 </figcaption>
               </motion.figure>
             );

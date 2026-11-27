@@ -1,8 +1,19 @@
 import { motion } from 'framer-motion';
 import { BookOpen, ShieldCheck } from 'lucide-react';
-import { LEADERSHIP_ROLES, PROFILE, TEACHING_AREAS } from '../data/portfolioData';
+import {
+  LEADERSHIP_ROLES,
+  PROFILE,
+  TEACHING_AREAS,
+  type LeadershipRole,
+} from '../data/portfolioData';
 import SafeImage from './SafeImage';
 import ScrollReveal, { ACADEMIC_EASE, SectionReveal, VIEWPORT_CONFIG } from './ScrollReveal';
+
+const LEADERSHIP_GROUPS: LeadershipRole['group'][] = [
+  'Leadership & Administration',
+  'Committees & University Governance',
+  'Professional Memberships',
+];
 
 export default function LeadershipSection() {
   return (
@@ -21,52 +32,74 @@ export default function LeadershipSection() {
               Academic <span className="gold-text-gradient">Leadership</span>
             </h2>
             <p className="text-sm text-ink-100">
-              Institutional administration, university conference convening, student welfare, and
-              examination governance
+              Institutional administration, committee leadership, university examination
+              governance, and professional body memberships
             </p>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {LEADERSHIP_ROLES.map((role, idx) => {
-                const isLastOdd =
-                  idx === LEADERSHIP_ROLES.length - 1 && LEADERSHIP_ROLES.length % 2 === 1;
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-8 space-y-7">
+              {LEADERSHIP_GROUPS.map((groupName) => {
+                const roles = LEADERSHIP_ROLES.filter((r) => r.group === groupName);
                 return (
-                  <motion.div
-                    key={role.title}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={VIEWPORT_CONFIG}
-                    transition={{ duration: 0.45, delay: idx * 0.04, ease: ACADEMIC_EASE }}
-                    className={`rounded-xl p-5 border transition-colors h-full ${
-                      isLastOdd ? 'sm:col-span-2' : ''
-                    } ${
-                      role.highlight
-                        ? 'bg-navy-800/80 border-gold-500/40'
-                        : 'glass-navy'
-                    }`}
-                  >
-                    <div className="flex items-start gap-3">
-                      <ShieldCheck
-                        className="w-4 h-4 text-gold-500 shrink-0 mt-1"
-                        strokeWidth={1.6}
-                      />
-                      <div className="min-w-0">
-                        <h3 className="font-serif text-base font-semibold text-white leading-snug">
-                          {role.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-ink-100 mt-1 leading-relaxed">
-                          {role.subtitle}
-                        </p>
-                      </div>
+                  <div key={groupName} className="space-y-3">
+                    <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-500">
+                      {groupName}
+                    </h3>
+                    <div
+                      className={`grid grid-cols-1 ${
+                        roles.length > 1 ? 'sm:grid-cols-2' : ''
+                      } gap-4`}
+                    >
+                      {roles.map((role, idx) => {
+                        const isLastOdd =
+                          roles.length > 1 &&
+                          idx === roles.length - 1 &&
+                          roles.length % 2 === 1;
+                        return (
+                          <motion.div
+                            key={role.title}
+                            initial={{ opacity: 0, y: 18 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={VIEWPORT_CONFIG}
+                            transition={{
+                              duration: 0.45,
+                              delay: idx * 0.04,
+                              ease: ACADEMIC_EASE,
+                            }}
+                            className={`rounded-xl p-5 border transition-colors h-full ${
+                              isLastOdd ? 'sm:col-span-2' : ''
+                            } ${
+                              role.highlight
+                                ? 'bg-navy-800/80 border-gold-500/40'
+                                : 'glass-navy'
+                            }`}
+                          >
+                            <div className="flex items-start gap-3">
+                              <ShieldCheck
+                                className="w-4 h-4 text-gold-500 shrink-0 mt-1"
+                                strokeWidth={1.6}
+                              />
+                              <div className="min-w-0">
+                                <h4 className="font-serif text-base font-semibold text-white leading-snug">
+                                  {role.title}
+                                </h4>
+                                <p className="text-xs sm:text-sm text-ink-100 mt-1 leading-relaxed">
+                                  {role.subtitle}
+                                </p>
+                              </div>
+                            </div>
+                          </motion.div>
+                        );
+                      })}
                     </div>
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>
 
-            <ScrollReveal delay={0.08} className="lg:col-span-4 flex">
-              <div className="w-full rounded-xl overflow-hidden border border-gold-500/25 bg-navy-950 shadow-xl aspect-[4/3] lg:aspect-auto">
+            <ScrollReveal delay={0.08} className="lg:col-span-4 lg:sticky lg:top-24">
+              <div className="w-full rounded-xl overflow-hidden border border-gold-500/25 bg-navy-950 shadow-xl aspect-[4/3] lg:aspect-[4/4.6]">
                 <SafeImage
                   src="/images/gallery-04.webp"
                   slotKey="gallery-04"
@@ -75,7 +108,7 @@ export default function LeadershipSection() {
                   height={1050}
                   fallbackLabel="Institutional Leadership"
                   fallbackSublabel="Navsahyadri Group of Institutions"
-                  className="w-full h-full min-h-[260px] object-cover object-top"
+                  className="w-full h-full object-cover object-top"
                 />
               </div>
             </ScrollReveal>

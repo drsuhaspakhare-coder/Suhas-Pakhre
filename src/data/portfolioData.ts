@@ -40,16 +40,35 @@ export interface Qualification {
   university: string;
 }
 
+export interface CareerMilestone {
+  id: string;
+  period: string;
+  kind: 'Academic Qualification' | 'Industry Experience' | 'International Conference' | 'Recognition' | 'Academic Leadership';
+  title: string;
+  institution: string;
+  description: string;
+}
+
 export interface ResearchPublication {
   id: string;
   title: string;
+  author: string;
   category: string;
+  publicationType: 'Research Paper';
+  year?: string;
+  venue?: string;
   url?: string;
 }
 
 export interface ResearchInterest {
   id: string;
   title: string;
+}
+
+export interface ResearchContribution {
+  label: string;
+  value: string;
+  detail: string;
 }
 
 export interface InternationalExposure {
@@ -62,6 +81,10 @@ export interface InternationalExposure {
 export interface LeadershipRole {
   title: string;
   subtitle: string;
+  group:
+    | 'Leadership & Administration'
+    | 'Committees & University Governance'
+    | 'Professional Memberships';
   highlight?: boolean;
 }
 
@@ -75,6 +98,7 @@ export interface AwardItem {
   year: string;
   title: string;
   issuer: string;
+  description: string;
   imageSlot: string;
   imageSrc: string;
 }
@@ -85,6 +109,17 @@ export interface ActivityHighlight {
   tag: string;
   imageSlot: string;
   imageSrc: string;
+}
+
+export interface OrganizedActivityItem {
+  id: string;
+  date: string;
+  category:
+    | 'Expert Talks & Lectures'
+    | 'Conferences & Seminars'
+    | 'Workshops & Outreach';
+  title: string;
+  detail: string;
 }
 
 export interface NewsCoverageItem {
@@ -111,6 +146,8 @@ export interface GalleryPhoto {
     | 'Media & Press';
 }
 
+export const SITE_URL = 'https://drsuhaspakhare-coder.github.io/DR.SuhasPahkare/';
+
 export const PROFILE = {
   name: 'Dr. Suhas Babasaheb Pakhare',
   shortName: 'Dr. Suhas B. Pakhare',
@@ -126,14 +163,21 @@ export const PROFILE = {
     'An accomplished academician, researcher and management educator with 16+ years of professional experience and 14+ years of postgraduate teaching.',
   specialisation:
     'Marketing Management (MBA). Also taught across the HRM stream and economics; one year of industry experience at Prism IT, Pune (2008).',
+  // Set cvUrl to the verified public file path (e.g. '/docs/Dr_Suhas_Pakhare_CV.pdf') when approved CV PDF is uploaded
+  cvUrl: '',
+  cvFilename: 'Dr_Suhas_Babasaheb_Pakhare_CV.pdf',
   contact: {
     email: 'suhaspakhare3@gmail.com',
-    phone: '',
+    phone: '+91 8380003632',
     address: "Navsahyadri Education Society's Group of Institutions, Pune, Maharashtra, India",
+    instagram: 'https://www.instagram.com/pakhare_suhas/',
     linkedin: '',
+    googleScholar: '',
+    orcid: '',
+    researchGate: '',
+    facultyProfile: '',
     youtube: '',
     twitter: '',
-    instagram: 'https://www.instagram.com/pakhare_suhas?lqvp=MXFybTJ2Z3dkZnVvcg==',
   },
 };
 
@@ -144,14 +188,14 @@ export const NAV_LINKS: NavItem[] = [
     dropdown: [
       { label: 'About Me', href: '#about' },
       { label: 'Career Highlights', href: '#highlights' },
-      { label: 'Academic Qualifications', href: '#qualifications' },
+      { label: 'Education & Career Timeline', href: '#qualifications' },
     ],
   },
   {
     label: 'Research',
     href: '#research',
     dropdown: [
-      { label: 'Research Interests', href: '#research' },
+      { label: 'Research & Consultancy', href: '#research' },
       { label: 'International Exposure', href: '#international-exposure' },
       { label: 'Research Publications', href: '#publications' },
     ],
@@ -169,7 +213,7 @@ export const NAV_LINKS: NavItem[] = [
     label: 'Gallery & Media',
     href: '#gallery',
     dropdown: [
-      { label: 'Institutional Activities', href: '#activities' },
+      { label: 'Activities & Expert Talks', href: '#activities' },
       { label: 'Photo Gallery', href: '#gallery' },
       { label: 'Media & Contributed Articles', href: '#media' },
     ],
@@ -247,9 +291,9 @@ export const IMPACT_STATS: CareerStat[] = [
   {
     id: 10,
     value: 10,
-    prefix: '₹',
-    suffix: ' Lakhs',
-    label: 'Funds Raised (Up to)',
+    prefix: 'Up to ₹',
+    suffix: ' Lakh',
+    label: 'Funds Raised',
     icon: 'IndianRupee',
   },
   {
@@ -285,23 +329,33 @@ export const IMPACT_STATS: CareerStat[] = [
 export const ABOUT_DETAILS: AboutDetail[] = [
   {
     num: '01',
-    title: 'Education',
+    title: 'Academic Background',
     text: 'B.E. in Information Technology (2006) from College of Engineering, Pune (COEP) and MBA in Marketing Management (2008) from Savitribai Phule Pune University; Ph.D. in Commerce and Management (2020) from Sabarmati University.',
   },
   {
     num: '02',
-    title: 'Research & Doctoral Guidance',
-    text: 'Recognised Ph.D. Guide of Savitribai Phule Pune University (SPPU). Research covers marketing, HRM, strategy, entrepreneurship, corporate restructuring, IT, AI, and e-commerce.',
+    title: 'Professional & Teaching Experience',
+    text: '16+ years of professional experience and 14+ years of postgraduate MBA teaching across Marketing Management, Human Resource Management, and Economics, preceded by one year of IT industry experience at Prism IT, Pune (2008).',
   },
   {
     num: '03',
-    title: 'Mentoring, Talks & Consultancy',
-    text: 'Guided 5,000+ students, facilitated 1,000+ placements, delivered 500+ expert talks, raised up to ₹10 Lakhs in institutional funds, led 5 consultancy projects, and visited 15 countries.',
+    title: 'Research Interests',
+    text: 'Interdisciplinary focus on Marketing Management, Consumer Behaviour, Corporate Restructuring, Business Valuation, Mergers & Acquisitions, Entrepreneurship, Digital Transformation, AI, E-Commerce, and Higher Education.',
   },
   {
     num: '04',
-    title: 'Leadership & Governance',
-    text: 'Director and Dean – Administration for 5+ years, headed 15 executive & management committees, and holds 20 memberships across academic and professional bodies.',
+    title: 'Academic Contributions',
+    text: 'Recognised Ph.D. Guide of Savitribai Phule Pune University (SPPU), author/editor of 33 books, 25 national and international research papers, 3 granted/published patents, 20 conferences, and 5 consultancy projects.',
+  },
+  {
+    num: '05',
+    title: 'Leadership & Institutional Governance',
+    text: 'Director and Dean – Administration for 5+ years at Navsahyadri Group of Institutions, heading 15 executive & management committees and serving across university examination and conference boards.',
+  },
+  {
+    num: '06',
+    title: 'Mentoring & Professional Engagement',
+    text: 'Guided 5,000+ students, supported 1,000+ placements, delivered 500+ expert talks, raised up to ₹10 Lakh in institutional funds, visited 15 countries, and holds 20 professional body memberships.',
   },
 ];
 
@@ -326,59 +380,200 @@ export const QUALIFICATIONS: Qualification[] = [
   },
 ];
 
+export const CAREER_TIMELINE: CareerMilestone[] = [
+  {
+    id: 'milestone-be',
+    period: '2006',
+    kind: 'Academic Qualification',
+    title: 'B.E. in Information Technology',
+    institution: 'College of Engineering, Pune (COEP) · Savitribai Phule Pune University',
+    description:
+      'Completed undergraduate engineering degree in Information Technology, building strong technical and analytical foundations.',
+  },
+  {
+    id: 'milestone-prism',
+    period: '2008',
+    kind: 'Industry Experience',
+    title: 'Information Technology Industry Tenure',
+    institution: 'Prism IT, Pune',
+    description:
+      'Completed one year of industry experience in Pune before transitioning into postgraduate management education and academic research.',
+  },
+  {
+    id: 'milestone-mba',
+    period: '2008',
+    kind: 'Academic Qualification',
+    title: 'MBA in Marketing Management',
+    institution: 'Savitribai Phule Pune University (SPPU)',
+    description:
+      'Earned postgraduate management degree specialising in Marketing Management.',
+  },
+  {
+    id: 'milestone-thailand',
+    period: '2013',
+    kind: 'International Conference',
+    title: 'International Conference on Organizational Innovation (ICOI)',
+    institution: 'Hua Hin, Thailand · SPPU Young Teacher Travel Grant Scheme',
+    description:
+      'Presented international research paper (2–4 July 2013) supported by the SPPU Young Teacher Travel Grant Scheme.',
+  },
+  {
+    id: 'milestone-italy',
+    period: '2018',
+    kind: 'International Conference',
+    title: '41st International Academic Conference',
+    institution: 'Venice, Italy · SPPU Young Teacher Travel Grant Scheme',
+    description:
+      'Presented research paper in September 2018 supported by the SPPU Young Teacher Travel Grant Scheme.',
+  },
+  {
+    id: 'milestone-phd',
+    period: '2020',
+    kind: 'Academic Qualification',
+    title: 'Ph.D. in Commerce and Management',
+    institution: 'Sabarmati University',
+    description:
+      'Awarded doctorate in Commerce and Management, deepening scholarly contributions to corporate restructuring and management.',
+  },
+  {
+    id: 'milestone-award-2021',
+    period: '2021',
+    kind: 'Recognition',
+    title: 'Rajyastariya Gunvant Shikshak Gurugaurav Shikshakratna Puraskar',
+    institution: 'MVLA Trust',
+    description:
+      'Recognised at the state level for teaching excellence and contribution to management education.',
+  },
+  {
+    id: 'milestone-award-2023',
+    period: '2023',
+    kind: 'Recognition',
+    title: 'Bharatiya Gaurav Samman',
+    institution: 'The Fair Vision Foundation',
+    description:
+      'Conferred national honour for academic leadership and institutional service.',
+  },
+  {
+    id: 'milestone-award-2025',
+    period: '2025',
+    kind: 'Recognition',
+    title:
+      'Best Employee Award (2024–25), Divya Prerna Puruskar & Dr. B. R. Ambedkar Bharat Samata Puraskaar',
+    institution: "Navsahyadri Group of Institutions & National Foundations",
+    description:
+      'Honoured for exemplary academic administration, institutional quality enhancement, and educational equality.',
+  },
+  {
+    id: 'milestone-director',
+    period: '5+ Years (Ongoing)',
+    kind: 'Academic Leadership',
+    title: 'Director, Dean – Administration & Recognised Ph.D. Guide (SPPU)',
+    institution: "Navsahyadri Education Society's Group of Institutions, Pune",
+    description:
+      'Serving as Director and Dean – Administration for over five years alongside 14+ years of postgraduate teaching, heading 15 executive committees, 5 consultancy projects, and supervising doctoral researchers under SPPU.',
+  },
+];
+
+export const RESEARCH_CONTRIBUTIONS: ResearchContribution[] = [
+  {
+    label: 'Doctoral Guidance',
+    value: 'Ph.D. Guide (SPPU)',
+    detail:
+      'Recognised Ph.D. Guide of Savitribai Phule Pune University and institutional leadership for the SPPU-approved Ph.D. Research Centre in Management & Computer Applications.',
+  },
+  {
+    label: 'Scholarly Output',
+    value: '33 Books · 25 Papers',
+    detail:
+      'Authored and edited 33 academic books alongside 25 research papers across national and international refereed journals and conferences.',
+  },
+  {
+    label: 'Patents & Innovation',
+    value: '3 Granted / Published',
+    detail:
+      'Three granted/published intellectual property filings plus student research mentorship for Aavishkar inter-university competitions.',
+  },
+  {
+    label: 'Consultancy & Grants',
+    value: '5 Projects · Up to ₹10 Lakh',
+    detail:
+      'Executed 5 institutional and industry consultancy projects and raised up to ₹10 Lakh in institutional development and academic funds.',
+  },
+];
+
 export const RESEARCH_PUBLICATIONS: ResearchPublication[] = [
   {
     id: '01',
     title:
       'Role of Corporate Restructuring in the Process of Value Creation for the Manufacturing Industry',
+    author: 'Dr. Suhas Babasaheb Pakhare',
     category: 'Corporate Restructuring',
+    publicationType: 'Research Paper',
   },
   {
     id: '02',
     title: 'Real Option Analysis in Mergers & Acquisitions in the Indian Context',
+    author: 'Dr. Suhas Babasaheb Pakhare',
     category: 'Mergers & Acquisitions',
+    publicationType: 'Research Paper',
   },
   {
     id: '03',
     title:
       'Acceleration of New Generation Information Technologies for Developing the Smart City',
+    author: 'Dr. Suhas Babasaheb Pakhare',
     category: 'Digital Transformation & IT',
+    publicationType: 'Research Paper',
   },
   {
     id: '04',
     title:
       'Technical Expertise for Automatic Milking to Make Dairy Farming More Productive: An Analytical Study',
+    author: 'Dr. Suhas Babasaheb Pakhare',
     category: 'Technology & Management',
+    publicationType: 'Research Paper',
   },
   {
     id: '05',
     title: 'A Study of Dynamic Working Conditions at Higher Education Institutes in India',
+    author: 'Dr. Suhas Babasaheb Pakhare',
     category: 'Higher Education',
+    publicationType: 'Research Paper',
   },
   {
     id: '06',
     title: 'Women Entrepreneurs in India: Present Scenario',
+    author: 'Dr. Suhas Babasaheb Pakhare',
     category: 'Entrepreneurship',
+    publicationType: 'Research Paper',
   },
   {
     id: '07',
     title: 'A Study of Retail Trade with Reference to Grocery Trade in Maharashtra State',
+    author: 'Dr. Suhas Babasaheb Pakhare',
     category: 'Retail Management',
+    publicationType: 'Research Paper',
   },
   {
     id: '08',
     title: 'Perspective Analysis for Demand-Supply Made Through E-Shopping Stores',
+    author: 'Dr. Suhas Babasaheb Pakhare',
     category: 'E-Commerce',
+    publicationType: 'Research Paper',
   },
   {
     id: '09',
     title: 'A Study on Trends of the Beverage Market in Ahmednagar',
+    author: 'Dr. Suhas Babasaheb Pakhare',
     category: 'Marketing Management',
+    publicationType: 'Research Paper',
   },
   {
     id: '10',
     title: 'The Role of Employer Branding in Shaping the Future Workplace',
+    author: 'Dr. Suhas Babasaheb Pakhare',
     category: 'Human Resource Management',
+    publicationType: 'Research Paper',
   },
 ];
 
@@ -414,53 +609,67 @@ export const LEADERSHIP_ROLES: LeadershipRole[] = [
   {
     title: 'Director',
     subtitle: "for more than five years · Navsahyadri Group of Institutions, Pune",
+    group: 'Leadership & Administration',
     highlight: true,
   },
   {
     title: 'Dean – Administration',
     subtitle: 'for more than five years · Institutional Governance & Operations',
+    group: 'Leadership & Administration',
     highlight: true,
   },
   {
     title: 'Recognised Ph.D. Guide',
     subtitle: 'Savitribai Phule Pune University (SPPU) · Doctoral Research Supervision',
+    group: 'Leadership & Administration',
     highlight: true,
-  },
-  {
-    title: '15 Executive & Management Committees Headed',
-    subtitle: 'Institutional Governance, Strategy & Academic Boards',
-  },
-  {
-    title: '20 Professional Body Memberships',
-    subtitle: 'Academic, Management & Industry Associations',
-  },
-  {
-    title: 'National Conference Convener',
-    subtitle: 'Sponsored by Pune University',
   },
   {
     title: 'Admission Cell Head',
     subtitle: 'Institutional Admissions Leadership · 1,000+ Student Placements Supported',
+    group: 'Leadership & Administration',
   },
   {
     title: 'Student Welfare Officer',
     subtitle: 'Student Governance & Institutional Support · 5,000+ Students Mentored',
+    group: 'Leadership & Administration',
+  },
+  {
+    title: '15 Executive & Management Committees Headed',
+    subtitle: 'Institutional Governance, Strategy & Academic Boards',
+    group: 'Committees & University Governance',
+    highlight: true,
+  },
+  {
+    title: 'National Conference Convener',
+    subtitle: 'Sponsored by Savitribai Phule Pune University',
+    group: 'Committees & University Governance',
   },
   {
     title: 'State Conference Coordinator',
-    subtitle: 'Sponsored by Pune University',
+    subtitle: 'Sponsored by Savitribai Phule Pune University',
+    group: 'Committees & University Governance',
   },
   {
     title: 'University Paper Setter & Examiner',
     subtitle: 'Postgraduate Curriculum & Evaluation',
+    group: 'Committees & University Governance',
   },
   {
     title: 'University Examination Officer',
     subtitle: 'Academic Assessment & Examination Administration',
+    group: 'Committees & University Governance',
   },
   {
     title: 'Chairman / Member, University Squad Duties',
     subtitle: 'Examination Integrity & Vigilance',
+    group: 'Committees & University Governance',
+  },
+  {
+    title: '20 Professional Body Memberships',
+    subtitle: 'Academic, Management & Industry Associations',
+    group: 'Professional Memberships',
+    highlight: true,
   },
 ];
 
@@ -481,6 +690,8 @@ export const AWARDS: AwardItem[] = [
     year: '2023',
     title: 'Bharatiya Gaurav Samman 2023',
     issuer: 'The Fair Vision Foundation',
+    description:
+      'National recognition for exemplary contributions to higher education governance, academic mentorship, and institution building.',
     imageSlot: 'award-3',
     imageSrc: '/images/award-3.webp',
   },
@@ -489,6 +700,8 @@ export const AWARDS: AwardItem[] = [
     year: '2025',
     title: 'Guru Nanak Dev Ji Divya Prerna Puruskar 2025',
     issuer: 'Certificate of Honour',
+    description:
+      'Certificate of Honour recognizing dedicated educational leadership, value-based teaching, and social contribution.',
     imageSlot: 'award-1',
     imageSrc: '/images/award-1.webp',
   },
@@ -497,6 +710,8 @@ export const AWARDS: AwardItem[] = [
     year: '2025',
     title: 'Dr. B. R. Ambedkar Bharat Samata Puraskaar 2025',
     issuer: 'Indian Constitutional Equality Foundation',
+    description:
+      'Honoured for promoting inclusive higher education access, student welfare, and constitutional values across campus communities.',
     imageSlot: 'award-4',
     imageSrc: '/images/award-4.webp',
   },
@@ -505,6 +720,8 @@ export const AWARDS: AwardItem[] = [
     year: '2021',
     title: 'Rajyastariya Gunvant Shikshak Gurugaurav Shikshakratna Puraskar 2021',
     issuer: 'MVLA Trust',
+    description:
+      'Maharashtra state-level teacher excellence accolade celebrating impactful postgraduate pedagogy and research guidance.',
     imageSlot: 'award-2',
     imageSrc: '/images/award-2.webp',
   },
@@ -525,6 +742,57 @@ export const LATEST_ACTIVITIES = [
     badge: '2025',
     title: 'Ph.D. Research Centre Recognition & Best Employee Award',
     category: 'Institutional Milestone',
+  },
+];
+
+export const ORGANIZED_ACTIVITIES: OrganizedActivityItem[] = [
+  {
+    id: 'act-talks',
+    date: 'Ongoing · 500+ Sessions',
+    category: 'Expert Talks & Lectures',
+    title: '500+ Expert Talks, Keynotes & Career Guidance Lectures',
+    detail:
+      'Delivered over 500 expert talks and guest lectures on management strategy, marketing, entrepreneurship, NEP-aligned learning, and career readiness.',
+  },
+  {
+    id: 'act-chanakya',
+    date: 'Sep 2026',
+    category: 'Expert Talks & Lectures',
+    title: 'Lessons on Successful Life from Chanakya Niti (with SPPU Dean Dr. Dhananjay Mandlik)',
+    detail:
+      'Academic leadership and student ethics lecture hosted at Navsahyadri Group of Institutions.',
+  },
+  {
+    id: 'act-conferences',
+    date: '2013 – Present · 20 Conferences',
+    category: 'Conferences & Seminars',
+    title: 'National Conference Convener & State Conference Coordinator (SPPU Sponsored)',
+    detail:
+      'Convened university-sponsored conferences alongside 8 state, 8 national, and 4 international conference presentations (including Thailand & Italy).',
+  },
+  {
+    id: 'act-yin',
+    date: 'Oct 2026',
+    category: 'Conferences & Seminars',
+    title: "Sakal YIN 12th Anniversary 'Youth Next Gen' Special Edition Release",
+    detail:
+      "Participated alongside SPPU Pro-Vice Chancellor Dr. Parag Kalkar and Pune academic leaders at Bharati Vidyapeeth, Katraj.",
+  },
+  {
+    id: 'act-self-defense',
+    date: 'Mar 2025',
+    category: 'Workshops & Outreach',
+    title: "Women's Day Self-Defense Workshop at Navsahyadri Campus",
+    detail:
+      'Practical campus safety workshop led by Shiv Chhatrapati Awardee wrestler Anjali Devkar under Programme Head Dr. Suhas Pakhare.',
+  },
+  {
+    id: 'act-outreach',
+    date: 'Sep 2026 & Ongoing',
+    category: 'Workshops & Outreach',
+    title: '250 International Students Meet & Community Ashram Outreach Drives',
+    detail:
+      'Hosted 250 international students from 47 countries alongside ongoing student welfare and community outreach initiatives.',
   },
 ];
 

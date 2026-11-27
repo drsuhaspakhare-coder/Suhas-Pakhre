@@ -5,7 +5,7 @@
 
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { PROFILE } from './data/portfolioData';
+import { PROFILE, SITE_URL } from './data/portfolioData';
 import { PortfolioProvider } from './context/PortfolioContext';
 import ErrorBoundary from './components/ErrorBoundary';
 import Navbar from './components/Navbar';
@@ -69,14 +69,13 @@ function AppContent() {
 
 export default function App() {
   useEffect(() => {
-    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
     let canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonicalLink) {
       canonicalLink = document.createElement('link');
       canonicalLink.rel = 'canonical';
       document.head.appendChild(canonicalLink);
     }
-    canonicalLink.href = canonicalUrl;
+    canonicalLink.href = SITE_URL;
 
     let ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
     if (!ogUrl) {
@@ -84,7 +83,7 @@ export default function App() {
       ogUrl.setAttribute('property', 'og:url');
       document.head.appendChild(ogUrl);
     }
-    ogUrl.content = canonicalUrl;
+    ogUrl.content = SITE_URL;
   }, []);
 
   return (
