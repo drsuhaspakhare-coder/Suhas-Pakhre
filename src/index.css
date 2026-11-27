@@ -36,7 +36,7 @@
 @layer base {
   html {
     font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-    scroll-padding-top: 84px;
+    scroll-padding-top: 80px;
     background-color: var(--theme-bg-900);
     color: var(--theme-ink-100);
   }

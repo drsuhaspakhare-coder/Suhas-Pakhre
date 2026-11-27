@@ -154,9 +154,9 @@ export default function ContactSection() {
   const telHref = cleanPhone.replace(/[^+\d]/g, '');
 
   return (
-    <SectionReveal id="contact" className="py-14 sm:py-16 lg:py-20 border-t border-gold-500/12">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+    <SectionReveal id="contact" className="py-12 sm:py-14 lg:py-16 border-t border-gold-500/12">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+        <ScrollReveal className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
           <span className="block text-xs font-medium uppercase tracking-[0.18em] text-gold-500">
             13 · Academic Inquiries
           </span>

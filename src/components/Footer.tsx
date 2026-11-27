@@ -29,8 +29,8 @@ export default function Footer() {
   const telHref = cleanPhone.replace(/[^+\d]/g, '');
 
   return (
-    <footer className="bg-navy-950 border-t border-gold-500/15 pt-12 sm:pt-14 pb-8">
-      <ScrollReveal y={18} className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+    <footer className="bg-navy-950 border-t border-gold-500/15 pt-12 pb-8">
+      <ScrollReveal y={14} className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-gold-500/12">
           {/* Column 1: Academic Identity */}
           <div className="md:col-span-5 space-y-3">

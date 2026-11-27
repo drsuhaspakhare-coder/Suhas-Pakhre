@@ -17,9 +17,9 @@ export default function ResearchSection({ onOpenImage }: ResearchSectionProps) {
   return (
     <>
       {/* 04 · Research Interests */}
-      <SectionReveal id="research" className="py-14 sm:py-16 lg:py-20 border-t border-gold-500/12">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 space-y-1.5">
+      <SectionReveal id="research" className="py-12 sm:py-14 lg:py-16 border-t border-gold-500/12">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+          <ScrollReveal className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 space-y-1.5">
             <span className="block text-xs font-medium uppercase tracking-[0.18em] text-gold-500">
               04 · Domain Expertise
             </span>
@@ -84,10 +84,10 @@ export default function ResearchSection({ onOpenImage }: ResearchSectionProps) {
       {/* 05 · International Academic Exposure */}
       <SectionReveal
         id="international-exposure"
-        className="py-14 sm:py-16 lg:py-20 bg-navy-850/40 border-t border-gold-500/12"
+        className="py-12 sm:py-14 lg:py-16 bg-navy-850/40 border-t border-gold-500/12"
       >
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 space-y-1.5">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+          <ScrollReveal className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 space-y-1.5">
             <span className="block text-xs font-medium uppercase tracking-[0.18em] text-gold-500">
               05 · Global Conferences
             </span>
@@ -100,9 +100,9 @@ export default function ResearchSection({ onOpenImage }: ResearchSectionProps) {
             </p>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <ScrollReveal className="lg:col-span-5 flex">
-              <div className="group relative w-full rounded-xl overflow-hidden border border-gold-500/25 hover:border-gold-500/50 transition-colors bg-navy-950 shadow-xl aspect-[4/3] lg:aspect-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <ScrollReveal className="lg:col-span-5 flex justify-center lg:justify-start">
+              <div className="group relative w-full max-w-[380px] lg:max-w-none rounded-xl overflow-hidden border border-gold-500/25 hover:border-gold-500/50 transition-colors bg-navy-950 shadow-xl aspect-[1175/1155]">
                 <SafeImage
                   src="/images/intl-exposure.webp"
                   slotKey="intl-exposure"

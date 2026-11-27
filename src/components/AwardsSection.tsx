@@ -21,10 +21,10 @@ export default function AwardsSection({ onOpenPhoto }: AwardsSectionProps) {
   return (
     <SectionReveal
       id="achievements"
-      className="py-14 sm:py-16 lg:py-20 bg-navy-850/40 border-t border-gold-500/12"
+      className="py-12 sm:py-14 lg:py-16 bg-navy-850/40 border-t border-gold-500/12"
     >
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 space-y-1.5">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+        <ScrollReveal className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 space-y-1.5">
           <span className="block text-xs font-medium uppercase tracking-[0.18em] text-gold-500">
             09 · Honours &amp; Accolades
           </span>
@@ -92,7 +92,7 @@ export default function AwardsSection({ onOpenPhoto }: AwardsSectionProps) {
           delay={0.06}
           className="mt-8 glass-navy rounded-xl p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
         >
-          <div className="md:col-span-4 relative group aspect-[16/10] rounded-lg overflow-hidden border border-gold-500/25 bg-navy-950">
+          <div className="md:col-span-4 relative group aspect-[822/668] rounded-lg overflow-hidden border border-gold-500/25 bg-navy-950">
             <SafeImage
               src="/images/gallery-naac.webp"
               slotKey="gallery-naac"

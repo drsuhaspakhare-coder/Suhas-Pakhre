@@ -45,8 +45,8 @@ export default function GallerySection({ onOpenPhoto }: GallerySectionProps) {
   const hiddenCount = Math.max(0, filteredPhotos.length - INITIAL_VISIBLE_COUNT);
 
   return (
-    <SectionReveal id="gallery" className="py-14 sm:py-16 lg:py-20 border-t border-gold-500/12">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+    <SectionReveal id="gallery" className="py-12 sm:py-14 lg:py-16 border-t border-gold-500/12">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         <ScrollReveal className="mb-8">
           <div className="space-y-1.5">
             <span className="block text-xs font-medium uppercase tracking-[0.18em] text-gold-500 tabular-nums">

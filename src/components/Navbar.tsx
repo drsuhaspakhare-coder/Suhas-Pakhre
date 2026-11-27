@@ -103,7 +103,7 @@ export default function Navbar() {
           : 'bg-navy-900/95 border-b border-gold-500/12'
       }`}
     >
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4 lg:gap-8">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-[68px] flex items-center justify-between gap-4 lg:gap-8">
         {/* Zone 1: SP Monogram Emblem + Scholar Wordmark */}
         <a
           href="#home"
@@ -114,9 +114,9 @@ export default function Navbar() {
             setMobileOpen(false);
           }}
           aria-label="Dr. Suhas Pakhare — Home"
-          className="inline-flex items-center gap-3 whitespace-nowrap shrink-0 group min-w-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
+          className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 group min-w-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
         >
-          <span className="w-11 h-11 rounded-xl bg-[#FCF8ED] border border-gold-500/65 p-1 shadow-sm flex items-center justify-center shrink-0 group-hover:border-gold-300 transition-colors">
+          <span className="w-10 h-10 rounded-xl bg-[#FCF8ED] border border-gold-500/65 p-1 shadow-sm flex items-center justify-center shrink-0 group-hover:border-gold-300 transition-colors">
             <img
               src={logoSrc}
               alt="SP Academic Monogram"
@@ -133,7 +133,7 @@ export default function Navbar() {
 
         {/* Zone 2: Clean Unboxed Typography Navigation with Accessible Dropdowns */}
         <nav
-          className="hidden lg:flex items-center gap-7"
+          className="hidden lg:flex items-center gap-5 xl:gap-7"
           aria-label="Primary Navigation"
         >
           {dropdownItems.map((item) => {

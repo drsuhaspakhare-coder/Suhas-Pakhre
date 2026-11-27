@@ -29,8 +29,8 @@ export default function PublicationsSection() {
   });
 
   return (
-    <SectionReveal id="publications" className="py-14 sm:py-16 lg:py-20 border-t border-gold-500/12">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+    <SectionReveal id="publications" className="py-12 sm:py-14 lg:py-16 border-t border-gold-500/12">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-6 sm:mb-8">
           <div className="space-y-1.5">
             <span className="block text-xs font-medium uppercase tracking-[0.18em] text-gold-500">

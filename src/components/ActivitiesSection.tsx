@@ -33,8 +33,8 @@ export default function ActivitiesSection({ onOpenImage }: ActivitiesSectionProp
       : ORGANIZED_ACTIVITIES.filter((item) => item.category === selectedFilter);
 
   return (
-    <SectionReveal id="activities" className="py-14 sm:py-16 lg:py-20 border-t border-gold-500/12">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <SectionReveal id="activities" className="py-12 sm:py-14 lg:py-16 border-t border-gold-500/12">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8 sm:space-y-10">
         <ScrollReveal className="text-center max-w-2xl mx-auto space-y-1.5">
           <span className="block text-xs font-medium uppercase tracking-[0.18em] text-gold-500">
             10 · Engagement &amp; Impact
@@ -58,7 +58,7 @@ export default function ActivitiesSection({ onOpenImage }: ActivitiesSectionProp
               transition={{ duration: 0.48, delay: idx * 0.06, ease: ACADEMIC_EASE }}
               className="glass-navy rounded-xl overflow-hidden flex flex-col h-full"
             >
-              <div className="group relative aspect-[16/10] bg-navy-950 overflow-hidden border-b border-gold-500/15">
+              <div className="group relative aspect-[4/3] bg-navy-950 overflow-hidden border-b border-gold-500/15">
                 <SafeImage
                   src={item.imageSrc}
                   slotKey={item.imageSlot}

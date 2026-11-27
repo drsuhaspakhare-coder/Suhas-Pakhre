@@ -13,18 +13,18 @@ export default function AboutSection({ onOpenImage }: AboutSectionProps) {
   return (
     <SectionReveal
       id="about"
-      className="py-14 sm:py-16 lg:py-20 bg-navy-850/40 border-t border-gold-500/12"
+      className="py-12 sm:py-14 lg:py-16 bg-navy-850/40 border-t border-gold-500/12"
     >
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_CONFIG}
-            transition={{ duration: 0.5, ease: ACADEMIC_EASE }}
-            className="lg:col-span-4 flex justify-center lg:justify-start"
+            transition={{ duration: 0.35, ease: ACADEMIC_EASE }}
+            className="lg:col-span-4 lg:sticky lg:top-24 flex justify-center lg:justify-start"
           >
-            <div className="group relative w-full max-w-[380px] lg:max-w-none self-center aspect-[1129/1393] rounded-xl overflow-hidden border border-gold-500/25 hover:border-gold-500/50 transition-colors bg-navy-950 shadow-xl">
+            <div className="group relative w-full max-w-[320px] sm:max-w-[350px] lg:max-w-none aspect-[1129/1393] rounded-xl overflow-hidden border border-gold-500/25 hover:border-gold-500/50 transition-colors bg-navy-950 shadow-xl">
               <SafeImage
                 src="/images/about-office-portrait.webp"
                 slotKey="about-office-portrait"
