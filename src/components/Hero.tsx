@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, BookOpen, Download, Globe, GraduationCap, Mail, ZoomIn } from 'lucide-react';
+import { BookOpen, Download, Globe, GraduationCap, ZoomIn } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { resolveAssetUrl } from '../utils/assetUrl';
 import type { StandaloneLightboxPhoto } from './LightboxModal';
 import SafeImage from './SafeImage';
-import SocialLinks from './SocialLinks';
+import SocialLinks, { useVerifiedProfiles } from './SocialLinks';
 
 const HERO_PILLARS = [
   {
@@ -34,6 +34,8 @@ interface HeroProps {
 }
 
 export default function Hero({ onOpenImage }: HeroProps) {
+  const verifiedProfiles = useVerifiedProfiles();
+
   return (
     <section id="home" className="relative pt-24 pb-10 sm:pt-24 sm:pb-12 lg:pt-24 lg:pb-12">
       <div className="portfolio-container">
@@ -137,34 +139,21 @@ export default function Hero({ onOpenImage }: HeroProps) {
               </div>
             </div>
 
-            {/* Primary Actions */}
-            <div className="pt-1 flex flex-col min-[375px]:flex-row flex-wrap items-stretch min-[375px]:items-center gap-3">
-              <a
-                href="#about"
-                className="min-h-[42px] inline-flex items-center justify-center gap-2 px-5 py-2 rounded-lg bg-gold-500 text-navy-950 text-sm font-semibold hover:bg-gold-300 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
-              >
-                <span>View Profile</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              {PROFILE.cvUrl ? (
-                <a
-                  href={resolveAssetUrl(PROFILE.cvUrl) ?? '#'}
-                  download={PROFILE.cvFilename}
-                  className="min-h-[42px] inline-flex items-center justify-center gap-2 px-5 py-2 rounded-lg border border-gold-500/45 bg-navy-800/70 text-gold-300 text-sm font-semibold hover:bg-gold-500 hover:text-navy-950 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Download CV</span>
-                </a>
-              ) : null}
-              <a
-                href="#contact"
-                className="min-h-[42px] inline-flex items-center justify-center gap-2 px-5 py-2 rounded-lg border border-gold-500/40 text-white text-sm font-medium hover:border-gold-300 hover:text-gold-300 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
-              >
-                <Mail className="w-4 h-4 text-gold-500" />
-                <span>Contact</span>
-              </a>
-              <SocialLinks size="sm" showLabels />
-            </div>
+            {(PROFILE.cvUrl || verifiedProfiles.length > 0) && (
+              <div className="pt-1 flex flex-col min-[375px]:flex-row flex-wrap items-stretch min-[375px]:items-center gap-3">
+                {PROFILE.cvUrl ? (
+                  <a
+                    href={resolveAssetUrl(PROFILE.cvUrl) ?? '#'}
+                    download={PROFILE.cvFilename}
+                    className="min-h-[42px] inline-flex items-center justify-center gap-2 px-5 py-2 rounded-lg border border-gold-500/45 bg-navy-800/70 text-gold-300 text-sm font-semibold hover:bg-gold-500 hover:text-navy-950 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>Download CV</span>
+                  </a>
+                ) : null}
+                <SocialLinks size="sm" showLabels />
+              </div>
+            )}
           </motion.div>
         </div>
 
