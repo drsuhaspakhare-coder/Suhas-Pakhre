@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink, FileText, Search } from 'lucide-react';
 import { RESEARCH_PUBLICATIONS } from '../data/portfolioData';
-import ScrollReveal, { ACADEMIC_EASE, VIEWPORT_CONFIG } from './ScrollReveal';
+import { isSafeHttpUrl } from '../utils/security';
+import ScrollReveal, { ACADEMIC_EASE, SectionReveal, VIEWPORT_CONFIG } from './ScrollReveal';
 
 export default function PublicationsSection() {
   const [query, setQuery] = useState('');
@@ -22,7 +23,7 @@ export default function PublicationsSection() {
   });
 
   return (
-    <section id="publications" className="py-14 sm:py-16 lg:py-20 border-t border-gold-500/12">
+    <SectionReveal id="publications" className="py-14 sm:py-16 lg:py-20 border-t border-gold-500/12">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-6 sm:mb-8">
           <div className="space-y-1.5">
@@ -105,20 +106,24 @@ export default function PublicationsSection() {
                   <div className="flex flex-wrap items-center gap-2 text-xs text-ink-100">
                     <FileText className="w-3.5 h-3.5 text-gold-500 shrink-0" strokeWidth={1.6} />
                     <span>{paper.category}</span>
-                    {paper.url && (
-                      <>
-                        <span aria-hidden="true">·</span>
-                        <a
-                          href={paper.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-gold-300 hover:underline"
-                        >
-                          <span>View Paper</span>
-                          <ExternalLink className="w-3 h-3" />
-                        </a>
-                      </>
-                    )}
+                    {(() => {
+                      const safeUrl = isSafeHttpUrl(paper.url);
+                      if (!safeUrl) return null;
+                      return (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <a
+                            href={safeUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-gold-300 hover:underline"
+                          >
+                            <span>View Paper</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        </>
+                      );
+                    })()}
                   </div>
                 </div>
               </motion.article>
@@ -126,6 +131,6 @@ export default function PublicationsSection() {
           </div>
         )}
       </div>
-    </section>
+    </SectionReveal>
   );
 }

@@ -6,7 +6,8 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { PROFILE } from './data/portfolioData';
-import { PortfolioProvider, usePortfolio } from './context/PortfolioContext';
+import { PortfolioProvider } from './context/PortfolioContext';
+import ErrorBoundary from './components/ErrorBoundary';
 import Navbar from './components/Navbar';
 import AmbientBokehCanvas from './components/AmbientBokehCanvas';
 import Hero from './components/Hero';
@@ -25,12 +26,9 @@ import Footer from './components/Footer';
 import FloatingDock from './components/FloatingDock';
 
 const LightboxModal = lazy(() => import('./components/LightboxModal'));
-const ImageManagerModal = lazy(() => import('./components/ImageManagerModal'));
-const ImageEditor = lazy(() => import('./components/ImageEditor'));
 
 function AppContent() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const { isImageManagerOpen, isImageEditorOpen } = usePortfolio();
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-navy-900 text-ink-100">
@@ -64,8 +62,6 @@ function AppContent() {
         {lightboxIndex !== null && (
           <LightboxModal lightboxIndex={lightboxIndex} setLightboxIndex={setLightboxIndex} />
         )}
-        {isImageManagerOpen && <ImageManagerModal />}
-        {isImageEditorOpen && <ImageEditor />}
       </Suspense>
     </div>
   );
@@ -92,10 +88,12 @@ export default function App() {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <PortfolioProvider initialContact={PROFILE.contact}>
-        <AppContent />
-      </PortfolioProvider>
-    </MotionConfig>
+    <ErrorBoundary>
+      <MotionConfig reducedMotion="user">
+        <PortfolioProvider initialContact={PROFILE.contact}>
+          <AppContent />
+        </PortfolioProvider>
+      </MotionConfig>
+    </ErrorBoundary>
   );
 }

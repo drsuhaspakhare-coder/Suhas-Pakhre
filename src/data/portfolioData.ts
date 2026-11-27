@@ -7,9 +7,24 @@ export interface NavItem {
 export interface CareerStat {
   id: number;
   value: number;
+  prefix?: string;
   suffix: string;
   label: string;
-  icon: 'Briefcase' | 'GraduationCap' | 'FileText' | 'Lightbulb' | 'BookOpen' | 'Globe';
+  icon:
+    | 'Briefcase'
+    | 'GraduationCap'
+    | 'FileText'
+    | 'Lightbulb'
+    | 'BookOpen'
+    | 'Globe'
+    | 'Users'
+    | 'UserCheck'
+    | 'Mic'
+    | 'IndianRupee'
+    | 'Building2'
+    | 'Compass'
+    | 'ShieldCheck'
+    | 'Award';
 }
 
 export interface AboutDetail {
@@ -118,6 +133,7 @@ export const PROFILE = {
     linkedin: '',
     youtube: '',
     twitter: '',
+    instagram: 'https://www.instagram.com/pakhare_suhas?lqvp=MXFybTJ2Z3dkZnVvcg==',
   },
 };
 
@@ -206,26 +222,86 @@ export const CAREER_STATS: CareerStat[] = [
   },
 ];
 
+export const IMPACT_STATS: CareerStat[] = [
+  {
+    id: 7,
+    value: 5000,
+    suffix: '+',
+    label: 'Students Guided & Mentored',
+    icon: 'Users',
+  },
+  {
+    id: 8,
+    value: 1000,
+    suffix: '+',
+    label: 'Students Placed',
+    icon: 'UserCheck',
+  },
+  {
+    id: 9,
+    value: 500,
+    suffix: '+',
+    label: 'Expert Talks Delivered',
+    icon: 'Mic',
+  },
+  {
+    id: 10,
+    value: 10,
+    prefix: '₹',
+    suffix: ' Lakhs',
+    label: 'Funds Raised (Up to)',
+    icon: 'IndianRupee',
+  },
+  {
+    id: 11,
+    value: 5,
+    suffix: '',
+    label: 'Consultancy Projects',
+    icon: 'Building2',
+  },
+  {
+    id: 12,
+    value: 15,
+    suffix: '',
+    label: 'Countries Visited',
+    icon: 'Compass',
+  },
+  {
+    id: 13,
+    value: 15,
+    suffix: '',
+    label: 'Executive & Management Committees Headed',
+    icon: 'ShieldCheck',
+  },
+  {
+    id: 14,
+    value: 20,
+    suffix: '',
+    label: 'Memberships of Professional Bodies',
+    icon: 'Award',
+  },
+];
+
 export const ABOUT_DETAILS: AboutDetail[] = [
   {
     num: '01',
     title: 'Education',
-    text: 'B.E. in Information Technology (2006) and MBA in Marketing Management (2008) from Savitribai Phule Pune University; Ph.D. in Commerce and Management (2020) from Sabarmati University.',
+    text: 'B.E. in Information Technology (2006) from College of Engineering, Pune (COEP) and MBA in Marketing Management (2008) from Savitribai Phule Pune University; Ph.D. in Commerce and Management (2020) from Sabarmati University.',
   },
   {
     num: '02',
-    title: 'Research Interests',
-    text: 'Marketing, HRM, business strategy, entrepreneurship, corporate restructuring, IT, AI, e-commerce, and emerging business technologies.',
+    title: 'Research & Doctoral Guidance',
+    text: 'Recognised Ph.D. Guide of Savitribai Phule Pune University (SPPU). Research covers marketing, HRM, strategy, entrepreneurship, corporate restructuring, IT, AI, and e-commerce.',
   },
   {
     num: '03',
-    title: 'Academic Contributions',
-    text: '14+ years of postgraduate teaching, 25 national and international research papers, 33 authored and edited books, 3 patents, and 20 conferences.',
+    title: 'Mentoring, Talks & Consultancy',
+    text: 'Guided 5,000+ students, facilitated 1,000+ placements, delivered 500+ expert talks, raised up to ₹10 Lakhs in institutional funds, led 5 consultancy projects, and visited 15 countries.',
   },
   {
     num: '04',
-    title: 'Leadership',
-    text: 'Director and Dean – Administration for over five years, Admission Cell Head, National Conference Convener, State Conference Coordinator, and University Examination Officer.',
+    title: 'Leadership & Governance',
+    text: 'Director and Dean – Administration for 5+ years, headed 15 executive & management committees, and holds 20 memberships across academic and professional bodies.',
   },
 ];
 
@@ -234,7 +310,7 @@ export const QUALIFICATIONS: Qualification[] = [
     year: '2006',
     degree: 'B.E.',
     field: 'Information Technology',
-    university: 'Savitribai Phule Pune University',
+    university: 'College of Engineering, Pune (COEP) · Savitribai Phule Pune University',
   },
   {
     year: '2008',
@@ -346,16 +422,29 @@ export const LEADERSHIP_ROLES: LeadershipRole[] = [
     highlight: true,
   },
   {
+    title: 'Recognised Ph.D. Guide',
+    subtitle: 'Savitribai Phule Pune University (SPPU) · Doctoral Research Supervision',
+    highlight: true,
+  },
+  {
+    title: '15 Executive & Management Committees Headed',
+    subtitle: 'Institutional Governance, Strategy & Academic Boards',
+  },
+  {
+    title: '20 Professional Body Memberships',
+    subtitle: 'Academic, Management & Industry Associations',
+  },
+  {
     title: 'National Conference Convener',
     subtitle: 'Sponsored by Pune University',
   },
   {
     title: 'Admission Cell Head',
-    subtitle: 'Institutional Admissions Leadership',
+    subtitle: 'Institutional Admissions Leadership · 1,000+ Student Placements Supported',
   },
   {
     title: 'Student Welfare Officer',
-    subtitle: 'Student Governance & Institutional Support',
+    subtitle: 'Student Governance & Institutional Support · 5,000+ Students Mentored',
   },
   {
     title: 'State Conference Coordinator',

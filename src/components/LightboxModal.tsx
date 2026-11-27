@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, type Dispatch, type SetStateAction } from 'react';
-import { ArrowLeft, ArrowRight, Sliders, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { useModalFocusTrap } from '../utils/useModalFocusTrap';
 import SafeImage from './SafeImage';
@@ -13,7 +13,7 @@ export default function LightboxModal({
   lightboxIndex,
   setLightboxIndex,
 }: LightboxModalProps) {
-  const { allGalleryPhotos, openImageEditor } = usePortfolio();
+  const { allGalleryPhotos } = usePortfolio();
   const dialogRef = useRef<HTMLDivElement>(null);
 
   const closeModal = useCallback(() => setLightboxIndex(null), [setLightboxIndex]);
@@ -88,8 +88,6 @@ export default function LightboxModal({
             width={1200}
             height={900}
             loading="eager"
-            allowUpload
-            uploadMeta={{ title: activePhoto.title, category: activePhoto.category }}
             fallbackLabel={activePhoto.title}
             fallbackSublabel={activePhoto.category}
             className="max-h-[69vh] w-auto object-contain"
@@ -101,18 +99,6 @@ export default function LightboxModal({
             {allGalleryPhotos.length}
           </span>
           <h3 className="font-serif text-base sm:text-lg text-white">{activePhoto.title}</h3>
-          <button
-            type="button"
-            onClick={() => {
-              const slot = activePhoto.slotKey;
-              closeModal();
-              openImageEditor(slot);
-            }}
-            className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-gold-500 text-navy-950 text-xs font-semibold hover:bg-gold-300 transition-colors cursor-pointer"
-          >
-            <Sliders className="w-3.5 h-3.5" />
-            <span>Edit in Image Editor</span>
-          </button>
         </div>
       </div>
 

@@ -1,11 +1,14 @@
 import { motion } from 'framer-motion';
 import { ABOUT_DETAILS, PROFILE } from '../data/portfolioData';
 import SafeImage from './SafeImage';
-import { ACADEMIC_EASE, VIEWPORT_CONFIG } from './ScrollReveal';
+import { ACADEMIC_EASE, SectionReveal, VIEWPORT_CONFIG } from './ScrollReveal';
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-14 sm:py-16 lg:py-20 bg-navy-850/40 border-t border-gold-500/12">
+    <SectionReveal
+      id="about"
+      className="py-14 sm:py-16 lg:py-20 bg-navy-850/40 border-t border-gold-500/12"
+    >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           <motion.div
@@ -23,13 +26,8 @@ export default function AboutSection() {
                 width={1190}
                 height={1240}
                 variant="portrait"
-                allowUpload
-                uploadMeta={{
-                  title: 'Institutional Ceremony Portrait',
-                  category: 'Campus & Leadership',
-                }}
                 fallbackLabel="Dr. Suhas Babasaheb Pakhare"
-                fallbackSublabel="About portrait — attach original ceremony or profile photograph"
+                fallbackSublabel="About portrait — original ceremony or profile photograph"
                 className="w-full h-full object-cover object-top"
               />
             </div>
@@ -91,6 +89,6 @@ export default function AboutSection() {
           </motion.div>
         </div>
       </div>
-    </section>
+    </SectionReveal>
   );
 }

@@ -1,33 +1,20 @@
-import { Linkedin, Twitter, Youtube } from 'lucide-react';
+import { Instagram, Linkedin, Twitter, Youtube } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
+import { isSafeHttpUrl } from '../utils/security';
 
 interface SocialLinksProps {
   size?: 'sm' | 'md';
-}
-
-export function isSafeHttpUrl(raw: string | undefined | null): string | null {
-  if (!raw) return null;
-  const trimmed = raw.trim();
-  if (!trimmed) return null;
-  try {
-    const parsed = new URL(trimmed);
-    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-      return parsed.toString();
-    }
-    return null;
-  } catch {
-    return null;
-  }
 }
 
 export default function SocialLinks({ size = 'md' }: SocialLinksProps) {
   const { contactInfo } = usePortfolio();
 
   const items = [
+    { icon: Instagram, label: 'Instagram', href: isSafeHttpUrl(contactInfo.instagram) },
     { icon: Linkedin, label: 'LinkedIn', href: isSafeHttpUrl(contactInfo.linkedin) },
     { icon: Youtube, label: 'YouTube', href: isSafeHttpUrl(contactInfo.youtube) },
     { icon: Twitter, label: 'X / Twitter', href: isSafeHttpUrl(contactInfo.twitter) },
-  ].filter((item): item is { icon: typeof Linkedin; label: string; href: string } =>
+  ].filter((item): item is { icon: typeof Instagram; label: string; href: string } =>
     Boolean(item.href)
   );
 

@@ -1,6 +1,17 @@
 import { useEffect, useRef } from 'react';
-import { usePortfolio } from '../context/PortfolioContext';
-import type { PortfolioTheme } from '../data/themes';
+
+const NAVY_GOLD_PALETTE = {
+  accent500Rgb: '214, 173, 85',
+  accent300Rgb: '235, 208, 139',
+  accent100Rgb: '249, 235, 195',
+  baseStops: ['#070E1A', '#0B1424', '#060C17'] as const,
+  deepOrbRgb: [
+    'rgba(24, 44, 74, ALPHA)',
+    'rgba(20, 36, 59, ALPHA)',
+    'rgba(13, 24, 42, ALPHA)',
+    'rgba(11, 20, 36, 0)',
+  ] as const,
+};
 
 interface BokehOrb {
   x: number;
@@ -39,12 +50,12 @@ interface ClickRipple {
   alpha: number;
 }
 
-function buildOrbSprites(theme: PortfolioTheme): Record<BokehOrb['kind'], HTMLCanvasElement> {
+function buildOrbSprites(): Record<BokehOrb['kind'], HTMLCanvasElement> {
   const size = 128;
   const half = size / 2;
-  const a500 = theme.colors.accent500Rgb;
-  const a300 = theme.colors.accent300Rgb;
-  const a100 = theme.colors.accent100Rgb;
+  const a500 = NAVY_GOLD_PALETTE.accent500Rgb;
+  const a300 = NAVY_GOLD_PALETTE.accent300Rgb;
+  const a100 = NAVY_GOLD_PALETTE.accent100Rgb;
 
   const makeSprite = (stops: Array<[number, string]>) => {
     const c = document.createElement('canvas');
@@ -81,26 +92,16 @@ function buildOrbSprites(theme: PortfolioTheme): Record<BokehOrb['kind'], HTMLCa
       [1, `rgba(${a100}, 0)`],
     ]),
     navy: makeSprite([
-      [0, theme.bokeh.deepOrbRgb[0].replace('ALPHA', '1')],
-      [0.5, theme.bokeh.deepOrbRgb[1].replace('ALPHA', '0.72')],
-      [0.85, theme.bokeh.deepOrbRgb[2].replace('ALPHA', '0.35')],
-      [1, theme.bokeh.deepOrbRgb[3]],
+      [0, NAVY_GOLD_PALETTE.deepOrbRgb[0].replace('ALPHA', '1')],
+      [0.5, NAVY_GOLD_PALETTE.deepOrbRgb[1].replace('ALPHA', '0.72')],
+      [0.85, NAVY_GOLD_PALETTE.deepOrbRgb[2].replace('ALPHA', '0.35')],
+      [1, NAVY_GOLD_PALETTE.deepOrbRgb[3]],
     ]),
   };
 }
 
 export default function AmbientBokehCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { activeTheme } = usePortfolio();
-  const themeRef = useRef(activeTheme);
-  const spritesRef = useRef<Record<BokehOrb['kind'], HTMLCanvasElement> | null>(null);
-
-  useEffect(() => {
-    themeRef.current = activeTheme;
-    if (typeof document !== 'undefined') {
-      spritesRef.current = buildOrbSprites(activeTheme);
-    }
-  }, [activeTheme]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -108,7 +109,7 @@ export default function AmbientBokehCanvas() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    spritesRef.current = buildOrbSprites(themeRef.current);
+    const sprites = buildOrbSprites();
 
     const prefersReduced =
       typeof window !== 'undefined' &&
@@ -253,10 +254,9 @@ export default function AmbientBokehCanvas() {
       }
       lastRenderTime = now;
 
-      const t = themeRef.current;
-      const a500 = t.colors.accent500Rgb;
-      const a300 = t.colors.accent300Rgb;
-      const a100 = t.colors.accent100Rgb;
+      const a500 = NAVY_GOLD_PALETTE.accent500Rgb;
+      const a300 = NAVY_GOLD_PALETTE.accent300Rgb;
+      const a100 = NAVY_GOLD_PALETTE.accent100Rgb;
 
       tick += 1;
       smoothNormX += (mouse.normX - smoothNormX) * 0.05;
@@ -269,13 +269,12 @@ export default function AmbientBokehCanvas() {
       ctx.scale(dpr, dpr);
 
       const baseGrad = ctx.createLinearGradient(0, 0, width * 0.35, height);
-      baseGrad.addColorStop(0, t.bokeh.baseStops[0]);
-      baseGrad.addColorStop(0.5, t.bokeh.baseStops[1]);
-      baseGrad.addColorStop(1, t.bokeh.baseStops[2]);
+      baseGrad.addColorStop(0, NAVY_GOLD_PALETTE.baseStops[0]);
+      baseGrad.addColorStop(0.5, NAVY_GOLD_PALETTE.baseStops[1]);
+      baseGrad.addColorStop(1, NAVY_GOLD_PALETTE.baseStops[2]);
       ctx.fillStyle = baseGrad;
       ctx.fillRect(0, 0, width, height);
 
-      const sprites = spritesRef.current;
       for (const orb of orbs) {
         if (!prefersReduced) {
           orb.x += orb.vx + orb.ix;
@@ -291,7 +290,7 @@ export default function AmbientBokehCanvas() {
         const pulse = 0.85 + 0.15 * Math.sin(tick * orb.speed + orb.phase);
         const cx = orb.x - pxOffset * orb.depth;
         const cy = orb.y - pyOffset * orb.depth;
-        const sprite = sprites?.[orb.kind];
+        const sprite = sprites[orb.kind];
         if (sprite) {
           ctx.globalAlpha = Math.min(1, orb.alpha * pulse);
           ctx.drawImage(sprite, cx - orb.radius, cy - orb.radius, orb.radius * 2, orb.radius * 2);

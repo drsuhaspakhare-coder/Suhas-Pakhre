@@ -3,7 +3,7 @@ import { Award, ZoomIn } from 'lucide-react';
 import { AWARDS } from '../data/portfolioData';
 import { usePortfolio } from '../context/PortfolioContext';
 import SafeImage from './SafeImage';
-import ScrollReveal, { ACADEMIC_EASE, VIEWPORT_CONFIG } from './ScrollReveal';
+import ScrollReveal, { ACADEMIC_EASE, SectionReveal, VIEWPORT_CONFIG } from './ScrollReveal';
 
 interface AwardsSectionProps {
   onOpenPhoto: (index: number) => void;
@@ -19,7 +19,7 @@ export default function AwardsSection({ onOpenPhoto }: AwardsSectionProps) {
   };
 
   return (
-    <section
+    <SectionReveal
       id="achievements"
       className="py-14 sm:py-16 lg:py-20 bg-navy-850/40 border-t border-gold-500/12"
     >
@@ -53,13 +53,8 @@ export default function AwardsSection({ onOpenPhoto }: AwardsSectionProps) {
                   slotKey={award.imageSlot}
                   alt={award.title}
                   variant="award"
-                  allowUpload
                   onInspect={() => handleInspectPhoto(award.imageSlot)}
                   inspectLabel={`Inspect ${award.title}`}
-                  uploadMeta={{
-                    title: `${award.title} Certificate`,
-                    category: 'Awards & Certificates',
-                  }}
                   fallbackLabel={award.title}
                   fallbackSublabel={`${award.year} · ${award.issuer}`}
                   className="w-full h-full object-contain p-2.5 group-hover:scale-105 transition-transform duration-300"
@@ -94,13 +89,8 @@ export default function AwardsSection({ onOpenPhoto }: AwardsSectionProps) {
               alt="NAAC Peer Team Cultural Program Felicitation"
               width={822}
               height={668}
-              allowUpload
               onInspect={() => handleInspectPhoto('gallery-naac')}
               inspectLabel="Inspect NAAC Peer Team Cultural Program Felicitation"
-              uploadMeta={{
-                title: 'NAAC Peer Team Cultural Program Felicitation',
-                category: 'Academic Events',
-              }}
               fallbackLabel="NAAC Peer Team Cultural Program"
               className="w-full h-full object-cover object-[50%_20%] group-hover:scale-105 transition-transform duration-300"
             />
@@ -125,6 +115,6 @@ export default function AwardsSection({ onOpenPhoto }: AwardsSectionProps) {
           </div>
         </ScrollReveal>
       </div>
-    </section>
+    </SectionReveal>
   );
 }

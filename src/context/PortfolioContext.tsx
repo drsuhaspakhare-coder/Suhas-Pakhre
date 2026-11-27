@@ -1,66 +1,42 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import {
-  deleteStoredPhoto,
-  getAllStoredPhotos,
-  readFileAsDataUrl,
-  saveStoredPhoto,
-  type StoredPhoto,
-} from '../utils/photoStore';
 import { resolveAssetUrl } from '../utils/assetUrl';
 import { GALLERY_PHOTOS, type GalleryPhoto } from '../data/portfolioData';
-import {
-  applyThemeCssVars,
-  DEFAULT_THEME_ID,
-  getPortfolioTheme,
-  PORTFOLIO_THEMES,
-  type PortfolioTheme,
-  type ThemeId,
-} from '../data/themes';
+import { sanitizeContactRecord, type SanitizedContact } from '../utils/security';
 
-export interface EditableContact {
-  email: string;
-  phone: string;
-  address: string;
-  linkedin: string;
-  youtube: string;
-  twitter: string;
-}
+export type EditableContact = SanitizedContact;
 
 const CONTACT_STORAGE_KEY = 'pakhare_portfolio_contact_v1';
-const THEME_STORAGE_KEY = 'pakhare_portfolio_theme_v2';
+const LEGACY_THEME_STORAGE_KEY = 'pakhare_portfolio_theme_v2';
 
-interface PhotoContextValue {
-  photosMap: Record<string, StoredPhoto>;
+const THEME_VAR_NAMES = [
+  '--theme-bg-950',
+  '--theme-bg-900',
+  '--theme-bg-850',
+  '--theme-bg-800',
+  '--theme-bg-700',
+  '--theme-accent-600',
+  '--theme-accent-500',
+  '--theme-accent-300',
+  '--theme-accent-100',
+  '--theme-ink-100',
+  '--theme-bg-950-rgb',
+  '--theme-bg-800-rgb',
+  '--theme-accent-500-rgb',
+  '--theme-accent-300-rgb',
+  '--theme-accent-100-rgb',
+];
+
+interface PortfolioContextValue {
   allGalleryPhotos: GalleryPhoto[];
-  isImageManagerOpen: boolean;
-  setImageManagerOpen: (open: boolean) => void;
-  isImageEditorOpen: boolean;
-  editorInitialSlot: string;
-  openImageEditor: (slotKey?: string) => void;
-  closeImageEditor: () => void;
-  uploadPhotoToSlot: (
-    slotKey: string,
-    file: File,
-    meta?: { title?: string; category?: GalleryPhoto['category'] }
-  ) => Promise<void>;
-  saveDataUrlToSlot: (
-    slotKey: string,
-    dataUrl: string,
-    meta?: { title?: string; category?: GalleryPhoto['category'] }
-  ) => Promise<void>;
-  removePhotoFromSlot: (slotKey: string) => Promise<void>;
   getResolvedSrc: (
     slotKey: string | null | undefined,
     defaultSrc: string | null | undefined
   ) => string | null;
   contactInfo: EditableContact;
   updateContactInfo: (next: EditableContact) => void;
-  activeTheme: PortfolioTheme;
-  themes: PortfolioTheme[];
-  setThemeId: (id: ThemeId) => void;
 }
 
-const PhotoContext = createContext<PhotoContextValue | null>(null);
+const PortfolioContext = createContext<PortfolioContextValue | null>(null);
 
 export function PortfolioProvider({
   initialContact,
@@ -69,185 +45,67 @@ export function PortfolioProvider({
   initialContact: EditableContact;
   children: ReactNode;
 }) {
-  const [photosMap, setPhotosMap] = useState<Record<string, StoredPhoto>>({});
-  const [isImageManagerOpen, setImageManagerOpen] = useState(false);
-  const [isImageEditorOpen, setImageEditorOpen] = useState(false);
-  const [editorInitialSlot, setEditorInitialSlot] = useState<string>('director-hero');
-
-  const [themeId, setThemeIdState] = useState<ThemeId>(() => {
-    if (typeof window === 'undefined') return DEFAULT_THEME_ID;
-    try {
-      const saved = window.localStorage.getItem(THEME_STORAGE_KEY) as ThemeId | null;
-      if (saved && PORTFOLIO_THEMES.some((t) => t.id === saved)) {
-        return saved;
-      }
-    } catch {
-      // ignore storage errors
-    }
-    return DEFAULT_THEME_ID;
-  });
-
-  const activeTheme = getPortfolioTheme(themeId);
+  const normalizedDefaults = sanitizeContactRecord(initialContact, initialContact);
 
   useEffect(() => {
-    applyThemeCssVars(activeTheme);
-  }, [activeTheme]);
-
-  const setThemeId = (nextId: ThemeId) => {
-    setThemeIdState(nextId);
     try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, nextId);
+      window.localStorage.removeItem(LEGACY_THEME_STORAGE_KEY);
     } catch {
       // ignore storage errors
     }
-  };
+    const rootStyle = document.documentElement.style;
+    for (const varName of THEME_VAR_NAMES) {
+      rootStyle.removeProperty(varName);
+    }
+  }, []);
 
   const [contactInfo, setContactInfo] = useState<EditableContact>(() => {
-    if (typeof window === 'undefined') return initialContact;
+    if (typeof window === 'undefined') return normalizedDefaults;
     try {
       const saved = window.localStorage.getItem(CONTACT_STORAGE_KEY);
       if (saved) {
-        const parsed = JSON.parse(saved) as Partial<EditableContact>;
-        const upgradedEmail =
-          !parsed.email || parsed.email.includes('Placeholder')
-            ? initialContact.email
-            : parsed.email;
-        const upgradedPhone =
-          !parsed.phone || parsed.phone.includes('00000') || parsed.phone.includes('Add verified')
-            ? initialContact.phone
-            : parsed.phone;
-        return {
-          ...initialContact,
-          ...parsed,
-          email: upgradedEmail,
-          phone: upgradedPhone,
-        };
+        const parsed: unknown = JSON.parse(saved);
+        return sanitizeContactRecord(parsed, normalizedDefaults);
       }
     } catch {
-      // ignore storage errors
+      // ignore malformed storage entries and fall back to verified defaults
     }
-    return initialContact;
+    return normalizedDefaults;
   });
 
-  useEffect(() => {
-    void getAllStoredPhotos().then(setPhotosMap);
-  }, []);
-
-  const openImageEditor = (slotKey?: string) => {
-    setEditorInitialSlot(slotKey || 'director-hero');
-    setImageManagerOpen(false);
-    setImageEditorOpen(true);
-  };
-
-  const closeImageEditor = () => {
-    setImageEditorOpen(false);
-  };
-
-  const saveDataUrlToSlot = async (
-    slotKey: string,
-    dataUrl: string,
-    meta?: { title?: string; category?: GalleryPhoto['category'] }
-  ) => {
-    const existing = photosMap[slotKey];
-    const entry: StoredPhoto = {
-      slotKey,
-      dataUrl,
-      title: meta?.title ?? existing?.title,
-      category: meta?.category ?? existing?.category,
-      updatedAt: Date.now(),
-    };
-    await saveStoredPhoto(entry);
-    setPhotosMap((prev) => ({ ...prev, [slotKey]: entry }));
-  };
-
-  const uploadPhotoToSlot = async (
-    slotKey: string,
-    file: File,
-    meta?: { title?: string; category?: GalleryPhoto['category'] }
-  ) => {
-    const dataUrl = await readFileAsDataUrl(file);
-    await saveDataUrlToSlot(slotKey, dataUrl, meta);
-  };
-
-  const removePhotoFromSlot = async (slotKey: string) => {
-    await deleteStoredPhoto(slotKey);
-    setPhotosMap((prev) => {
-      const next = { ...prev };
-      delete next[slotKey];
-      return next;
-    });
-  };
-
   const getResolvedSrc = (
-    slotKey: string | null | undefined,
+    _slotKey: string | null | undefined,
     defaultSrc: string | null | undefined
   ): string | null => {
-    if (slotKey && photosMap[slotKey]?.dataUrl) {
-      return photosMap[slotKey].dataUrl;
-    }
     return resolveAssetUrl(defaultSrc);
   };
 
   const updateContactInfo = (next: EditableContact) => {
-    setContactInfo(next);
+    const sanitized = sanitizeContactRecord(next, normalizedDefaults);
+    setContactInfo(sanitized);
     try {
-      window.localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(next));
+      window.localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(sanitized));
     } catch {
       // ignore storage errors
     }
   };
 
-  const knownSlotKeys = new Set(GALLERY_PHOTOS.map((p) => p.slotKey));
-  const extraUploads: GalleryPhoto[] = Object.values(photosMap)
-    .filter((item) => item.slotKey.startsWith('extra-') && !knownSlotKeys.has(item.slotKey))
-    .sort((a, b) => a.updatedAt - b.updatedAt)
-    .map((item, idx) => ({
-      id: 1000 + idx,
-      slotKey: item.slotKey,
-      src: item.dataUrl,
-      title: item.title || `Uploaded Photograph ${idx + 1}`,
-      category: item.category || 'Academic Events',
-    }));
-
-  const allGalleryPhotos: GalleryPhoto[] = [
-    ...GALLERY_PHOTOS.map((photo) => ({
-      ...photo,
-      src: photosMap[photo.slotKey]?.dataUrl || photo.src,
-      title: photosMap[photo.slotKey]?.title || photo.title,
-      category: photosMap[photo.slotKey]?.category || photo.category,
-    })),
-    ...extraUploads,
-  ];
-
   return (
-    <PhotoContext.Provider
+    <PortfolioContext.Provider
       value={{
-        photosMap,
-        allGalleryPhotos,
-        isImageManagerOpen,
-        setImageManagerOpen,
-        isImageEditorOpen,
-        editorInitialSlot,
-        openImageEditor,
-        closeImageEditor,
-        uploadPhotoToSlot,
-        saveDataUrlToSlot,
-        removePhotoFromSlot,
+        allGalleryPhotos: GALLERY_PHOTOS,
         getResolvedSrc,
         contactInfo,
         updateContactInfo,
-        activeTheme,
-        themes: PORTFOLIO_THEMES,
-        setThemeId,
       }}
     >
       {children}
-    </PhotoContext.Provider>
+    </PortfolioContext.Provider>
   );
 }
 
 export function usePortfolio() {
-  const ctx = useContext(PhotoContext);
+  const ctx = useContext(PortfolioContext);
   if (!ctx) {
     throw new Error('usePortfolio must be used inside PortfolioProvider');
   }

@@ -1,9 +1,10 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   Award,
   Check,
   Copy,
   Edit3,
+  Instagram,
   Linkedin,
   Mail,
   MapPin,
@@ -13,35 +14,57 @@ import {
 } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { usePortfolio, type EditableContact } from '../context/PortfolioContext';
-import ScrollReveal from './ScrollReveal';
-
-function isSafeHttpUrl(url: string): boolean {
-  const trimmed = url.trim();
-  if (!trimmed) return false;
-  try {
-    const parsed = new URL(trimmed);
-    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
-  } catch {
-    return false;
-  }
-}
+import { isSafeHttpUrl, isValidEmailInput } from '../utils/security';
+import ScrollReveal, { SectionReveal } from './ScrollReveal';
 
 export default function ContactSection() {
   const { contactInfo, updateContactInfo } = usePortfolio();
   const [isEditingContact, setIsEditingContact] = useState(false);
   const [draftContact, setDraftContact] = useState<EditableContact>(contactInfo);
+  const [formError, setFormError] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleSaveContact = (e: FormEvent) => {
     e.preventDefault();
+    setFormError(null);
+
+    const emailCandidate = draftContact.email.trim();
+    if (!isValidEmailInput(emailCandidate)) {
+      setFormError('Please enter a valid institutional email address.');
+      return;
+    }
+
+    const socialFields: Array<{ label: string; value: string }> = [
+      { label: 'Instagram', value: draftContact.instagram.trim() },
+      { label: 'LinkedIn', value: draftContact.linkedin.trim() },
+      { label: 'YouTube', value: draftContact.youtube.trim() },
+      { label: 'X / Twitter', value: draftContact.twitter.trim() },
+    ];
+
+    for (const field of socialFields) {
+      if (field.value && !isSafeHttpUrl(field.value)) {
+        setFormError(`${field.label} link must start with https:// or http://.`);
+        return;
+      }
+    }
+
     updateContactInfo({
-      ...draftContact,
-      email: draftContact.email.trim() || PROFILE.contact.email,
+      email: emailCandidate,
       phone: draftContact.phone.trim(),
       address: draftContact.address.trim() || PROFILE.contact.address,
       linkedin: draftContact.linkedin.trim(),
       youtube: draftContact.youtube.trim(),
       twitter: draftContact.twitter.trim(),
+      instagram: draftContact.instagram.trim(),
     });
     setIsEditingContact(false);
   };
@@ -50,7 +73,10 @@ export default function ContactSection() {
     try {
       await navigator.clipboard.writeText(contactInfo.email);
       setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2000);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => setCopiedEmail(false), 2000);
     } catch {
       // Clipboard API unavailable in restricted contexts; mailto anchor remains active
     }
@@ -60,13 +86,16 @@ export default function ContactSection() {
   const telHref = cleanPhone.replace(/[^+\d]/g, '');
 
   const activeSocials = [
-    { label: 'LinkedIn', url: contactInfo.linkedin, icon: Linkedin },
-    { label: 'YouTube', url: contactInfo.youtube, icon: Youtube },
-    { label: 'X / Twitter', url: contactInfo.twitter, icon: Twitter },
-  ].filter((item) => isSafeHttpUrl(item.url));
+    { label: 'Instagram', url: isSafeHttpUrl(contactInfo.instagram), icon: Instagram },
+    { label: 'LinkedIn', url: isSafeHttpUrl(contactInfo.linkedin), icon: Linkedin },
+    { label: 'YouTube', url: isSafeHttpUrl(contactInfo.youtube), icon: Youtube },
+    { label: 'X / Twitter', url: isSafeHttpUrl(contactInfo.twitter), icon: Twitter },
+  ].filter((item): item is { label: string; url: string; icon: typeof Instagram } =>
+    Boolean(item.url)
+  );
 
   return (
-    <section id="contact" className="py-14 sm:py-16 lg:py-20 border-t border-gold-500/12">
+    <SectionReveal id="contact" className="py-14 sm:py-16 lg:py-20 border-t border-gold-500/12">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
           <span className="block text-xs font-medium uppercase tracking-[0.18em] text-gold-500">
@@ -94,6 +123,7 @@ export default function ContactSection() {
                   type="button"
                   onClick={() => {
                     setDraftContact(contactInfo);
+                    setFormError(null);
                     setIsEditingContact((prev) => !prev);
                   }}
                   aria-label="Edit contact information"
@@ -106,6 +136,14 @@ export default function ContactSection() {
 
               {isEditingContact ? (
                 <form onSubmit={handleSaveContact} className="space-y-3.5 pt-1">
+                  {formError && (
+                    <div
+                      role="alert"
+                      className="rounded-lg bg-red-950/75 border border-red-400/50 px-3 py-2 text-xs text-red-100"
+                    >
+                      {formError}
+                    </div>
+                  )}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block text-xs text-gold-300 mb-1">Office Email</label>
@@ -144,7 +182,21 @@ export default function ContactSection() {
                       className="w-full min-h-[40px] px-3 py-2 rounded-lg bg-navy-900 border border-gold-500/30 text-xs text-white focus:outline-none focus:border-gold-500"
                     />
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs text-gold-300 mb-1">
+                        Instagram URL
+                      </label>
+                      <input
+                        type="url"
+                        placeholder="https://instagram.com/..."
+                        value={draftContact.instagram}
+                        onChange={(e) =>
+                          setDraftContact({ ...draftContact, instagram: e.target.value })
+                        }
+                        className="w-full min-h-[40px] px-3 py-2 rounded-lg bg-navy-900 border border-gold-500/30 text-xs text-white focus:outline-none focus:border-gold-500"
+                      />
+                    </div>
                     <div>
                       <label className="block text-xs text-gold-300 mb-1">
                         LinkedIn URL
@@ -267,7 +319,7 @@ export default function ContactSection() {
             ) : (
               <p className="pt-4 border-t border-gold-500/15 text-xs text-ink-100/75 leading-relaxed">
                 Use “Edit Info” above to add an institutional office telephone number or official
-                LinkedIn, YouTube, and X profile links.
+                Instagram, LinkedIn, YouTube, and X profile links.
               </p>
             )}
           </ScrollReveal>
@@ -316,6 +368,6 @@ export default function ContactSection() {
           </ScrollReveal>
         </div>
       </div>
-    </section>
+    </SectionReveal>
   );
 }

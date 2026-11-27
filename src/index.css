@@ -55,12 +55,14 @@
 }
 
 .gold-text-gradient {
+  color: var(--theme-accent-300);
   background: linear-gradient(
     135deg,
     var(--theme-accent-100) 0%,
     var(--theme-accent-300) 45%,
     var(--theme-accent-500) 100%
   );
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }

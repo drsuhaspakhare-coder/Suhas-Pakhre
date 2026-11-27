@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion';
 import { ACTIVITIES_HIGHLIGHTS, LATEST_ACTIVITIES } from '../data/portfolioData';
 import SafeImage from './SafeImage';
-import ScrollReveal, { ACADEMIC_EASE, VIEWPORT_CONFIG } from './ScrollReveal';
+import ScrollReveal, { ACADEMIC_EASE, SectionReveal, VIEWPORT_CONFIG } from './ScrollReveal';
 
 export default function ActivitiesSection() {
   return (
-    <section id="activities" className="py-14 sm:py-16 lg:py-20 border-t border-gold-500/12">
+    <SectionReveal id="activities" className="py-14 sm:py-16 lg:py-20 border-t border-gold-500/12">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <ScrollReveal className="text-center max-w-2xl mx-auto space-y-1.5">
           <span className="block text-xs font-medium uppercase tracking-[0.18em] text-gold-500">
@@ -35,8 +35,6 @@ export default function ActivitiesSection() {
                   src={item.imageSrc}
                   slotKey={item.imageSlot}
                   alt={item.title}
-                  allowUpload
-                  uploadMeta={{ title: item.title, category: 'Academic Events' }}
                   fallbackLabel={item.title}
                   fallbackSublabel={item.tag}
                   className="w-full h-full object-cover object-[50%_20%]"
@@ -78,6 +76,6 @@ export default function ActivitiesSection() {
           </div>
         </ScrollReveal>
       </div>
-    </section>
+    </SectionReveal>
   );
 }

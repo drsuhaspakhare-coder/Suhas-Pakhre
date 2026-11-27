@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Camera, ChevronDown, Menu, Sliders, X } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '../data/portfolioData';
-import { usePortfolio } from '../context/PortfolioContext';
 
 const TRACKED_SECTIONS: Array<{ id: string; navHref: string; subHref: string }> = [
   { id: 'home', navHref: '#home', subHref: '#home' },
@@ -55,13 +54,12 @@ function ScholarCrest() {
 }
 
 export default function Navbar() {
-  const { setImageManagerOpen, openImageEditor, activeTheme, themes, setThemeId } = usePortfolio();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('#home');
   const [activeSubHref, setActiveSubHref] = useState('#home');
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
-  const navRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
   const syncFromScroll = useCallback(() => {
     const scrollY = window.scrollY;
@@ -107,8 +105,9 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
-      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
         setOpenDropdown(null);
+        setMobileOpen(false);
       }
     };
     const handleEscape = (e: KeyboardEvent) => {
@@ -129,6 +128,7 @@ export default function Navbar() {
 
   return (
     <header
+      ref={headerRef}
       className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ${
         scrolled
           ? 'bg-navy-950/95 backdrop-blur-md border-b border-gold-500/20'
@@ -155,7 +155,6 @@ export default function Navbar() {
 
         {/* Zone 2: Clean Unboxed Typography Navigation with Accessible Dropdowns */}
         <nav
-          ref={navRef}
           className="hidden lg:flex items-center gap-7"
           aria-label="Primary Navigation"
         >
@@ -244,6 +243,12 @@ export default function Navbar() {
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <a
             href="#contact"
+            onClick={() => {
+              setActiveSection('#contact');
+              setActiveSubHref('#contact');
+              setOpenDropdown(null);
+              setMobileOpen(false);
+            }}
             aria-current={activeSection === '#contact' ? 'page' : undefined}
             className={`hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-xs font-semibold tracking-wide transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 ${
               activeSection === '#contact'
@@ -259,7 +264,7 @@ export default function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="lg:hidden p-2 rounded-lg border border-gold-500/30 text-gold-300 hover:bg-navy-800 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
+            className="lg:hidden p-2 rounded-lg border border-gold-500/30 text-gold-300 hover:bg-navy-800 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -308,66 +313,13 @@ export default function Navbar() {
                     setActiveSubHref(group.href);
                     setMobileOpen(false);
                   }}
-                  className="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-sm font-semibold text-gold-300 bg-navy-800/70 border border-gold-500/25"
+                  className="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-sm font-semibold text-gold-300 bg-navy-800/70 border border-gold-500/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
                 >
                   {group.label} &amp; Institutional Office
                 </a>
               )}
             </div>
           ))}
-
-          <div className="pt-3 border-t border-gold-500/15 space-y-2.5">
-            <p className="text-[11px] uppercase tracking-wider text-gold-500 font-semibold px-1">
-              Color Theme
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {themes.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => setThemeId(t.id)}
-                  className={`inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-lg text-xs border transition-colors cursor-pointer ${
-                    t.id === activeTheme.id
-                      ? 'border-gold-500 bg-navy-800 text-white font-semibold'
-                      : 'border-gold-500/20 text-ink-100'
-                  }`}
-                >
-                  <span
-                    className="w-3 h-3 rounded-full border border-white/25 shrink-0"
-                    style={{
-                      background: `linear-gradient(135deg, ${t.swatchPrimary} 50%, ${t.swatchAccent} 50%)`,
-                    }}
-                  />
-                  <span>{t.name}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="pt-2 flex flex-col min-[360px]:flex-row gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                setImageManagerOpen(true);
-              }}
-              className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-gold-500/35 text-xs font-medium text-gold-300 cursor-pointer"
-            >
-              <Camera className="w-3.5 h-3.5" />
-              <span>Manage Photos</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                openImageEditor('director-hero');
-              }}
-              className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-gold-500 text-xs font-semibold text-navy-950 cursor-pointer"
-            >
-              <Sliders className="w-3.5 h-3.5" />
-              <span>Image Editor</span>
-            </button>
-          </div>
         </div>
       )}
     </header>

@@ -1,59 +1,32 @@
-import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, BookOpen, Camera, Globe, GraduationCap, Mail } from 'lucide-react';
+import { ArrowRight, BookOpen, Globe, GraduationCap, Mail } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
-import { usePortfolio } from '../context/PortfolioContext';
 import SafeImage from './SafeImage';
 
 const HERO_PILLARS = [
   {
     label: 'Doctoral Credential',
     value: 'Ph.D. in Commerce & Management',
-    detail: 'Sabarmati University (2020) · MBA & B.E. (IT), SPPU',
+    detail: 'Recognised Ph.D. Guide (SPPU) · B.E. (IT), COEP · MBA',
   },
   {
     label: 'Institutional Governance',
     value: 'Director & Dean – Administration',
-    detail: 'Over 5 years leading Navsahyadri Group of Institutions',
+    detail: '15 Executive Committees Headed · Navsahyadri Group',
   },
   {
-    label: 'Scholarly Output',
-    value: '33 Books & 25 Papers',
-    detail: 'Plus 3 Granted / Published Patents',
+    label: 'Mentoring & Research',
+    value: '5,000+ Mentored · 33 Books',
+    detail: '1,000+ Students Placed · 25 Papers & 3 Patents',
   },
   {
-    label: 'Global Forums',
-    value: '20 Academic Conferences',
-    detail: 'International presentations in Thailand & Italy',
+    label: 'Global & Advisory Reach',
+    value: '500+ Expert Talks · 15 Countries',
+    detail: '5 Consultancy Projects · 20 Professional Memberships',
   },
 ];
 
 export default function Hero() {
-  const { uploadPhotoToSlot } = usePortfolio();
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const [uploadError, setUploadError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!uploadError) return;
-    const timer = window.setTimeout(() => setUploadError(null), 4000);
-    return () => window.clearTimeout(timer);
-  }, [uploadError]);
-
-  const handleUploadHero = async (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setUploadError(null);
-    try {
-      await uploadPhotoToSlot('director-hero', file, {
-        title: "Director's Office Portrait — Dr. Suhas Babasaheb Pakhare",
-        category: 'Campus & Leadership',
-      });
-    } catch (err) {
-      setUploadError(err instanceof Error ? err.message : 'Unable to upload image.');
-    }
-    e.target.value = '';
-  };
-
   return (
     <section id="home" className="relative pt-24 pb-12 sm:pt-28 sm:pb-14 lg:pt-32 lg:pb-16">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -65,8 +38,8 @@ export default function Hero() {
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 flex justify-center lg:justify-start"
           >
-            <div className="group relative w-full max-w-[320px] min-[375px]:max-w-[360px] sm:max-w-[400px] lg:max-w-[420px] rounded-xl overflow-hidden border border-gold-500/25 bg-navy-800/40 shadow-xl">
-              <div className="aspect-[4/4.4] w-full overflow-hidden">
+            <div className="relative w-full max-w-[320px] min-[375px]:max-w-[360px] sm:max-w-[400px] lg:max-w-[420px] rounded-xl overflow-hidden border border-gold-500/25 bg-navy-800/40 shadow-xl">
+              <div className="aspect-[10/11] w-full overflow-hidden">
                 <SafeImage
                   src="/images/director-hero.webp"
                   slotKey="director-hero"
@@ -84,41 +57,13 @@ export default function Hero() {
 
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-navy-950/92 via-navy-950/50 to-transparent" />
 
-              {uploadError && (
-                <div
-                  role="alert"
-                  className="absolute inset-x-3 top-3 z-20 rounded-md bg-red-950/95 border border-red-400/50 px-3 py-1.5 text-xs text-red-100 shadow-lg"
-                >
-                  {uploadError}
-                </div>
-              )}
-
-              <div className="absolute inset-x-0 bottom-0 px-4 sm:px-5 py-3.5 sm:py-4 flex items-end justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold text-gold-300 truncate">
-                    Director &amp; Dean – Administration
-                  </p>
-                  <p className="text-xs text-ink-100 truncate mt-0.5">
-                    {PROFILE.institutionShort}, Pune
-                  </p>
-                </div>
-
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp"
-                  onChange={handleUploadHero}
-                  className="hidden"
-                />
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  title="Update profile photograph"
-                  aria-label="Update profile photograph"
-                  className="hidden sm:inline-flex opacity-0 group-hover:opacity-100 focus-visible:opacity-100 p-2 rounded-lg bg-navy-950/85 border border-gold-500/35 text-gold-300 hover:bg-gold-500 hover:text-navy-950 transition-all cursor-pointer shrink-0"
-                >
-                  <Camera className="w-4 h-4" />
-                </button>
+              <div className="absolute inset-x-0 bottom-0 px-4 sm:px-5 py-3.5 sm:py-4">
+                <p className="text-xs font-semibold text-gold-300 truncate">
+                  Director &amp; Dean – Administration
+                </p>
+                <p className="text-xs text-ink-100 truncate mt-0.5">
+                  {PROFILE.institutionShort}, Pune
+                </p>
               </div>
             </div>
           </motion.div>
@@ -157,15 +102,15 @@ export default function Hero() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
               <div className="flex items-start gap-2.5 text-sm text-white/90">
                 <GraduationCap className="w-4 h-4 text-gold-500 shrink-0 mt-1" strokeWidth={1.6} />
-                <span>Ph.D., MBA (Marketing), B.E. (IT)</span>
+                <span>Ph.D. Guide (SPPU) · B.E. (IT) COEP</span>
               </div>
               <div className="flex items-start gap-2.5 text-sm text-white/90">
                 <BookOpen className="w-4 h-4 text-gold-500 shrink-0 mt-1" strokeWidth={1.6} />
-                <span>33 Books · 25 Research Papers</span>
+                <span>5,000+ Mentored · 1,000+ Placed</span>
               </div>
               <div className="flex items-start gap-2.5 text-sm text-white/90">
                 <Globe className="w-4 h-4 text-gold-500 shrink-0 mt-1" strokeWidth={1.6} />
-                <span>SPPU Travel Grant Awardee</span>
+                <span>500+ Expert Talks · 15 Countries</span>
               </div>
             </div>
 

@@ -1,10 +1,10 @@
-import { useMemo, useRef, useState, type ChangeEvent } from 'react';
+import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Sliders, Upload, ZoomIn } from 'lucide-react';
+import { ZoomIn } from 'lucide-react';
 import type { GalleryPhoto } from '../data/portfolioData';
 import { usePortfolio } from '../context/PortfolioContext';
 import SafeImage from './SafeImage';
-import ScrollReveal, { ACADEMIC_EASE, VIEWPORT_CONFIG } from './ScrollReveal';
+import ScrollReveal, { ACADEMIC_EASE, SectionReveal, VIEWPORT_CONFIG } from './ScrollReveal';
 
 const CATEGORIES: Array<'All' | GalleryPhoto['category']> = [
   'All',
@@ -20,11 +20,8 @@ interface GallerySectionProps {
 }
 
 export default function GallerySection({ onOpenPhoto }: GallerySectionProps) {
-  const { allGalleryPhotos, uploadPhotoToSlot, setImageManagerOpen, openImageEditor } =
-    usePortfolio();
+  const { allGalleryPhotos } = usePortfolio();
   const [selectedCategory, setSelectedCategory] = useState<'All' | GalleryPhoto['category']>('All');
-  const [uploadError, setUploadError] = useState<string | null>(null);
-  const batchInputRef = useRef<HTMLInputElement>(null);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = { All: allGalleryPhotos.length };
@@ -39,36 +36,10 @@ export default function GallerySection({ onOpenPhoto }: GallerySectionProps) {
       ? allGalleryPhotos
       : allGalleryPhotos.filter((p) => p.category === selectedCategory);
 
-  const handleBatchUpload = async (e: ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files || []);
-    if (files.length === 0) return;
-
-    setUploadError(null);
-    const errors: string[] = [];
-
-    for (let i = 0; i < files.length; i++) {
-      const file = files[i];
-      const targetSlot = allGalleryPhotos[i]?.slotKey || `extra-${Date.now()}-${i}`;
-      const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ');
-      try {
-        await uploadPhotoToSlot(targetSlot, file, {
-          title: cleanName || `Academic Photograph ${i + 1}`,
-          category: selectedCategory === 'All' ? 'Academic Events' : selectedCategory,
-        });
-      } catch (err) {
-        errors.push(`${file.name}: ${err instanceof Error ? err.message : 'Upload failed.'}`);
-      }
-    }
-    if (errors.length > 0) {
-      setUploadError(errors[0]);
-    }
-    e.target.value = '';
-  };
-
   return (
-    <section id="gallery" className="py-14 sm:py-16 lg:py-20 border-t border-gold-500/12">
+    <SectionReveal id="gallery" className="py-14 sm:py-16 lg:py-20 border-t border-gold-500/12">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <ScrollReveal className="mb-8">
           <div className="space-y-1.5">
             <span className="block text-xs font-medium uppercase tracking-[0.18em] text-gold-500 tabular-nums">
               11 · Visual Archive · {allGalleryPhotos.length} Photographs
@@ -80,40 +51,6 @@ export default function GallerySection({ onOpenPhoto }: GallerySectionProps) {
               Academic programmes, campus cohorts, guest felicitations, press features and award
               ceremonies
             </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => openImageEditor('gallery-04')}
-              className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gold-500 text-navy-950 text-xs font-semibold hover:bg-gold-300 transition-colors cursor-pointer whitespace-nowrap"
-            >
-              <Sliders className="w-3.5 h-3.5" />
-              <span>Image Editor</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setImageManagerOpen(true)}
-              className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-gold-500/30 text-xs font-medium text-gold-300 hover:border-gold-500 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
-            >
-              <span>Manage Images</span>
-            </button>
-            <input
-              ref={batchInputRef}
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              multiple
-              onChange={handleBatchUpload}
-              className="hidden"
-            />
-            <button
-              type="button"
-              onClick={() => batchInputRef.current?.click()}
-              className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-gold-500/30 text-xs font-medium text-gold-300 hover:border-gold-500 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
-            >
-              <Upload className="w-3.5 h-3.5" />
-              <span>Upload</span>
-            </button>
           </div>
         </ScrollReveal>
 
@@ -144,15 +81,6 @@ export default function GallerySection({ onOpenPhoto }: GallerySectionProps) {
           })}
         </ScrollReveal>
 
-        {uploadError && (
-          <div
-            role="alert"
-            className="mb-6 rounded-lg bg-red-950/75 border border-red-400/50 px-4 py-2.5 text-xs text-red-100"
-          >
-            {uploadError}
-          </div>
-        )}
-
         <div className="grid grid-cols-1 min-[375px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
           {filteredPhotos.map((photo) => {
             const globalIndex = allGalleryPhotos.findIndex((p) => p.id === photo.id);
@@ -181,10 +109,8 @@ export default function GallerySection({ onOpenPhoto }: GallerySectionProps) {
                   height={900}
                   loading="lazy"
                   variant={isCertificate ? 'award' : 'gallery'}
-                  allowUpload
                   onInspect={() => onOpenPhoto(globalIndex)}
                   inspectLabel={`Open full view: ${photo.title}`}
-                  uploadMeta={{ title: photo.title, category: photo.category }}
                   fallbackLabel={photo.title}
                   fallbackSublabel={photo.category}
                   className={imageClasses}
@@ -207,6 +133,6 @@ export default function GallerySection({ onOpenPhoto }: GallerySectionProps) {
           })}
         </div>
       </div>
-    </section>
+    </SectionReveal>
   );
 }

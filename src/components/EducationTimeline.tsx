@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion';
 import { GraduationCap } from 'lucide-react';
 import { QUALIFICATIONS } from '../data/portfolioData';
-import ScrollReveal, { ACADEMIC_EASE, VIEWPORT_CONFIG } from './ScrollReveal';
+import ScrollReveal, { ACADEMIC_EASE, SectionReveal, VIEWPORT_CONFIG } from './ScrollReveal';
 
 export default function EducationTimeline() {
   return (
-    <section
+    <SectionReveal
       id="qualifications"
       className="py-14 sm:py-16 lg:py-20 bg-navy-850/40 border-t border-gold-500/12"
     >
@@ -61,6 +61,6 @@ export default function EducationTimeline() {
           </div>
         </div>
       </div>
-    </section>
+    </SectionReveal>
   );
 }

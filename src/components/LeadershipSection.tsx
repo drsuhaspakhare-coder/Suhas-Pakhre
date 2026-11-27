@@ -2,13 +2,13 @@ import { motion } from 'framer-motion';
 import { BookOpen, ShieldCheck } from 'lucide-react';
 import { LEADERSHIP_ROLES, PROFILE, TEACHING_AREAS } from '../data/portfolioData';
 import SafeImage from './SafeImage';
-import ScrollReveal, { ACADEMIC_EASE, VIEWPORT_CONFIG } from './ScrollReveal';
+import ScrollReveal, { ACADEMIC_EASE, SectionReveal, VIEWPORT_CONFIG } from './ScrollReveal';
 
 export default function LeadershipSection() {
   return (
     <>
       {/* 07 · Academic Leadership */}
-      <section
+      <SectionReveal
         id="leadership"
         className="py-14 sm:py-16 lg:py-20 bg-navy-850/40 border-t border-gold-500/12"
       >
@@ -73,23 +73,18 @@ export default function LeadershipSection() {
                   alt="Navsahyadri Institutional Leadership"
                   width={1400}
                   height={1050}
-                  allowUpload
-                  uploadMeta={{
-                    title: 'Executive Boardroom Session at Navsahyadri',
-                    category: 'Campus & Leadership',
-                  }}
                   fallbackLabel="Institutional Leadership"
-                  fallbackSublabel="Attach authentic leadership or boardroom photograph"
+                  fallbackSublabel="Navsahyadri Group of Institutions"
                   className="w-full h-full min-h-[260px] object-cover object-top"
                 />
               </div>
             </ScrollReveal>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* 08 · Teaching Experience */}
-      <section id="teaching" className="py-14 sm:py-16 lg:py-20 border-t border-gold-500/12">
+      <SectionReveal id="teaching" className="py-14 sm:py-16 lg:py-20 border-t border-gold-500/12">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal className="glass-navy rounded-xl p-6 sm:p-8 lg:p-10 space-y-6">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -128,7 +123,7 @@ export default function LeadershipSection() {
             </p>
           </ScrollReveal>
         </div>
-      </section>
+      </SectionReveal>
     </>
   );
 }

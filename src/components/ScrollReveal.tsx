@@ -8,6 +8,11 @@ export const VIEWPORT_CONFIG = {
   amount: 0.08,
 } as const;
 
+export const SECTION_VIEWPORT_CONFIG = {
+  once: true,
+  amount: 0.03,
+} as const;
+
 interface ScrollRevealProps extends Omit<HTMLMotionProps<'div'>, 'children'> {
   children: ReactNode;
   delay?: number;
@@ -35,5 +40,35 @@ export default function ScrollReveal({
     >
       {children}
     </motion.div>
+  );
+}
+
+interface SectionRevealProps extends Omit<HTMLMotionProps<'section'>, 'children'> {
+  children: ReactNode;
+  delay?: number;
+  y?: number;
+  duration?: number;
+  className?: string;
+}
+
+export function SectionReveal({
+  children,
+  delay = 0,
+  y = 24,
+  duration = 0.55,
+  className = '',
+  ...rest
+}: SectionRevealProps) {
+  return (
+    <motion.section
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={SECTION_VIEWPORT_CONFIG}
+      transition={{ duration, delay, ease: ACADEMIC_EASE }}
+      className={className}
+      {...rest}
+    >
+      {children}
+    </motion.section>
   );
 }

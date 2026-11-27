@@ -1,11 +1,10 @@
 import { useCallback, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Sliders, X, ZoomIn } from 'lucide-react';
+import { X, ZoomIn } from 'lucide-react';
 import { NEWS_COVERAGE, type NewsCoverageItem } from '../data/portfolioData';
-import { usePortfolio } from '../context/PortfolioContext';
 import { useModalFocusTrap } from '../utils/useModalFocusTrap';
 import SafeImage from './SafeImage';
-import ScrollReveal, { ACADEMIC_EASE, VIEWPORT_CONFIG } from './ScrollReveal';
+import ScrollReveal, { ACADEMIC_EASE, SectionReveal, VIEWPORT_CONFIG } from './ScrollReveal';
 
 const NEWS_FILTERS: Array<'All' | NewsCoverageItem['type']> = [
   'All',
@@ -15,7 +14,6 @@ const NEWS_FILTERS: Array<'All' | NewsCoverageItem['type']> = [
 ];
 
 export default function MediaSection() {
-  const { openImageEditor } = usePortfolio();
   const [newsFilter, setNewsFilter] = useState<'All' | NewsCoverageItem['type']>('All');
   const [activeClipping, setActiveClipping] = useState<NewsCoverageItem | null>(null);
   const modalRef = useRef<HTMLDivElement>(null);
@@ -29,7 +27,7 @@ export default function MediaSection() {
       : NEWS_COVERAGE.filter((item) => item.type === newsFilter);
 
   return (
-    <section id="media" className="py-14 sm:py-16 lg:py-20 border-t border-gold-500/12">
+    <SectionReveal id="media" className="py-14 sm:py-16 lg:py-20 border-t border-gold-500/12">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div className="space-y-1.5">
@@ -87,10 +85,8 @@ export default function MediaSection() {
                   width={995}
                   height={1345}
                   loading="lazy"
-                  allowUpload
                   onInspect={() => setActiveClipping(item)}
                   inspectLabel={`Read press clipping: ${item.title}`}
-                  uploadMeta={{ title: item.title, category: 'Media & Press' }}
                   fallbackLabel={item.title}
                   fallbackSublabel={item.publication}
                   className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
@@ -155,18 +151,6 @@ export default function MediaSection() {
               <div className="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
-                  onClick={() => {
-                    const slot = activeClipping.slotKey;
-                    setActiveClipping(null);
-                    openImageEditor(slot);
-                  }}
-                  className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gold-500 text-navy-950 text-xs font-semibold hover:bg-gold-300 transition-colors cursor-pointer"
-                >
-                  <Sliders className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">Edit</span>
-                </button>
-                <button
-                  type="button"
                   onClick={closeClipping}
                   aria-label="Close press clipping"
                   className="min-h-[40px] min-w-[40px] flex items-center justify-center p-2 rounded-lg border border-gold-500/35 text-gold-300 hover:bg-gold-500 hover:text-navy-950 transition-colors cursor-pointer"
@@ -183,8 +167,6 @@ export default function MediaSection() {
                 alt={activeClipping.title}
                 width={995}
                 height={1345}
-                allowUpload
-                uploadMeta={{ title: activeClipping.title, category: 'Media & Press' }}
                 fallbackLabel={activeClipping.title}
                 className="max-h-[68vh] w-auto object-contain rounded-lg border border-gold-500/20"
               />
@@ -195,6 +177,6 @@ export default function MediaSection() {
           </div>
         </div>
       )}
-    </section>
+    </SectionReveal>
   );
 }

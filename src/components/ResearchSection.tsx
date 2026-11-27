@@ -2,13 +2,13 @@ import { motion } from 'framer-motion';
 import { Award, Globe, MapPin } from 'lucide-react';
 import { INTERNATIONAL_EXPOSURE, RESEARCH_INTERESTS } from '../data/portfolioData';
 import SafeImage from './SafeImage';
-import ScrollReveal, { ACADEMIC_EASE, VIEWPORT_CONFIG } from './ScrollReveal';
+import ScrollReveal, { ACADEMIC_EASE, SectionReveal, VIEWPORT_CONFIG } from './ScrollReveal';
 
 export default function ResearchSection() {
   return (
     <>
       {/* 04 · Research Interests */}
-      <section id="research" className="py-14 sm:py-16 lg:py-20 border-t border-gold-500/12">
+      <SectionReveal id="research" className="py-14 sm:py-16 lg:py-20 border-t border-gold-500/12">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 space-y-1.5">
             <span className="block text-xs font-medium uppercase tracking-[0.18em] text-gold-500">
@@ -43,10 +43,10 @@ export default function ResearchSection() {
             ))}
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
       {/* 05 · International Academic Exposure */}
-      <section
+      <SectionReveal
         id="international-exposure"
         className="py-14 sm:py-16 lg:py-20 bg-navy-850/40 border-t border-gold-500/12"
       >
@@ -73,11 +73,6 @@ export default function ResearchSection() {
                   alt="Dr. Suhas Babasaheb Pakhare with international students"
                   width={1175}
                   height={1155}
-                  allowUpload
-                  uploadMeta={{
-                    title: 'Academic Interaction with International Students',
-                    category: 'Academic Events',
-                  }}
                   fallbackLabel="International Academic Exposure"
                   fallbackSublabel="Hua Hin, Thailand · Venice, Italy"
                   className="w-full h-full min-h-[240px] object-cover object-top"
@@ -146,7 +141,7 @@ export default function ResearchSection() {
             </div>
           </div>
         </div>
-      </section>
+      </SectionReveal>
     </>
   );
 }
