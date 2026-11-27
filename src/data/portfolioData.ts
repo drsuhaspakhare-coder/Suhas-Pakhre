@@ -170,7 +170,7 @@ export const PROFILE = {
     email: 'suhaspakhare3@gmail.com',
     phone: '+91 8380003632',
     address: "Navsahyadri Education Society's Group of Institutions, Pune, Maharashtra, India",
-    instagram: 'https://www.instagram.com/pakhare_suhas/',
+    instagram: '',
     linkedin: '',
     googleScholar: '',
     orcid: '',

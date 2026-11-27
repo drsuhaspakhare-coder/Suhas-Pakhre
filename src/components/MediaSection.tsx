@@ -1,10 +1,9 @@
 import { useCallback, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { X, ZoomIn } from 'lucide-react';
+import { ChevronDown, ChevronUp, X, ZoomIn } from 'lucide-react';
 import { NEWS_COVERAGE, type NewsCoverageItem } from '../data/portfolioData';
 import { useModalFocusTrap } from '../utils/useModalFocusTrap';
 import SafeImage from './SafeImage';
-import ScrollReveal, { ACADEMIC_EASE, SectionReveal, VIEWPORT_CONFIG } from './ScrollReveal';
+import ScrollReveal, { SectionReveal } from './ScrollReveal';
 
 const NEWS_FILTERS: Array<'All' | NewsCoverageItem['type']> = [
   'All',
@@ -13,8 +12,11 @@ const NEWS_FILTERS: Array<'All' | NewsCoverageItem['type']> = [
   'Campus Update',
 ];
 
+const INITIAL_VISIBLE_COUNT = 4;
+
 export default function MediaSection() {
   const [newsFilter, setNewsFilter] = useState<'All' | NewsCoverageItem['type']>('All');
+  const [showAll, setShowAll] = useState(false);
   const [activeClipping, setActiveClipping] = useState<NewsCoverageItem | null>(null);
   const modalRef = useRef<HTMLDivElement>(null);
 
@@ -25,6 +27,8 @@ export default function MediaSection() {
     newsFilter === 'All'
       ? NEWS_COVERAGE
       : NEWS_COVERAGE.filter((item) => item.type === newsFilter);
+  const visibleNews = showAll ? filteredNews : filteredNews.slice(0, INITIAL_VISIBLE_COUNT);
+  const hiddenCount = Math.max(0, filteredNews.length - INITIAL_VISIBLE_COUNT);
 
   return (
     <SectionReveal id="media" className="py-14 sm:py-16 lg:py-20 border-t border-gold-500/12">
@@ -54,7 +58,10 @@ export default function MediaSection() {
                 key={filter}
                 type="button"
                 aria-pressed={newsFilter === filter}
-                onClick={() => setNewsFilter(filter)}
+                onClick={() => {
+                  setNewsFilter(filter);
+                  setShowAll(false);
+                }}
                 className={`min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                   newsFilter === filter
                     ? 'bg-gold-500 text-navy-950 font-semibold'
@@ -68,13 +75,9 @@ export default function MediaSection() {
         </ScrollReveal>
 
         <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-5">
-          {filteredNews.map((item, idx) => (
-            <motion.article
+          {visibleNews.map((item) => (
+            <article
               key={item.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={VIEWPORT_CONFIG}
-              transition={{ duration: 0.45, delay: (idx % 4) * 0.04, ease: ACADEMIC_EASE }}
               className="glass-navy rounded-xl overflow-hidden flex flex-col h-full"
             >
               <div className="relative group aspect-[4/3] bg-navy-950 overflow-hidden border-b border-gold-500/15">
@@ -118,9 +121,32 @@ export default function MediaSection() {
                   Read Full Clipping →
                 </button>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
+
+        {hiddenCount > 0 && (
+          <div className="pt-2 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              aria-expanded={showAll}
+              className="min-h-[44px] inline-flex items-center gap-2 px-6 py-2.5 rounded-lg border border-gold-500/40 bg-navy-800/80 text-gold-300 text-sm font-semibold hover:bg-gold-500 hover:text-navy-950 transition-colors cursor-pointer tabular-nums"
+            >
+              {showAll ? (
+                <>
+                  <span>Show Fewer Articles</span>
+                  <ChevronUp className="w-4 h-4" />
+                </>
+              ) : (
+                <>
+                  <span>See More Press &amp; Articles ({hiddenCount} more)</span>
+                  <ChevronDown className="w-4 h-4" />
+                </>
+              )}
+            </button>
+          </div>
+        )}
       </div>
 
       {activeClipping && (

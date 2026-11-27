@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Award, Check, Copy, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { Check, Copy, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { usePortfolio } from '../context/PortfolioContext';
 import { isValidEmailInput } from '../utils/security';
-import SocialLinks from './SocialLinks';
 import ScrollReveal, { SectionReveal } from './ScrollReveal';
 
 interface InquiryFormState {
@@ -236,43 +235,21 @@ export default function ContactSection() {
                   </div>
                 )}
               </div>
-
-              <div className="space-y-2.5 pt-3 border-t border-gold-500/15 text-xs sm:text-sm text-ink-100">
-                <div className="flex items-center gap-2.5">
-                  <Award className="w-4 h-4 text-gold-500 shrink-0" strokeWidth={1.6} />
-                  <span>Ph.D. Guidance (SPPU) · Management &amp; Commerce</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Award className="w-4 h-4 text-gold-500 shrink-0" strokeWidth={1.6} />
-                  <span>Keynote Talks, Consultancy &amp; NAAC Governance</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-4 border-t border-gold-500/15 space-y-2.5">
-              <p className="text-xs font-medium uppercase tracking-[0.14em] text-gold-500">
-                Verified Profile
-              </p>
-              <SocialLinks size="md" showLabels />
             </div>
           </ScrollReveal>
 
-          {/* Direct Academic Inquiry Form (Validated Client-Side Email Composer) */}
+          {/* Direct Academic Inquiry Form */}
           <ScrollReveal
-            delay={0.08}
+            delay={0.05}
             className="lg:col-span-7 glass-navy rounded-xl p-5 sm:p-8 flex flex-col justify-between space-y-5"
           >
-            <div className="space-y-1.5">
+            <div className="space-y-1">
               <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold-500">
                 Direct Inquiry
               </span>
               <h3 className="font-serif text-xl font-semibold text-white">
                 Compose an Academic Message
               </h3>
-              <p className="text-xs sm:text-sm text-ink-100">
-                Validates your inquiry and prepares an addressed email directly in your email
-                application (no external server storage).
-              </p>
             </div>
 
             <form onSubmit={handleInquirySubmit} noValidate className="space-y-4">

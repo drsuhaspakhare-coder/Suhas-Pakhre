@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '../data/portfolioData';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 const TRACKED_SECTIONS: Array<{ id: string; navHref: string; subHref: string }> = [
   { id: 'home', navHref: '#home', subHref: '#home' },
@@ -18,40 +19,6 @@ const TRACKED_SECTIONS: Array<{ id: string; navHref: string; subHref: string }> 
   { id: 'media', navHref: '#gallery', subHref: '#media' },
   { id: 'contact', navHref: '#contact', subHref: '#contact' },
 ];
-
-function ScholarCrest() {
-  return (
-    <svg
-      viewBox="0 0 36 36"
-      fill="none"
-      aria-hidden="true"
-      className="w-7 h-7 text-gold-500 shrink-0"
-    >
-      <rect
-        x="2"
-        y="2"
-        width="32"
-        height="32"
-        rx="8"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        fill="rgba(var(--theme-accent-500-rgb), 0.08)"
-      />
-      <text
-        x="18"
-        y="23"
-        textAnchor="middle"
-        fill="currentColor"
-        fontFamily="Playfair Display, Georgia, serif"
-        fontWeight="600"
-        fontSize="13"
-        letterSpacing="1"
-      >
-        SP
-      </text>
-    </svg>
-  );
-}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -125,18 +92,19 @@ export default function Navbar() {
   }, []);
 
   const dropdownItems = NAV_LINKS.filter((item) => item.href !== '#contact');
+  const logoSrc = resolveAssetUrl('/images/sp-monogram.webp') ?? '';
 
   return (
     <header
       ref={headerRef}
       className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ${
         scrolled
-          ? 'bg-navy-950/95 backdrop-blur-md border-b border-gold-500/20'
-          : 'bg-navy-900/80 backdrop-blur-sm border-b border-gold-500/12'
+          ? 'bg-navy-950/98 border-b border-gold-500/20 shadow-md'
+          : 'bg-navy-900/95 border-b border-gold-500/12'
       }`}
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4 lg:gap-8">
-        {/* Zone 1: Single-line Scholar Wordmark */}
+        {/* Zone 1: SP Monogram Emblem + Scholar Wordmark */}
         <a
           href="#home"
           onClick={() => {
@@ -145,9 +113,19 @@ export default function Navbar() {
             setOpenDropdown(null);
             setMobileOpen(false);
           }}
-          className="inline-flex items-center gap-2.5 sm:gap-3 whitespace-nowrap shrink-0 group min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 rounded-md"
+          aria-label="Dr. Suhas Pakhare — Home"
+          className="inline-flex items-center gap-3 whitespace-nowrap shrink-0 group min-w-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
         >
-          <ScholarCrest />
+          <span className="w-11 h-11 rounded-xl bg-[#FCF8ED] border border-gold-500/65 p-1 shadow-sm flex items-center justify-center shrink-0 group-hover:border-gold-300 transition-colors">
+            <img
+              src={logoSrc}
+              alt="SP Academic Monogram"
+              width={512}
+              height={351}
+              decoding="async"
+              className="w-full h-full object-contain"
+            />
+          </span>
           <span className="font-serif text-base sm:text-lg font-semibold tracking-tight text-white group-hover:text-gold-300 transition-colors truncate">
             Dr. Suhas Pakhare
           </span>

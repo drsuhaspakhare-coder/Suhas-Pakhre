@@ -1,11 +1,12 @@
 import { motion } from 'framer-motion';
-import { BookOpen, ShieldCheck } from 'lucide-react';
+import { BookOpen, ShieldCheck, ZoomIn } from 'lucide-react';
 import {
   LEADERSHIP_ROLES,
   PROFILE,
   TEACHING_AREAS,
   type LeadershipRole,
 } from '../data/portfolioData';
+import type { StandaloneLightboxPhoto } from './LightboxModal';
 import SafeImage from './SafeImage';
 import ScrollReveal, { ACADEMIC_EASE, SectionReveal, VIEWPORT_CONFIG } from './ScrollReveal';
 
@@ -15,7 +16,11 @@ const LEADERSHIP_GROUPS: LeadershipRole['group'][] = [
   'Professional Memberships',
 ];
 
-export default function LeadershipSection() {
+interface LeadershipSectionProps {
+  onOpenImage: (photo: StandaloneLightboxPhoto) => void;
+}
+
+export default function LeadershipSection({ onOpenImage }: LeadershipSectionProps) {
   return (
     <>
       {/* 07 · Academic Leadership */}
@@ -99,17 +104,32 @@ export default function LeadershipSection() {
             </div>
 
             <ScrollReveal delay={0.08} className="lg:col-span-4 lg:sticky lg:top-24">
-              <div className="w-full rounded-xl overflow-hidden border border-gold-500/25 bg-navy-950 shadow-xl aspect-[4/3] lg:aspect-[4/4.6]">
+              <div className="group relative w-full rounded-xl overflow-hidden border border-gold-500/25 hover:border-gold-500/50 transition-colors bg-navy-950 shadow-xl aspect-[4/3] lg:aspect-[4/4.6]">
                 <SafeImage
                   src="/images/gallery-04.webp"
                   slotKey="gallery-04"
                   alt="Navsahyadri Institutional Leadership"
                   width={1400}
                   height={1050}
+                  onInspect={() =>
+                    onOpenImage({
+                      src: '/images/gallery-04.webp',
+                      slotKey: 'gallery-04',
+                      title: 'Welcoming Guests in the Navsahyadri Director Office',
+                      category: 'Campus & Leadership',
+                    })
+                  }
+                  inspectLabel="Open full view: Navsahyadri Institutional Leadership"
                   fallbackLabel="Institutional Leadership"
                   fallbackSublabel="Navsahyadri Group of Institutions"
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
                 />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none hidden sm:block absolute bottom-3 right-3 p-1.5 rounded-lg bg-navy-950/85 border border-gold-500/35 text-gold-300 opacity-0 group-hover:opacity-100 transition-opacity"
+                >
+                  <ZoomIn className="w-4 h-4" />
+                </span>
               </div>
             </ScrollReveal>
           </div>

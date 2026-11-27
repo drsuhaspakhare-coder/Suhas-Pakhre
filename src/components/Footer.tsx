@@ -1,7 +1,8 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { usePortfolio } from '../context/PortfolioContext';
-import SocialLinks from './SocialLinks';
+import { resolveAssetUrl } from '../utils/assetUrl';
+import SocialLinks, { useVerifiedProfiles } from './SocialLinks';
 import ScrollReveal from './ScrollReveal';
 
 const FOOTER_NAV = [
@@ -23,6 +24,7 @@ const FOOTER_NAV = [
 
 export default function Footer() {
   const { contactInfo } = usePortfolio();
+  const verifiedProfiles = useVerifiedProfiles();
   const cleanPhone = contactInfo.phone.trim();
   const telHref = cleanPhone.replace(/[^+\d]/g, '');
 
@@ -32,7 +34,20 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-gold-500/12">
           {/* Column 1: Academic Identity */}
           <div className="md:col-span-5 space-y-3">
-            <h2 className="font-serif text-xl font-semibold text-white">{PROFILE.name}</h2>
+            <div className="flex items-center gap-3">
+              <span className="w-10 h-10 rounded-xl bg-[#FCF8ED] border border-gold-500/60 p-1 shadow-sm flex items-center justify-center shrink-0">
+                <img
+                  src={resolveAssetUrl('/images/sp-monogram.webp') ?? ''}
+                  alt="SP Academic Monogram"
+                  width={512}
+                  height={351}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-contain"
+                />
+              </span>
+              <h2 className="font-serif text-xl font-semibold text-white">{PROFILE.name}</h2>
+            </div>
             <p className="text-xs font-medium text-gold-300">{PROFILE.designationLine}</p>
             <p className="text-sm text-ink-100 leading-relaxed max-w-md">
               {PROFILE.institution}
@@ -96,9 +111,11 @@ export default function Footer() {
                 <span>{PROFILE.location}</span>
               </div>
             </div>
-            <div className="pt-2">
-              <SocialLinks size="sm" />
-            </div>
+            {verifiedProfiles.length > 0 && (
+              <div className="pt-2">
+                <SocialLinks size="sm" />
+              </div>
+            )}
           </div>
         </div>
 

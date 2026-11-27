@@ -5,12 +5,12 @@ export const ACADEMIC_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
 export const VIEWPORT_CONFIG = {
   once: true,
-  amount: 0.08,
+  amount: 0.04,
 } as const;
 
 export const SECTION_VIEWPORT_CONFIG = {
   once: true,
-  amount: 0.03,
+  amount: 0.02,
 } as const;
 
 interface ScrollRevealProps extends Omit<HTMLMotionProps<'div'>, 'children'> {
@@ -24,8 +24,8 @@ interface ScrollRevealProps extends Omit<HTMLMotionProps<'div'>, 'children'> {
 export default function ScrollReveal({
   children,
   delay = 0,
-  y = 24,
-  duration = 0.5,
+  y = 14,
+  duration = 0.35,
   className = '',
   ...rest
 }: ScrollRevealProps) {
@@ -54,8 +54,8 @@ interface SectionRevealProps extends Omit<HTMLMotionProps<'section'>, 'children'
 export function SectionReveal({
   children,
   delay = 0,
-  y = 24,
-  duration = 0.55,
+  y = 16,
+  duration = 0.38,
   className = '',
   ...rest
 }: SectionRevealProps) {

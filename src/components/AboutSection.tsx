@@ -1,9 +1,15 @@
 import { motion } from 'framer-motion';
+import { ZoomIn } from 'lucide-react';
 import { ABOUT_DETAILS, PROFILE } from '../data/portfolioData';
+import type { StandaloneLightboxPhoto } from './LightboxModal';
 import SafeImage from './SafeImage';
 import { ACADEMIC_EASE, SectionReveal, VIEWPORT_CONFIG } from './ScrollReveal';
 
-export default function AboutSection() {
+interface AboutSectionProps {
+  onOpenImage: (photo: StandaloneLightboxPhoto) => void;
+}
+
+export default function AboutSection({ onOpenImage }: AboutSectionProps) {
   return (
     <SectionReveal
       id="about"
@@ -18,18 +24,33 @@ export default function AboutSection() {
             transition={{ duration: 0.5, ease: ACADEMIC_EASE }}
             className="lg:col-span-4 flex justify-center lg:justify-start"
           >
-            <div className="w-full max-w-[380px] lg:max-w-none aspect-[4/5] rounded-xl overflow-hidden border border-gold-500/25 bg-navy-950 shadow-xl">
+            <div className="group relative w-full max-w-[380px] lg:max-w-none self-center aspect-[1129/1393] rounded-xl overflow-hidden border border-gold-500/25 hover:border-gold-500/50 transition-colors bg-navy-950 shadow-xl">
               <SafeImage
-                src="/images/about-p2.webp"
-                slotKey="about-p2"
-                alt="Dr. Suhas Babasaheb Pakhare — Academic Profile Portrait"
-                width={1190}
-                height={1240}
+                src="/images/about-office-portrait.webp"
+                slotKey="about-office-portrait"
+                alt="Dr. Suhas Babasaheb Pakhare — Office Portrait"
+                width={1129}
+                height={1393}
                 variant="portrait"
+                onInspect={() =>
+                  onOpenImage({
+                    src: '/images/about-office-portrait.webp',
+                    slotKey: 'about-office-portrait',
+                    title: 'Dr. Suhas Babasaheb Pakhare — Office Portrait',
+                    category: 'About Me',
+                  })
+                }
+                inspectLabel="Open full view: Dr. Suhas Babasaheb Pakhare Office Portrait"
                 fallbackLabel="Dr. Suhas Babasaheb Pakhare"
-                fallbackSublabel="About portrait — original ceremony or profile photograph"
-                className="w-full h-full object-cover object-top"
+                fallbackSublabel="About portrait — office profile photograph"
+                className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
               />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none hidden sm:block absolute bottom-3 right-3 p-1.5 rounded-lg bg-navy-950/80 border border-gold-500/35 text-gold-300 opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <ZoomIn className="w-4 h-4" />
+              </span>
             </div>
           </motion.div>
 

@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { ZoomIn } from 'lucide-react';
 import {
   ACTIVITIES_HIGHLIGHTS,
   LATEST_ACTIVITIES,
   ORGANIZED_ACTIVITIES,
   type OrganizedActivityItem,
 } from '../data/portfolioData';
+import type { StandaloneLightboxPhoto } from './LightboxModal';
 import SafeImage from './SafeImage';
 import ScrollReveal, { ACADEMIC_EASE, SectionReveal, VIEWPORT_CONFIG } from './ScrollReveal';
 
@@ -16,7 +18,11 @@ const ACTIVITY_FILTERS: Array<'All' | OrganizedActivityItem['category']> = [
   'Workshops & Outreach',
 ];
 
-export default function ActivitiesSection() {
+interface ActivitiesSectionProps {
+  onOpenImage: (photo: StandaloneLightboxPhoto) => void;
+}
+
+export default function ActivitiesSection({ onOpenImage }: ActivitiesSectionProps) {
   const [selectedFilter, setSelectedFilter] = useState<
     'All' | OrganizedActivityItem['category']
   >('All');
@@ -52,17 +58,32 @@ export default function ActivitiesSection() {
               transition={{ duration: 0.48, delay: idx * 0.06, ease: ACADEMIC_EASE }}
               className="glass-navy rounded-xl overflow-hidden flex flex-col h-full"
             >
-              <div className="aspect-[16/10] bg-navy-950 overflow-hidden border-b border-gold-500/15">
+              <div className="group relative aspect-[16/10] bg-navy-950 overflow-hidden border-b border-gold-500/15">
                 <SafeImage
                   src={item.imageSrc}
                   slotKey={item.imageSlot}
                   alt={item.title}
                   width={1200}
                   height={750}
+                  onInspect={() =>
+                    onOpenImage({
+                      src: item.imageSrc,
+                      slotKey: item.imageSlot,
+                      title: item.title,
+                      category: item.tag,
+                    })
+                  }
+                  inspectLabel={`Open full view: ${item.title}`}
                   fallbackLabel={item.title}
                   fallbackSublabel={item.tag}
-                  className="w-full h-full object-cover object-[50%_20%]"
+                  className="w-full h-full object-cover object-[50%_20%] group-hover:scale-105 transition-transform duration-300"
                 />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none hidden sm:block absolute bottom-2.5 right-2.5 p-1.5 rounded-lg bg-navy-950/85 border border-gold-500/35 text-gold-300 opacity-0 group-hover:opacity-100 transition-opacity"
+                >
+                  <ZoomIn className="w-3.5 h-3.5" />
+                </span>
               </div>
               <div className="p-6 space-y-2 flex-1">
                 <span className="block text-xs font-medium text-gold-500">{item.tag}</span>

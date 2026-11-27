@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, BookOpen, Download, Globe, GraduationCap, Mail } from 'lucide-react';
+import { ArrowRight, BookOpen, Download, Globe, GraduationCap, Mail, ZoomIn } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { resolveAssetUrl } from '../utils/assetUrl';
+import type { StandaloneLightboxPhoto } from './LightboxModal';
 import SafeImage from './SafeImage';
 import SocialLinks from './SocialLinks';
 
@@ -28,7 +29,11 @@ const HERO_PILLARS = [
   },
 ];
 
-export default function Hero() {
+interface HeroProps {
+  onOpenImage: (photo: StandaloneLightboxPhoto) => void;
+}
+
+export default function Hero({ onOpenImage }: HeroProps) {
   return (
     <section id="home" className="relative pt-24 pb-12 sm:pt-28 sm:pb-14 lg:pt-32 lg:pb-16">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -40,8 +45,8 @@ export default function Hero() {
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 flex justify-center lg:justify-start"
           >
-            <div className="relative w-full max-w-[320px] min-[375px]:max-w-[360px] sm:max-w-[400px] lg:max-w-[420px] rounded-xl overflow-hidden border border-gold-500/25 bg-navy-800/40 shadow-xl">
-              <div className="aspect-[10/11] w-full overflow-hidden">
+            <div className="group relative w-full max-w-[320px] min-[375px]:max-w-[360px] sm:max-w-[400px] lg:max-w-[420px] rounded-xl overflow-hidden border border-gold-500/25 hover:border-gold-500/50 transition-colors bg-navy-800/40 shadow-xl">
+              <div className="aspect-[1168/1215] w-full overflow-hidden">
                 <SafeImage
                   src="/images/director-hero.webp"
                   slotKey="director-hero"
@@ -51,11 +56,27 @@ export default function Hero() {
                   loading="eager"
                   fetchPriority="high"
                   variant="portrait"
+                  onInspect={() =>
+                    onOpenImage({
+                      src: '/images/director-hero.webp',
+                      slotKey: 'director-hero',
+                      title: "Director's Office Portrait — Dr. Suhas Babasaheb Pakhare",
+                      category: 'Academic Profile',
+                    })
+                  }
+                  inspectLabel="Open full view: Dr. Suhas Babasaheb Pakhare Portrait"
                   fallbackLabel="Dr. Suhas Babasaheb Pakhare"
                   fallbackSublabel="Director & Academic Leader"
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
                 />
               </div>
+
+              <span
+                aria-hidden="true"
+                className="pointer-events-none hidden sm:block absolute top-3 right-3 p-1.5 rounded-lg bg-navy-950/80 border border-gold-500/35 text-gold-300 opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <ZoomIn className="w-4 h-4" />
+              </span>
 
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-navy-950/92 via-navy-950/50 to-transparent" />
 
@@ -142,9 +163,7 @@ export default function Hero() {
                 <Mail className="w-4 h-4 text-gold-500" />
                 <span>Contact</span>
               </a>
-              <div className="flex items-center sm:ml-1">
-                <SocialLinks size="sm" showLabels />
-              </div>
+              <SocialLinks size="sm" showLabels />
             </div>
           </motion.div>
         </div>

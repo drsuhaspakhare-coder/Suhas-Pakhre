@@ -3,9 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { PROFILE, SITE_URL } from './data/portfolioData';
+import { GALLERY_PHOTOS, PROFILE, SITE_URL } from './data/portfolioData';
 import { PortfolioProvider } from './context/PortfolioContext';
 import ErrorBoundary from './components/ErrorBoundary';
 import Navbar from './components/Navbar';
@@ -24,11 +24,31 @@ import ActivitiesSection from './components/ActivitiesSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import FloatingDock from './components/FloatingDock';
+import type { StandaloneLightboxPhoto } from './components/LightboxModal';
 
 const LightboxModal = lazy(() => import('./components/LightboxModal'));
 
 function AppContent() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [standalonePhoto, setStandalonePhoto] = useState<StandaloneLightboxPhoto | null>(null);
+
+  const handleOpenImage = useCallback((photo: StandaloneLightboxPhoto) => {
+    if (photo.slotKey) {
+      const idx = GALLERY_PHOTOS.findIndex((p) => p.slotKey === photo.slotKey);
+      if (idx !== -1) {
+        setStandalonePhoto(null);
+        setLightboxIndex(idx);
+        return;
+      }
+    }
+    setLightboxIndex(null);
+    setStandalonePhoto(photo);
+  }, []);
+
+  const handleCloseLightbox = useCallback(() => {
+    setLightboxIndex(null);
+    setStandalonePhoto(null);
+  }, []);
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-navy-900 text-ink-100">
@@ -42,15 +62,15 @@ function AppContent() {
       <div className="relative z-10">
         <Navbar />
         <main id="main-content">
-          <Hero />
-          <AboutSection />
+          <Hero onOpenImage={handleOpenImage} />
+          <AboutSection onOpenImage={handleOpenImage} />
           <CareerStats />
           <EducationTimeline />
-          <ResearchSection />
+          <ResearchSection onOpenImage={handleOpenImage} />
           <PublicationsSection />
-          <LeadershipSection />
+          <LeadershipSection onOpenImage={handleOpenImage} />
           <AwardsSection onOpenPhoto={(idx) => setLightboxIndex(idx)} />
-          <ActivitiesSection />
+          <ActivitiesSection onOpenImage={handleOpenImage} />
           <GallerySection onOpenPhoto={(idx) => setLightboxIndex(idx)} />
           <MediaSection />
           <ContactSection />
@@ -59,8 +79,13 @@ function AppContent() {
       </div>
       <FloatingDock />
       <Suspense fallback={null}>
-        {lightboxIndex !== null && (
-          <LightboxModal lightboxIndex={lightboxIndex} setLightboxIndex={setLightboxIndex} />
+        {(lightboxIndex !== null || standalonePhoto !== null) && (
+          <LightboxModal
+            lightboxIndex={lightboxIndex}
+            standalonePhoto={standalonePhoto}
+            onClose={handleCloseLightbox}
+            setLightboxIndex={setLightboxIndex}
+          />
         )}
       </Suspense>
     </div>

@@ -1,14 +1,19 @@
 import { motion } from 'framer-motion';
-import { Award, Globe, MapPin } from 'lucide-react';
+import { Award, Globe, MapPin, ZoomIn } from 'lucide-react';
 import {
   INTERNATIONAL_EXPOSURE,
   RESEARCH_CONTRIBUTIONS,
   RESEARCH_INTERESTS,
 } from '../data/portfolioData';
+import type { StandaloneLightboxPhoto } from './LightboxModal';
 import SafeImage from './SafeImage';
 import ScrollReveal, { ACADEMIC_EASE, SectionReveal, VIEWPORT_CONFIG } from './ScrollReveal';
 
-export default function ResearchSection() {
+interface ResearchSectionProps {
+  onOpenImage: (photo: StandaloneLightboxPhoto) => void;
+}
+
+export default function ResearchSection({ onOpenImage }: ResearchSectionProps) {
   return (
     <>
       {/* 04 · Research Interests */}
@@ -97,17 +102,32 @@ export default function ResearchSection() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <ScrollReveal className="lg:col-span-5 flex">
-              <div className="w-full rounded-xl overflow-hidden border border-gold-500/25 bg-navy-950 shadow-xl aspect-[4/3] lg:aspect-auto">
+              <div className="group relative w-full rounded-xl overflow-hidden border border-gold-500/25 hover:border-gold-500/50 transition-colors bg-navy-950 shadow-xl aspect-[4/3] lg:aspect-auto">
                 <SafeImage
                   src="/images/intl-exposure.webp"
                   slotKey="intl-exposure"
                   alt="Dr. Suhas Babasaheb Pakhare with international students"
                   width={1175}
                   height={1155}
+                  onInspect={() =>
+                    onOpenImage({
+                      src: '/images/intl-exposure.webp',
+                      slotKey: 'intl-exposure',
+                      title: 'Academic Interaction with International Students',
+                      category: 'Academic Events',
+                    })
+                  }
+                  inspectLabel="Open full view: International Academic Exposure"
                   fallbackLabel="International Academic Exposure"
                   fallbackSublabel="Hua Hin, Thailand · Venice, Italy"
-                  className="w-full h-full min-h-[240px] object-cover object-top"
+                  className="w-full h-full min-h-[240px] object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
                 />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none hidden sm:block absolute bottom-3 right-3 p-1.5 rounded-lg bg-navy-950/85 border border-gold-500/35 text-gold-300 opacity-0 group-hover:opacity-100 transition-opacity"
+                >
+                  <ZoomIn className="w-4 h-4" />
+                </span>
               </div>
             </ScrollReveal>
 
