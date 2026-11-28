@@ -1014,6 +1014,13 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     category: 'Campus & Leadership',
   },
   {
+    id: 44,
+    slotKey: 'gallery-stage-shawl-felicitation',
+    src: '/assets/aistudio/WhatsApp_Image_2026-11-28_at_9.28.59_PM_dce3b00a.jpeg',
+    title: 'Stage Shawl Felicitation Ceremony — Dr. Suhas Babasaheb Pakhare',
+    category: 'Felicitations & Outreach',
+  },
+  {
     id: 5,
     slotKey: 'gallery-05',
     src: '/images/gallery-05.webp',
