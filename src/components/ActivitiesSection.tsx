@@ -63,8 +63,8 @@ export default function ActivitiesSection({ onOpenImage }: ActivitiesSectionProp
                   src={item.imageSrc}
                   slotKey={item.imageSlot}
                   alt={item.title}
-                  width={1200}
-                  height={750}
+                  width={item.width ?? 1200}
+                  height={item.height ?? 750}
                   onInspect={() =>
                     onOpenImage({
                       src: item.imageSrc,
@@ -76,7 +76,11 @@ export default function ActivitiesSection({ onOpenImage }: ActivitiesSectionProp
                   inspectLabel={`Open full view: ${item.title}`}
                   fallbackLabel={item.title}
                   fallbackSublabel={item.tag}
-                  className="w-full h-full object-cover object-[50%_20%] group-hover:scale-105 transition-transform duration-300"
+                  className={
+                    item.fitMode === 'contain'
+                      ? 'w-full h-full object-contain p-1.5 bg-navy-950 group-hover:scale-105 transition-transform duration-300'
+                      : 'w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300'
+                  }
                 />
                 <span
                   aria-hidden="true"

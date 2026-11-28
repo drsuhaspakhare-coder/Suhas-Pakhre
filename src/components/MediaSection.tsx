@@ -105,14 +105,14 @@ export default function MediaSection() {
                   src={item.src}
                   slotKey={item.slotKey}
                   alt={item.title}
-                  width={995}
-                  height={1345}
+                  width={item.width ?? 995}
+                  height={item.height ?? 1345}
                   loading="lazy"
                   onInspect={() => setActiveClipping(item)}
                   inspectLabel={`Read press clipping: ${item.title}`}
                   fallbackLabel={item.title}
                   fallbackSublabel={item.publication}
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                  className="w-full h-full object-contain p-2 bg-navy-950 group-hover:scale-105 transition-transform duration-300"
                 />
                 <span className="pointer-events-none hidden sm:block absolute bottom-2.5 right-2.5 p-1.5 rounded-lg bg-navy-950/85 border border-gold-500/35 text-gold-300 opacity-0 group-hover:opacity-100 transition-opacity">
                   <ZoomIn className="w-3.5 h-3.5" />
@@ -226,10 +226,11 @@ export default function MediaSection() {
                   src={activeClipping.src}
                   slotKey={activeClipping.slotKey}
                   alt={activeClipping.title}
-                  width={995}
-                  height={1345}
+                  width={activeClipping.width ?? 995}
+                  height={activeClipping.height ?? 1345}
                   fallbackLabel={activeClipping.title}
-                  className="max-h-[68vh] w-auto object-contain rounded-lg border border-gold-500/20"
+                  wrapperClassName="flex items-center justify-center"
+                  className="max-h-[68vh] max-w-full w-auto h-auto mx-auto object-contain rounded-lg border border-gold-500/20"
                 />
                 <p className="text-xs sm:text-sm text-ink-100 text-center max-w-2xl leading-relaxed">
                   {activeClipping.summary}

@@ -109,6 +109,9 @@ export interface ActivityHighlight {
   tag: string;
   imageSlot: string;
   imageSrc: string;
+  fitMode?: 'cover-top' | 'cover-upper' | 'contain';
+  width?: number;
+  height?: number;
 }
 
 export interface OrganizedActivityItem {
@@ -131,6 +134,8 @@ export interface NewsCoverageItem {
   title: string;
   summary: string;
   type: 'Media Coverage' | 'Authored Article' | 'Campus Update';
+  width?: number;
+  height?: number;
 }
 
 export interface GalleryPhoto {
@@ -144,6 +149,9 @@ export interface GalleryPhoto {
     | 'Felicitations & Outreach'
     | 'Awards & Certificates'
     | 'Media & Press';
+  fitMode?: 'cover-top' | 'cover-upper' | 'contain';
+  width?: number;
+  height?: number;
 }
 
 export const SITE_URL = 'https://drsuhaspakhare.co.in/';
@@ -804,6 +812,9 @@ export const ACTIVITIES_HIGHLIGHTS: ActivityHighlight[] = [
     tag: 'Conferences & Seminars',
     imageSlot: 'gallery-14',
     imageSrc: '/images/gallery-14.webp',
+    fitMode: 'cover-top',
+    width: 1400,
+    height: 933,
   },
   {
     title: 'Guest Felicitations & Institutional Programmes',
@@ -812,6 +823,9 @@ export const ACTIVITIES_HIGHLIGHTS: ActivityHighlight[] = [
     tag: 'Guest Felicitations',
     imageSlot: 'gallery-04',
     imageSrc: '/images/gallery-04.webp',
+    fitMode: 'cover-top',
+    width: 1400,
+    height: 1050,
   },
   {
     title: 'Community Outreach & Social Contribution',
@@ -820,6 +834,9 @@ export const ACTIVITIES_HIGHLIGHTS: ActivityHighlight[] = [
     tag: 'Community Outreach',
     imageSlot: 'gallery-21',
     imageSrc: '/images/gallery-21.webp',
+    fitMode: 'contain',
+    width: 1400,
+    height: 788,
   },
 ];
 
@@ -834,6 +851,8 @@ export const NEWS_COVERAGE: NewsCoverageItem[] = [
     summary:
       'Authored by Dr. Suhas Babasaheb Pakhare covering business skills, MBA specializations, AI & analytics, and career pathways.',
     type: 'Authored Article',
+    width: 985,
+    height: 855,
   },
   {
     id: 2,
@@ -845,6 +864,8 @@ export const NEWS_COVERAGE: NewsCoverageItem[] = [
     summary:
       'Special feature edited by Dr. Suhas Pakhare highlighting education, cooperative leadership, and rural transformation.',
     type: 'Authored Article',
+    width: 985,
+    height: 1035,
   },
   {
     id: 3,
@@ -856,6 +877,8 @@ export const NEWS_COVERAGE: NewsCoverageItem[] = [
     summary:
       'SPPU approval for Management & Computer Applications Ph.D. Research Centre creating new opportunities for rural scholars.',
     type: 'Campus Update',
+    width: 780,
+    height: 1295,
   },
   {
     id: 4,
@@ -867,6 +890,8 @@ export const NEWS_COVERAGE: NewsCoverageItem[] = [
     summary:
       'Inaugural release of 15 academic textbooks authored by Navsahyadri faculty to support NEP-aligned student learning.',
     type: 'Media Coverage',
+    width: 995,
+    height: 1345,
   },
   {
     id: 5,
@@ -878,6 +903,8 @@ export const NEWS_COVERAGE: NewsCoverageItem[] = [
     summary:
       'Cultural and academic gathering celebrating global diversity and Vasudhaiva Kutumbakam at the Navsahyadri campus.',
     type: 'Campus Update',
+    width: 995,
+    height: 1345,
   },
   {
     id: 6,
@@ -889,6 +916,8 @@ export const NEWS_COVERAGE: NewsCoverageItem[] = [
     summary:
       'Gold and silver medal honours for Navsahyadri researchers congratulated by Director Dr. Suhas Pakhare.',
     type: 'Media Coverage',
+    width: 985,
+    height: 1045,
   },
   {
     id: 7,
@@ -900,6 +929,8 @@ export const NEWS_COVERAGE: NewsCoverageItem[] = [
     summary:
       'Honoured on Republic Day for exemplary academic administration and institutional leadership at Navsahyadri.',
     type: 'Media Coverage',
+    width: 770,
+    height: 1280,
   },
   {
     id: 8,
@@ -911,6 +942,8 @@ export const NEWS_COVERAGE: NewsCoverageItem[] = [
     summary:
       'Recognising meritorious faculty members for teaching excellence, research output, and institutional dedication.',
     type: 'Media Coverage',
+    width: 995,
+    height: 1345,
   },
   {
     id: 9,
@@ -922,6 +955,8 @@ export const NEWS_COVERAGE: NewsCoverageItem[] = [
     summary:
       'Special lecture session with SPPU Dean Dr. Dhananjay Mandlik guiding students on leadership and ethics.',
     type: 'Campus Update',
+    width: 995,
+    height: 1345,
   },
   {
     id: 10,
@@ -933,6 +968,8 @@ export const NEWS_COVERAGE: NewsCoverageItem[] = [
     summary:
       'Institutional health awareness competitions and academic symposiums presided over with faculty leaders.',
     type: 'Campus Update',
+    width: 995,
+    height: 1345,
   },
   {
     id: 11,
@@ -944,6 +981,8 @@ export const NEWS_COVERAGE: NewsCoverageItem[] = [
     summary:
       'Civic and press leadership felicitation hosted at Navsahyadri Group of Institutions in Pune.',
     type: 'Media Coverage',
+    width: 780,
+    height: 1295,
   },
   {
     id: 12,
@@ -955,6 +994,8 @@ export const NEWS_COVERAGE: NewsCoverageItem[] = [
     summary:
       'Empowering message on student self-reliance delivered during Navsahyadri Annual Gathering.',
     type: 'Campus Update',
+    width: 770,
+    height: 1280,
   },
   {
     id: 13,
@@ -966,6 +1007,8 @@ export const NEWS_COVERAGE: NewsCoverageItem[] = [
     summary:
       'Feature article highlighting Dr. Pakhare’s journey across IT engineering, MBA teaching, research, and institutional leadership.',
     type: 'Media Coverage',
+    width: 770,
+    height: 1280,
   },
   {
     id: 14,
@@ -977,6 +1020,8 @@ export const NEWS_COVERAGE: NewsCoverageItem[] = [
     summary:
       'Practical self-defense demonstration led by Shiv Chhatrapati Awardee wrestler Anjali Devkar with Programme Head Dr. Suhas Pakhare.',
     type: 'Campus Update',
+    width: 770,
+    height: 1280,
   },
   {
     id: 15,
@@ -988,6 +1033,8 @@ export const NEWS_COVERAGE: NewsCoverageItem[] = [
     summary:
       "Featured alongside SPPU Pro-Vice Chancellor Dr. Parag Kalkar and academic leaders at Bharati Vidyapeeth's College of Engineering for Women, Katraj, Pune.",
     type: 'Media Coverage',
+    width: 892,
+    height: 1280,
   },
 ];
 
@@ -998,6 +1045,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/director-hero.webp',
     title: "Director's Office Portrait — Dr. Suhas Babasaheb Pakhare",
     category: 'Campus & Leadership',
+    fitMode: 'cover-top',
+    width: 1168,
+    height: 1215,
   },
   {
     id: 2,
@@ -1005,6 +1055,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/about-p2.webp',
     title: 'With MBA Postgraduate Students on Campus',
     category: 'Campus & Leadership',
+    fitMode: 'cover-top',
+    width: 1190,
+    height: 1240,
   },
   {
     id: 4,
@@ -1012,6 +1065,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-04.webp',
     title: 'Welcoming Guests in the Navsahyadri Director Office',
     category: 'Campus & Leadership',
+    fitMode: 'cover-top',
+    width: 1400,
+    height: 1050,
   },
   {
     id: 44,
@@ -1019,6 +1075,29 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/assets/aistudio/WhatsApp_Image_2026-11-28_at_9.28.59_PM_dce3b00a.jpeg',
     title: 'Stage Shawl Felicitation Ceremony — Dr. Suhas Babasaheb Pakhare',
     category: 'Felicitations & Outreach',
+    fitMode: 'cover-top',
+    width: 1080,
+    height: 1173,
+  },
+  {
+    id: 45,
+    slotKey: 'gallery-pheta-ceremony-outdoors',
+    src: '/assets/aistudio/WhatsApp_Image_2026-11-28_at_10.07.00_PM_7d4243b7.jpeg',
+    title: 'Traditional Pink Pheta Ceremony Outdoors — Dr. Suhas Babasaheb Pakhare & Colleagues',
+    category: 'Felicitations & Outreach',
+    fitMode: 'contain',
+    width: 720,
+    height: 982,
+  },
+  {
+    id: 46,
+    slotKey: 'gallery-campus-lawn-dignitaries',
+    src: '/assets/aistudio/WhatsApp_Image_2026-11-28_at_10.10.28_PM_c30f1e28.jpeg',
+    title: 'Faculty & Academic Dignitaries Gathering on Campus Lawn',
+    category: 'Campus & Leadership',
+    fitMode: 'contain',
+    width: 1600,
+    height: 728,
   },
   {
     id: 5,
@@ -1026,6 +1105,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-05.webp',
     title: 'Certificate Presentation in Executive Boardroom',
     category: 'Campus & Leadership',
+    fitMode: 'cover-top',
+    width: 1079,
+    height: 803,
   },
   {
     id: 6,
@@ -1033,6 +1115,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-06.webp',
     title: 'Institutional Leadership Meeting & Shawl Felicitation',
     category: 'Campus & Leadership',
+    fitMode: 'contain',
+    width: 1400,
+    height: 788,
   },
   {
     id: 7,
@@ -1040,6 +1125,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-07.webp',
     title: 'Warm Hospitality & Sapling Presentation in Office',
     category: 'Campus & Leadership',
+    fitMode: 'contain',
+    width: 788,
+    height: 1400,
   },
   {
     id: 8,
@@ -1047,6 +1135,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-08.webp',
     title: 'Honouring Distinguished Patron with Ceremonial Shawl',
     category: 'Campus & Leadership',
+    fitMode: 'contain',
+    width: 788,
+    height: 1400,
   },
   {
     id: 9,
@@ -1054,6 +1145,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/intl-exposure.webp',
     title: 'Academic Interaction with International Students',
     category: 'Academic Events',
+    fitMode: 'cover-top',
+    width: 1175,
+    height: 1155,
   },
   {
     id: 10,
@@ -1061,6 +1155,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-naac.webp',
     title: 'NAAC Peer Team Cultural Program Felicitation',
     category: 'Academic Events',
+    fitMode: 'cover-top',
+    width: 822,
+    height: 668,
   },
   {
     id: 11,
@@ -1068,6 +1165,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-09.webp',
     title: 'Induction Programme Memento Felicitation',
     category: 'Felicitations & Outreach',
+    fitMode: 'contain',
+    width: 1022,
+    height: 1280,
   },
   {
     id: 12,
@@ -1075,6 +1175,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-10.webp',
     title: 'Traditional Lamp Lighting Inauguration Ceremony',
     category: 'Academic Events',
+    fitMode: 'contain',
+    width: 1050,
+    height: 1400,
   },
   {
     id: 13,
@@ -1082,6 +1185,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-11.webp',
     title: 'Stage Felicitation Honouring Guest of Honour',
     category: 'Felicitations & Outreach',
+    fitMode: 'contain',
+    width: 788,
+    height: 1400,
   },
   {
     id: 14,
@@ -1089,6 +1195,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-12.webp',
     title: 'Office Felicitation Ceremony with Colleagues',
     category: 'Felicitations & Outreach',
+    fitMode: 'contain',
+    width: 811,
+    height: 1415,
   },
   {
     id: 15,
@@ -1096,6 +1205,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-13.webp',
     title: 'Floral Welcome of Visiting Academic Guest',
     category: 'Felicitations & Outreach',
+    fitMode: 'contain',
+    width: 621,
+    height: 1400,
   },
   {
     id: 16,
@@ -1103,6 +1215,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-14.webp',
     title: 'MBA / MCA / BBA / BCA Dais Felicitation',
     category: 'Academic Events',
+    fitMode: 'cover-top',
+    width: 1400,
+    height: 933,
   },
   {
     id: 17,
@@ -1110,6 +1225,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-15.webp',
     title: 'MBA, MCA, BBA, BCA & BCS Department Faculty Group',
     category: 'Academic Events',
+    fitMode: 'cover-top',
+    width: 900,
+    height: 606,
   },
   {
     id: 18,
@@ -1117,6 +1235,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-16.webp',
     title: 'Annual Institutional Cultural & Academic Stage Honour',
     category: 'Academic Events',
+    fitMode: 'cover-top',
+    width: 781,
+    height: 667,
   },
   {
     id: 19,
@@ -1124,6 +1245,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-17.webp',
     title: 'Dignitary Bouquet Felicitation on Conference Dais',
     category: 'Academic Events',
+    fitMode: 'cover-top',
+    width: 1079,
+    height: 700,
   },
   {
     id: 20,
@@ -1131,6 +1255,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-18.webp',
     title: 'Conversing with Keynote Speaker at Auditorium',
     category: 'Academic Events',
+    fitMode: 'cover-top',
+    width: 1400,
+    height: 933,
   },
   {
     id: 21,
@@ -1138,6 +1265,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-19.webp',
     title: 'Programme Briefing & Schedule Review on Dais',
     category: 'Academic Events',
+    fitMode: 'cover-top',
+    width: 1080,
+    height: 798,
   },
   {
     id: 22,
@@ -1145,6 +1275,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-20.webp',
     title: 'Campus Batch Photograph at Navsahyadri Group of Institutions',
     category: 'Campus & Leadership',
+    fitMode: 'contain',
+    width: 1080,
+    height: 530,
   },
   {
     id: 23,
@@ -1152,6 +1285,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-21.webp',
     title: 'Social Outreach & Ashram Community Welfare Drive',
     category: 'Felicitations & Outreach',
+    fitMode: 'contain',
+    width: 1400,
+    height: 788,
   },
   {
     id: 24,
@@ -1159,6 +1295,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-22.webp',
     title: 'Students & Faculty Gathering on Campus Lawn',
     category: 'Campus & Leadership',
+    fitMode: 'contain',
+    width: 1080,
+    height: 549,
   },
   {
     id: 25,
@@ -1166,6 +1305,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-23.webp',
     title: 'MBA Students & Community Outreach Ceremony',
     category: 'Felicitations & Outreach',
+    fitMode: 'contain',
+    width: 788,
+    height: 1400,
   },
   {
     id: 26,
@@ -1173,6 +1315,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-24.webp',
     title: 'Outdoor Campus Event Welcome with Colleagues',
     category: 'Academic Events',
+    fitMode: 'contain',
+    width: 540,
+    height: 787,
   },
   {
     id: 27,
@@ -1180,6 +1325,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-25.webp',
     title: 'Networking with Academic Leaders & Peers',
     category: 'Felicitations & Outreach',
+    fitMode: 'cover-top',
+    width: 692,
+    height: 492,
   },
   {
     id: 28,
@@ -1187,6 +1335,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-26.webp',
     title: 'Executive Interaction with Visiting Dignitaries',
     category: 'Felicitations & Outreach',
+    fitMode: 'contain',
+    width: 955,
+    height: 492,
   },
   {
     id: 29,
@@ -1194,6 +1345,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-27.webp',
     title: 'Faculty & Academic Colleagues Gathering',
     category: 'Felicitations & Outreach',
+    fitMode: 'contain',
+    width: 893,
+    height: 556,
   },
   {
     id: 30,
@@ -1201,6 +1355,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-28.webp',
     title: 'With Institutional Patrons & Educators',
     category: 'Felicitations & Outreach',
+    fitMode: 'contain',
+    width: 1000,
+    height: 488,
   },
   {
     id: 31,
@@ -1208,6 +1365,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-29.webp',
     title: 'Colleagues & Leadership Meet in Pune',
     category: 'Felicitations & Outreach',
+    fitMode: 'contain',
+    width: 1079,
+    height: 662,
   },
   {
     id: 32,
@@ -1215,6 +1375,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-30.webp',
     title: 'With Distinguished Educator & Guest',
     category: 'Felicitations & Outreach',
+    fitMode: 'contain',
+    width: 1079,
+    height: 1198,
   },
   {
     id: 33,
@@ -1222,6 +1385,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-31.webp',
     title: 'On-Campus Leadership Interaction',
     category: 'Felicitations & Outreach',
+    fitMode: 'contain',
+    width: 637,
+    height: 1400,
   },
   {
     id: 34,
@@ -1229,6 +1395,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/gallery-32.webp',
     title: 'Traditional Pheta Ceremony with Well-Wishers',
     category: 'Felicitations & Outreach',
+    fitMode: 'contain',
+    width: 629,
+    height: 1400,
   },
   {
     id: 35,
@@ -1236,6 +1405,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/award-3.webp',
     title: 'Bharatiya Gaurav Samman 2023 Certificate',
     category: 'Awards & Certificates',
+    fitMode: 'contain',
+    width: 1400,
+    height: 990,
   },
   {
     id: 36,
@@ -1243,6 +1415,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/award-1.webp',
     title: 'Guru Nanak Dev Ji Divya Prerna Puruskar 2025 Certificate',
     category: 'Awards & Certificates',
+    fitMode: 'contain',
+    width: 991,
+    height: 1400,
   },
   {
     id: 37,
@@ -1250,6 +1425,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/award-4.webp',
     title: 'Dr. B. R. Ambedkar Bharat Samata Puraskaar 2025 Certificate',
     category: 'Awards & Certificates',
+    fitMode: 'contain',
+    width: 826,
+    height: 668,
   },
   {
     id: 38,
@@ -1257,6 +1435,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/images/award-2.webp',
     title: 'Rajyastariya Gunvant Shikshak Gurugaurav Shikshakratna Puraskar 2021',
     category: 'Awards & Certificates',
+    fitMode: 'contain',
+    width: 1280,
+    height: 1094,
   },
   {
     id: 39,
@@ -1264,6 +1445,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/assets/aistudio/WhatsApp_Image_2026-11-26_at_7.34.49_AM_f194f445.webp',
     title: 'Postgraduate Cohort & Faculty at Navsahyadri Group of Institutions',
     category: 'Campus & Leadership',
+    fitMode: 'contain',
+    width: 1080,
+    height: 559,
   },
   {
     id: 40,
@@ -1271,6 +1455,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/assets/aistudio/WhatsApp_Image_2026-11-26_at_7.34.48_AM_dc49d20a.webp',
     title: 'Dr. Suhas Pakhare with Dignitaries & Students at Annual Campus Event',
     category: 'Academic Events',
+    fitMode: 'contain',
+    width: 907,
+    height: 1280,
   },
   {
     id: 41,
@@ -1278,6 +1465,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/assets/aistudio/WhatsApp_Image_2026-11-26_at_7.34.50_AM_fb7a6911.webp',
     title: 'Student & Faculty Orientation Assembly at Navsahyadri Main Building',
     category: 'Campus & Leadership',
+    fitMode: 'contain',
+    width: 1080,
+    height: 573,
   },
   {
     id: 42,
@@ -1285,6 +1475,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/assets/aistudio/WhatsApp_Image_2026-11-26_at_8.04.32_PM_e3b282c9.webp',
     title: "Sakal YIN 12th Anniversary 'Youth Next Gen' Launch at Bharati Vidyapeeth Pune",
     category: 'Academic Events',
+    fitMode: 'contain',
+    width: 1280,
+    height: 664,
   },
   {
     id: 43,
@@ -1292,5 +1485,8 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     src: '/assets/aistudio/WhatsApp_Image_2026-11-26_at_8.04.31_PM_2b51f4a5.webp',
     title: "Sakal Press Feature — YIN 'Youth Next Gen' Special Edition (Pune)",
     category: 'Media & Press',
+    fitMode: 'contain',
+    width: 892,
+    height: 1280,
   },
 ];

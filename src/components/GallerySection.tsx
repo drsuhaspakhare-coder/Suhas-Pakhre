@@ -15,7 +15,7 @@ const CATEGORIES: Array<'All' | GalleryPhoto['category']> = [
   'Media & Press',
 ];
 
-const INITIAL_VISIBLE_COUNT = 4;
+const INITIAL_VISIBLE_COUNT = 8;
 
 interface GallerySectionProps {
   onOpenPhoto: (index: number) => void;
@@ -107,11 +107,17 @@ export default function GallerySection({ onOpenPhoto }: GallerySectionProps) {
             const globalIndex = allGalleryPhotos.findIndex((p) => p.id === photo.id);
             const isCertificate = photo.category === 'Awards & Certificates';
             const isPress = photo.category === 'Media & Press';
-            const imageClasses = isCertificate
-              ? 'w-full h-full object-contain p-2 bg-navy-950 group-hover:scale-105 transition-transform duration-300'
-              : isPress
-                ? 'w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300'
-                : 'w-full h-full object-cover object-[50%_20%] group-hover:scale-105 transition-transform duration-300';
+            const fitMode =
+              photo.fitMode ?? (isCertificate || isPress ? 'contain' : 'cover-upper');
+
+            const imageClasses =
+              fitMode === 'contain'
+                ? `w-full h-full object-contain ${
+                    isCertificate || isPress ? 'p-2' : 'p-1.5'
+                  } bg-navy-950 group-hover:scale-105 transition-transform duration-300`
+                : fitMode === 'cover-top'
+                  ? 'w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300'
+                  : 'w-full h-full object-cover object-[50%_18%] group-hover:scale-105 transition-transform duration-300';
 
             return (
               <motion.figure
@@ -130,8 +136,8 @@ export default function GallerySection({ onOpenPhoto }: GallerySectionProps) {
                   src={photo.src}
                   slotKey={photo.slotKey}
                   alt={`${photo.title} — ${photo.category}`}
-                  width={1200}
-                  height={900}
+                  width={photo.width ?? 1200}
+                  height={photo.height ?? 900}
                   loading="lazy"
                   variant={isCertificate ? 'award' : 'gallery'}
                   onInspect={() => onOpenPhoto(globalIndex)}

@@ -119,12 +119,13 @@ export default function LightboxModal({
                 src={activePhoto.src}
                 slotKey={activePhoto.slotKey}
                 alt={activePhoto.title}
-                width={1200}
-                height={900}
+                width={galleryPhoto?.width ?? 1200}
+                height={galleryPhoto?.height ?? 900}
                 loading="eager"
                 fallbackLabel={activePhoto.title}
                 fallbackSublabel={activePhoto.category}
-                className="max-h-[69vh] w-auto object-contain"
+                wrapperClassName="flex items-center justify-center"
+                className="max-h-[69vh] max-w-full w-auto h-auto mx-auto object-contain"
               />
             </div>
             <div className="mt-4 text-center space-y-2 max-w-2xl">
