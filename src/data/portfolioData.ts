@@ -146,7 +146,7 @@ export interface GalleryPhoto {
     | 'Media & Press';
 }
 
-export const SITE_URL = 'https://suhas-pakhre.vercel.app/';
+export const SITE_URL = 'https://drsuhaspakhare.co.in/';
 
 export const PROFILE = {
   name: 'Dr. Suhas Babasaheb Pakhare',
