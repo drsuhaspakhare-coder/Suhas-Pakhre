@@ -59,7 +59,7 @@ export default function Hero({ onOpenImage }: HeroProps) {
                 <SafeImage
                   src="/images/director-hero.webp"
                   slotKey="director-hero"
-                  alt="Dr. Suhas Babasaheb Pakhare — Director & Associate Professor"
+                  alt="Dr. Suhas Babasaheb Pakhare — Director & Publisher"
                   width={1168}
                   height={1215}
                   loading="eager"
@@ -127,7 +127,7 @@ export default function Hero({ onOpenImage }: HeroProps) {
                 transition={{ duration: 0.45, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
                 className="text-sm sm:text-base font-medium text-gold-300"
               >
-                Associate Professor · Researcher · Author · Academic Leader
+                Publisher · Researcher · Author · Academic Leader
               </motion.p>
 
               <motion.p

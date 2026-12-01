@@ -160,7 +160,7 @@ export const PROFILE = {
   name: 'Dr. Suhas Babasaheb Pakhare',
   shortName: 'Dr. Suhas B. Pakhare',
   roleBadge: 'Director / Academic Leader',
-  designationLine: 'Associate Professor | Researcher | Author | Academic Leader',
+  designationLine: 'Publisher | Researcher | Author | Academic Leader',
   pillarsLine: 'Academic Excellence • Research Innovation • Management Education',
   institution: "Navsahyadri Education Society's Group of Institutions, Pune",
   institutionShort: 'Navsahyadri Group of Institutions',
